@@ -1,0 +1,413 @@
+/* Top bar: brand, language, buttons, progress, drawer with the steps.
+   Order of the files: index.html. */
+
+/* ---------- top bar */
+#topbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--top);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 10px 18px 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.tl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+.tl > * {
+  pointer-events: auto;
+}
+#topbar > * {
+  pointer-events: auto;
+}
+.brand {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-shadow: 0 2px 10px rgba(0, 0, 30, 0.5);
+}
+.brand .b1 {
+  color: var(--yellow);
+  letter-spacing: 0.12em;
+}
+.brand .dot {
+  color: var(--muted);
+}
+.topright {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.langs {
+  display: flex;
+  background: var(--panel2);
+  border: 2px solid var(--line2);
+  border-radius: 12px;
+  padding: 3px;
+}
+.langs button {
+  border: 0;
+  background: none;
+  min-width: 52px;
+  height: 38px;
+  border-radius: 9px;
+  font: 900 13px var(--body);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.langs button[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--navy0);
+}
+
+/* ---------- chapter rail */
+#rail {
+  position: absolute;
+  left: 16px;
+  top: var(--top2);
+  width: 280px;
+  max-height: calc(100% - var(--top2) - 16px);
+  overflow: auto;
+  padding: 14px 10px 12px;
+  scrollbar-width: thin;
+  z-index: 26;
+  display: none;
+}
+#rail.open {
+  display: block;
+}
+#rail .rail-x {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+#rail .rail-h {
+  font: 900 11px var(--body);
+  letter-spacing: 0.22em;
+  color: var(--yellow);
+  text-transform: uppercase;
+  padding: 0 8px 4px;
+}
+#rail .rule {
+  width: 46px;
+  height: 3px;
+  background: var(--yellow);
+  margin: 6px 8px 12px;
+}
+.ch {
+  border-radius: 12px;
+  margin-bottom: 4px;
+}
+.ch > button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 9px 10px;
+  border-radius: 12px;
+  min-height: 44px;
+}
+.ch > button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.ch .chname {
+  font: 600 14.5px/1.2 var(--head);
+}
+.ch.locked .chname {
+  color: rgba(185, 198, 255, 0.55);
+}
+.ch.current > button {
+  background: rgba(255, 210, 26, 0.1);
+  box-shadow: inset 3px 0 0 var(--yellow);
+}
+.ch .dots {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.ch .dots i {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(185, 198, 255, 0.28);
+}
+.ch .dots i.done {
+  background: var(--green);
+}
+.ch .dots i.cur {
+  background: var(--yellow);
+}
+.steps {
+  list-style: none;
+  margin: 2px 0 8px;
+  padding: 0 0 0 10px;
+}
+.steps button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font: 400 13px/1.25 var(--body);
+  color: var(--muted);
+  min-height: 40px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.steps button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.steps button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.steps button.cur {
+  color: var(--yellow);
+  font-weight: 700;
+}
+.steps .smk {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  border: 1.5px solid var(--muted);
+}
+.steps .done .smk {
+  background: var(--green);
+  border-color: var(--green);
+}
+.steps .cur .smk {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+@media (max-width: 760px) {
+  .brand {
+    font-size: 14px;
+  }
+  .brand .b2 {
+    display: none;
+  }
+  #topbar {
+    padding: 0 10px;
+  }
+  .langs button {
+    min-width: 44px;
+    height: 38px;
+    font-size: 12px;
+  }
+  #rail {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: var(--top);
+    z-index: 15;
+    background: var(--panel2);
+  }
+  #rail:not(.open) {
+    display: none;
+  }
+}
+
+/* ---------- v2: progress header */
+#progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  border: 0;
+  background: rgba(10, 18, 80, 0.55);
+  border: 1.5px solid var(--line2);
+  border-radius: 10px;
+  padding: 6px 10px 7px;
+  min-width: 210px;
+  min-height: 44px;
+  text-align: left;
+}
+#progress:hover {
+  border-color: var(--yellow);
+}
+#progress .pg-ch {
+  font: 600 13.5px/1.15 var(--head);
+  color: #fff;
+}
+#progress .pg-ch small {
+  display: block;
+  font: 700 10px var(--body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 2px;
+}
+#progress .pg-bar {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+#progress .pg-bar i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(185, 198, 255, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+#progress .pg-bar i.done {
+  background: var(--green);
+}
+#progress .pg-bar i b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--yellow);
+}
+#btnSound .sw0 {
+  display: none;
+}
+#btnSound[aria-pressed='false'] .sw0 {
+  display: inline;
+}
+#btnSound[aria-pressed='false'] .sw1 {
+  display: none;
+}
+@media (max-width: 760px) {
+  #progress {
+    margin-top: 26px;
+  }
+  #topbar {
+    padding: 6px 8px 0;
+    height: auto;
+  }
+  .tl {
+    gap: 4px;
+  }
+  #progress {
+    min-width: 0;
+    width: calc(100vw - 16px);
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    min-height: 40px;
+  }
+  #progress .pg-ch {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 48%;
+  }
+  #progress .pg-ch small {
+    display: none;
+  }
+  #progress .pg-bar {
+    flex: 1;
+  }
+  .topright {
+    position: absolute;
+    right: 8px;
+    top: 6px;
+    gap: 6px;
+  }
+  .langs button {
+    min-width: 40px;
+  }
+  #rail {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: var(--top2);
+  }
+}
+#topbar {
+  padding: calc(var(--ui) * 0.45) calc(var(--ui) * 0.8) 0;
+  box-sizing: border-box;
+  z-index: 12;
+  align-items: center;
+}
+#topbar .tl {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--ui) * 0.8);
+  min-width: 0;
+}
+.brand {
+  font-size: calc(var(--ui) * 1.05);
+}
+[data-vc='phone'] .brand,
+[data-vc='phone-land'] .brand .b2,
+[data-vc='tablet-port'] .brand .b2 {
+  display: none;
+}
+.langs button {
+  min-width: var(--hit, 40px);
+  height: var(--hit, 40px);
+  font-size: calc(var(--ui) * 0.8);
+}
+.topright {
+  gap: calc(var(--ui) * 0.45);
+}
+#progress {
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--ui) * 0.5);
+  padding: calc(var(--ui) * 0.25) calc(var(--ui) * 0.7);
+  min-height: var(--hit, 40px);
+  box-sizing: border-box;
+}
+#progress .pg-ch {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ui) * 0.55);
+  font-size: calc(var(--ui) * 0.9);
+}
+#progress .pg-sat {
+  width: calc(var(--ui) * 1.7);
+  height: calc(var(--ui) * 2.6);
+  flex: none;
+}
+#progress .pg-txt {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+#progress .pg-txt small {
+  font-size: calc(var(--ui) * 0.62);
+}
+#progress .pg-bar {
+  display: none;
+}
+[data-vc='phone'] #progress .pg-txt {
+  max-width: 30vw;
+  overflow: hidden;
+}
+[data-vc='phone'] #progress .pg-txt small {
+  display: none;
+}
+#rail {
+  top: calc(var(--ui) * 4) !important;
+  max-height: calc(100% - var(--ui) * 5) !important;
+}
+[data-vc='phone'] #progress .pg-txt {
+  display: none;
+} /* phone: satellite widget only — the chapter name was cut off by the language switch */
+[data-vc='phone'] #progress {
+  padding: calc(var(--ui) * 0.25) calc(var(--ui) * 0.5);
+}
