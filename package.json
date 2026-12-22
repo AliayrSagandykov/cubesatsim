@@ -1,0 +1,49 @@
+{
+  "name": "wso-cubesat-simulator",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive CubeSat assembly simulator (WSO)",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build-standalone.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node tests/run.mjs",
+    "test:walk": "node tests/walk.mjs",
+    "test:mobile": "node tests/mobile.mjs",
+    "test:pointer": "node tests/pointer.mjs",
+    "test:inspect": "node tests/inspect.mjs",
+    "test:shell": "node tests/shell.mjs",
+    "test:sandbox": "node tests/sandbox.mjs",
+    "test:levels": "node tests/levels.mjs",
+    "test:checks": "node tests/checks.mjs",
+    "test:voice": "node tests/voice.mjs",
+    "test:audio": "node tests/audio.mjs",
+    "test:matrix": "node tests/matrix.mjs",
+    "test:guidance": "node tests/guidance.mjs",
+    "test:camera": "node tests/camera.mjs",
+    "test:actions": "node tests/actions.mjs",
+    "test:cube": "node tests/cube.mjs",
+    "test:skip": "node tests/skip.mjs",
+    "test:chapter1": "node tests/chapter1.mjs",
+    "test:handbook": "node tests/handbook.mjs",
+    "test:saves": "node tests/saves.mjs",
+    "test:coach": "node tests/coach.mjs",
+    "test:screens": "node tests/screens.mjs",
+    "test:safari": "node tests/safari.mjs",
+    "snap": "node tools/snap.mjs",
+    "snap:diff": "node tools/snap-diff.mjs",
+    "strings:dump": "node tools/dump-strings.mjs",
+    "strings:accept": "node tools/export-voice-script.mjs && node -e \"require('fs').copyFileSync('dist/voice-script.csv','dist/CubeSat_coach_voice_script.csv')\" && node tools/dump-strings.mjs --baseline",
+    "format": "prettier --write \"{site/js,site/css,tools,tests}/**/*.{js,mjs,css}\" \"!tools/lead_*.mjs\"",
+    "zip": "node tools/zip.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "prettier": "3.10.3"
+  }
+}

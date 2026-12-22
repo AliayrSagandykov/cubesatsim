@@ -1,0 +1,324 @@
+/* Loading screen, main menu, level cards, pause.
+   Order of the files: index.html. */
+
+#loading {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, var(--navy0), var(--navy1) 60%, var(--royal));
+  z-index: 30;
+  transition: opacity 0.4s;
+}
+#loading.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.ld-eyebrow {
+  font: 900 12px var(--body);
+  letter-spacing: 0.3em;
+  color: var(--yellow);
+}
+.ld-title {
+  font: 600 28px var(--head);
+  text-align: center;
+  padding: 0 20px;
+}
+.ld-bar {
+  width: min(320px, 70vw);
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ld-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--yellow);
+  transition: width 0.2s;
+}
+.ld-msg {
+  font: 400 14px/1.5 var(--body);
+  color: var(--muted);
+  text-align: center;
+  max-width: 520px;
+  padding: 0 20px;
+  white-space: pre-line;
+}
+
+/* ---------- v2: main menu */
+#menu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 7vw;
+  background: linear-gradient(90deg, rgba(10, 18, 69, 0.92) 0%, rgba(10, 18, 69, 0.75) 38%, rgba(10, 18, 69, 0) 70%);
+}
+#menu .m-in {
+  width: min(440px, 90vw);
+}
+#menu .m-eyebrow {
+  font: 900 12px var(--body);
+  letter-spacing: 0.3em;
+  color: var(--yellow);
+}
+#menu .m-rule {
+  width: 64px;
+  height: 3px;
+  background: var(--yellow);
+  margin: 12px 0 14px;
+}
+#menu h1 {
+  font: 600 40px/1.1 var(--head);
+  margin: 0 0 10px;
+}
+#menu .m-tag {
+  font: 400 16px/1.5 var(--body);
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+#menu .m-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#menu .m-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  text-align: left;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--panel2);
+  font: 900 15px var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#menu .m-btn:hover {
+  border-color: var(--yellow);
+}
+#menu .m-btn.primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--navy0);
+}
+#menu .m-btn .m-sub {
+  font: 700 12.5px/1.3 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+#menu .m-btn .m-prog {
+  display: block;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(10, 18, 69, 0.25);
+  overflow: hidden;
+}
+#menu .m-btn .m-prog b {
+  display: block;
+  height: 100%;
+  background: var(--navy0);
+}
+#menu .m-row {
+  display: flex;
+  gap: 10px;
+}
+#menu .m-row .m-btn {
+  flex: 1;
+  min-height: 52px;
+}
+
+/* ---------- v2: pause */
+#pauseOv {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 27;
+  background: rgba(5, 9, 40, 0.62);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+#pauseOv .panel {
+  width: min(380px, 100%);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#pauseOv h3 {
+  font: 600 24px var(--head);
+  margin: 0 0 6px;
+}
+#pauseOv .btn {
+  width: 100%;
+}
+#pauseOv .vol {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 13px var(--body);
+  color: var(--muted);
+}
+#pauseOv input[type='range'],
+#modal input[type='range'] {
+  flex: 1;
+  accent-color: var(--yellow);
+  height: 32px;
+}
+@media (max-width: 760px) {
+  #menu {
+    padding: 0 18px;
+    align-items: flex-end;
+    padding-bottom: 24px;
+    background: linear-gradient(0deg, rgba(10, 18, 69, 0.96) 0%, rgba(10, 18, 69, 0.85) 55%, rgba(10, 18, 69, 0) 85%);
+  }
+  #menu h1 {
+    font-size: 30px;
+  }
+  #menu .m-tag {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  #menu .m-btn {
+    min-height: 50px;
+    padding: 10px 14px;
+  }
+}
+
+/* level picker */
+#modal .panel.wide {
+  width: min(660px, 100%);
+}
+.lvcards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+.lvcard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 14px 14px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line2);
+  background: rgba(36, 80, 232, 0.18);
+  color: var(--text);
+  cursor: pointer;
+  min-height: 150px;
+}
+.lvcard:hover,
+.lvcard:focus-visible {
+  border-color: var(--yellow);
+}
+.lvcard.cur {
+  border-color: var(--yellow);
+  background: rgba(255, 210, 26, 0.08);
+}
+.lvcard b {
+  font: 900 17px var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lvcard .lv-g {
+  font: 900 12px var(--body);
+  color: var(--yellow);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.lvcard .lv-d {
+  font: 400 13.5px/1.4 var(--body);
+  color: var(--muted);
+}
+.lv-bars {
+  display: flex;
+  gap: 3px;
+}
+.lv-bars i {
+  width: 14px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--yellow);
+}
+@media (max-width: 560px) {
+  .lvcards {
+    grid-template-columns: 1fr;
+  }
+  .lvcard {
+    min-height: 0;
+  }
+}
+.lvline {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+.setrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line2);
+  font: 700 14px var(--body);
+}
+#menu {
+  overflow-y: auto;
+  align-items: flex-start;
+}
+#menu > * {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+#pauseOv {
+  overflow-y: auto;
+  place-items: start center;
+}
+#pauseOv > * {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+#pauseOv .panel {
+  max-height: none;
+}
+@media (max-height: 480px) {
+  #menu h1 {
+    font-size: calc(var(--ui) * 2);
+  }
+  #menu .m-tag {
+    margin-bottom: 10px;
+  }
+  #menu .m-btn {
+    min-height: 44px;
+    padding: 6px 14px;
+  }
+  #pauseOv .panel {
+    gap: 6px;
+    padding: 14px;
+  }
+}

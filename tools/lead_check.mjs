@@ -1,0 +1,20 @@
+import { chromium } from '/opt/npm-tools/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ channel: 'chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
+const errs=[]; p.on('console', m => { if (m.type()==='error') errs.push(m.text()); }); p.on('pageerror', e => errs.push('PAGE '+e.message));
+await p.goto('http://localhost:8765/site/index.html?lang=ru&step=solder-header');
+await p.waitForFunction('window.__sim && window.__sim.state', null, {timeout:60000});
+await p.waitForTimeout(3500);
+await p.screenshot({path:'prev/live_start.jpg',type:'jpeg',quality:80});
+const toast = await p.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>e.children.length===0 && /Шаг выполнен/.test(e.textContent||'') && e.offsetParent!==null && getComputedStyle(e).opacity!=='0').map(e=>e.className+'|'+getComputedStyle(e).opacity));
+console.log('toast visible at fresh start:', JSON.stringify(toast));
+// complete a step, wait 4s, see if toast is gone
+await p.evaluate(()=>window.__sim.completeStep());
+await p.waitForTimeout(500);
+const t1 = await p.evaluate(()=>{const e=[...document.querySelectorAll('*')].find(e=>e.children.length===0 && /Шаг выполнен/.test(e.textContent||''));return e? (e.className+'|'+getComputedStyle(e).opacity+'|'+getComputedStyle(e.parentElement).opacity+'|'+e.parentElement.className):null});
+await p.waitForTimeout(5000);
+const t2 = await p.evaluate(()=>{const e=[...document.querySelectorAll('*')].find(e=>e.children.length===0 && /Шаг выполнен/.test(e.textContent||''));return e? (e.className+'|'+getComputedStyle(e).opacity+'|'+getComputedStyle(e.parentElement).opacity+'|'+e.parentElement.className+'|'+(e.offsetParent!==null)):null});
+console.log('toast after complete:', t1, ' after 5s:', t2);
+await p.screenshot({path:'prev/live_after.jpg',type:'jpeg',quality:80});
+console.log('errors', errs.length, errs.slice(0,5));
+await b.close();

@@ -1,0 +1,804 @@
+/* The coach and what guides the eye: bubble, portrait, objective, Next, time-skip, spotlight, pointing hand, title card.
+   Must stay last.
+   Order of the files: index.html. */
+
+/* ---------- v2: coach */
+#coach {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: max(260px, min(420px, calc(50vw - 330px)));
+  height: 96px;
+  z-index: 7;
+  pointer-events: none;
+}
+#coach > * {
+  pointer-events: auto;
+}
+#coach .c-face {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 30, 0.45));
+}
+#coach .c-face svg {
+  width: 100%;
+  height: 100%;
+}
+#coach .c-bubble {
+  position: absolute;
+  left: 0;
+  bottom: 108px;
+  width: 100%;
+  background: var(--panel2);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px 10px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 20, 0.35);
+  cursor: pointer;
+}
+#coach .c-bubble::after {
+  content: '';
+  position: absolute;
+  left: 38px;
+  bottom: -10px;
+  width: 16px;
+  height: 16px;
+  background: var(--panel2);
+  border-right: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+#coach[data-mood='concerned'] .c-bubble,
+#coach[data-mood='concerned'] .c-bubble::after {
+  border-color: var(--orange);
+}
+#coach[data-mood='pleased'] .c-bubble,
+#coach[data-mood='pleased'] .c-bubble::after {
+  border-color: var(--green);
+}
+#coach .c-name {
+  font: 900 10.5px var(--body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 4px;
+}
+#coach .c-text {
+  font: 400 15px/1.45 var(--body);
+  margin: 0;
+  min-height: 1.45em;
+}
+#coach .c-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+#coach .c-foot:empty {
+  display: none;
+}
+#coach .c-more {
+  width: 36px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line2);
+  background: none;
+  display: grid;
+  place-items: center;
+}
+#coach .c-more svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 3;
+}
+#coach .c-ok {
+  min-width: 120px;
+}
+#coach.typing .c-text::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  background: var(--yellow);
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: mkblink 0.6s infinite;
+}
+
+/* ---------- v2: fast-forward overlay */
+#ffwd {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top2) + 4px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 8;
+  pointer-events: none;
+}
+#ffwd .ff-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--yellow);
+  color: var(--navy0);
+  font: 900 18px var(--body);
+  letter-spacing: 0.22em;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 6px rgba(255, 210, 26, 0.25);
+  animation: ffpulse 0.5s ease-in-out infinite alternate;
+}
+#ffwd .ff-badge svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--navy0);
+}
+#ffwd .ff-count {
+  font: 900 26px var(--body);
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 30, 0.6);
+}
+#ffwd .ff-clock {
+  font: 700 14px var(--body);
+  color: var(--muted);
+  background: var(--panel2);
+  border: 1.5px solid var(--line2);
+  border-radius: 10px;
+  padding: 5px 10px;
+}
+@keyframes ffpulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+@media (max-width: 760px) {
+  #coach.in-sheet {
+    position: static;
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 2px 14px 4px;
+    z-index: auto;
+  }
+  #coach.in-sheet .c-face {
+    position: static;
+    width: 52px;
+    height: 52px;
+    flex: none;
+  }
+  #coach.in-sheet .c-bubble {
+    position: static;
+    flex: 1;
+    width: auto;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border-width: 1.5px;
+    box-shadow: none;
+  }
+  #coach.in-sheet .c-bubble::after {
+    display: none;
+  }
+  #coach.in-sheet .c-text {
+    font-size: 14px;
+  }
+  #ffwd {
+    top: calc(var(--top2) + 2px);
+  }
+  #ffwd .ff-badge {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
+}
+#coach.empty .c-bubble {
+  display: none;
+}
+
+/* ---------- v3: coach voice, listen-first, replay */
+#coach .c-replay {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line2);
+  background: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+#coach .c-replay svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+#coach .c-prog {
+  height: 3px;
+  border-radius: 2px;
+  background: transparent;
+  margin-top: 6px;
+  overflow: hidden;
+}
+#coach.must .c-prog {
+  background: rgba(185, 198, 255, 0.2);
+}
+#coach .c-prog span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--yellow);
+  transition: width 0.15s linear;
+}
+.nextbtn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9;
+  min-width: 210px;
+  height: 64px;
+  padding: 0 26px;
+  border-radius: 16px;
+  border: 0;
+  background: var(--yellow);
+  color: var(--navy0);
+  font: 900 17px var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 30, 0.45);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    opacity 0.2s,
+    transform 0.15s;
+}
+.nextbtn svg.ar {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--navy0);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nextbtn .lk {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.nextbtn.locked {
+  background: rgba(16, 26, 110, 0.88);
+  color: rgba(185, 198, 255, 0.7);
+  border: 2px solid var(--line2);
+  box-shadow: none;
+}
+.nextbtn.locked svg.ar {
+  stroke: rgba(185, 198, 255, 0.5);
+}
+.nextbtn:not(.locked):hover {
+  transform: translateY(-2px);
+}
+.nextbtn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.nextbtn.pulse {
+  animation: nextpulse 1.1s ease-out 2;
+}
+@keyframes nextpulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 210, 26, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 22px rgba(255, 210, 26, 0);
+  }
+}
+.nextbtn.hidden {
+  display: none;
+}
+@media (max-width: 760px) {
+  .nextbtn {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    min-width: 150px;
+    height: 56px;
+    font-size: 15px;
+    z-index: 12;
+  }
+  /* while locked, Next shrinks to a compact lock pill so it does not cover the answers in the sheet */
+  .nextbtn.locked {
+    min-width: 0;
+    width: 56px;
+    padding: 0;
+  }
+  .nextbtn.locked span,
+  .nextbtn.locked svg.ar {
+    display: none;
+  }
+}
+.nextbtn.locked {
+  background: #111c6c;
+}
+#coach .c-text {
+  padding-right: 30px;
+}
+#coach.in-sheet .c-text {
+  padding-right: 28px;
+}
+
+/* Next keeps its corner; size from the layout */
+.nextbtn {
+  min-width: 0 !important;
+  font-size: calc(var(--ui) * 1.05);
+  box-sizing: border-box;
+  padding: 0 calc(var(--ui) * 0.8);
+}
+
+/* the coach: big visual-novel portrait in `say`, compact avatar + objective in `do` */
+#coach {
+  z-index: 9;
+  pointer-events: auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--ui) * 0.7);
+}
+#coach .c-face,
+#coach .c-bubble,
+#coach .c-body {
+  position: static !important;
+  left: auto;
+  bottom: auto;
+}
+#coach .c-bubble {
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+#coach .c-bubble::after {
+  display: none;
+}
+#coach .c-body {
+  display: none;
+  flex: none;
+}
+#coach .c-body svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* say */
+#coach.vn {
+  align-items: flex-end;
+}
+#coach.vn .c-body {
+  display: block;
+  width: var(--pw);
+  height: var(--ph);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 30, 0.55));
+}
+#coach.vn .c-face,
+#coach.vn .c-obj,
+#coach.vn .c-btns {
+  display: none;
+}
+#coach.vn .c-bubble {
+  align-self: flex-end;
+  padding: calc(var(--ui) * 0.9) calc(var(--ui) * 1.2) calc(var(--ui) * 0.7);
+  border-width: 2px;
+  border-radius: calc(var(--ui) * 1);
+}
+#coach.vn .c-name {
+  font-size: calc(var(--ui) * 0.8);
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--navy0);
+  padding: 2px calc(var(--ui) * 0.5);
+  border-radius: 6px;
+  margin-bottom: calc(var(--ui) * 0.4);
+}
+#coach.vn .c-text {
+  font-size: calc(var(--ui) * 1.25);
+  line-height: 1.4;
+}
+#coach.vn[data-level='easy'] .c-text {
+  font-size: calc(var(--ui) * 1.4);
+}
+#coach.vn[data-level='hard'] .c-text {
+  font-size: calc(var(--ui) * 1.1);
+}
+#coach.vn .c-more {
+  width: auto;
+  min-width: var(--hit, 40px);
+  height: var(--hit, 40px);
+  padding: 0 calc(var(--ui) * 0.6);
+  border-color: var(--yellow);
+  animation: mkpulse 1.4s ease-in-out infinite;
+}
+#coach .c-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--ui) * 0.4);
+  margin-right: auto;
+}
+#coach .c-reply {
+  min-height: var(--hit, 40px);
+  font-size: calc(var(--ui) * 0.85);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#coach .c-ok {
+  min-height: var(--hit, 40px);
+}
+
+/* do */
+#coach.cmp {
+  align-items: stretch;
+}
+#coach.cmp .c-face {
+  display: block;
+  width: calc(var(--ui) * 4.2);
+  height: calc(var(--ui) * 4.2);
+  flex: none;
+  align-self: flex-end;
+}
+#coach.cmp .c-bubble {
+  padding: calc(var(--ui) * 0.55) calc(var(--ui) * 0.7);
+  border-radius: calc(var(--ui) * 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ui) * 0.3);
+  overflow: hidden;
+}
+#coach.cmp .c-name {
+  display: none;
+}
+#coach.cmp .c-text {
+  font-size: calc(var(--ui) * 0.88);
+  line-height: 1.35;
+  color: var(--muted);
+  min-height: 0;
+}
+#coach.cmp.empty .c-bubble {
+  display: flex;
+}
+#coach .c-obj {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ui) * 0.5);
+  font: 900 calc(var(--ui) * 1.02)/1.25 var(--body);
+  color: #fff;
+  border-left: 4px solid var(--yellow);
+  padding-left: calc(var(--ui) * 0.5);
+}
+#coach .c-obj[hidden] {
+  display: none;
+}
+#coach .c-obj-n {
+  margin-left: auto;
+  color: var(--yellow);
+  font-size: calc(var(--ui) * 0.85);
+  white-space: nowrap;
+}
+#coach .c-btns {
+  display: flex;
+  gap: calc(var(--ui) * 0.4);
+  position: absolute;
+  right: calc(var(--ui) * 0.5);
+  top: calc(var(--ui) * -1 - var(--hit, 40px));
+}
+#coach.cmp .c-btns {
+  position: static;
+  margin-top: 2px;
+}
+#coach .c-btns button {
+  min-height: var(--hit, 40px);
+  min-width: var(--hit, 40px);
+  padding: 0 calc(var(--ui) * 0.6);
+  border-radius: 10px;
+  border: 1.5px solid var(--line2);
+  background: rgba(10, 18, 80, 0.5);
+  color: #fff;
+  font: 900 calc(var(--ui) * 0.72) var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#coach .c-btns button:disabled {
+  opacity: 0.35;
+}
+#coach .c-btns .c-help {
+  color: var(--yellow);
+  font-size: calc(var(--ui) * 1);
+}
+#coach.inpop {
+  z-index: 33;
+}
+#coach.inpop .c-btns {
+  display: none;
+}
+#coach.sbx .c-back {
+  display: none;
+}
+#coach .c-replay {
+  display: none;
+}
+[data-vc='phone'] #coach.vn .c-text,
+[data-vc='phone-land'] #coach.vn .c-text {
+  font-size: calc(var(--ui) * 1.15);
+}
+
+/* spotlight: one cheap overlay */
+#spot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    background 0.5s;
+}
+.reduced #spot {
+  transition: none;
+}
+
+/* pointer coach */
+#ptr {
+  position: absolute;
+  z-index: 34;
+  width: calc(var(--ui) * 3);
+  height: calc(var(--ui) * 3);
+  margin: calc(var(--ui) * -0.4) 0 0 calc(var(--ui) * -0.9);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 30, 0.6));
+}
+#ptr.hidden {
+  display: none;
+}
+#ptr svg {
+  width: 100%;
+  height: 100%;
+  transform-origin: 35% 10%;
+}
+#ptr .ring {
+  position: absolute;
+  left: 28%;
+  top: 2%;
+  width: calc(var(--ui) * 2.4);
+  height: calc(var(--ui) * 2.4);
+  margin: calc(var(--ui) * -1.2) 0 0 calc(var(--ui) * -1.2);
+  border-radius: 50%;
+  border: 3px solid var(--yellow);
+  opacity: 0;
+}
+#ptr.g-tap svg {
+  animation: ptap 1s ease-in-out infinite;
+}
+#ptr.g-tap .ring {
+  animation: pring 1s ease-out infinite;
+}
+#ptr.g-hold .ring {
+  animation: phold 1.8s linear infinite;
+  border-color: var(--green);
+}
+#ptr.g-hold svg {
+  animation: ppress 1.8s ease-in-out infinite;
+}
+#ptr.g-drag,
+#ptr.g-pin {
+  animation: pdrag 1.8s ease-in-out infinite;
+}
+#ptr.g-circle svg {
+  animation: pcircle 1.6s linear infinite;
+}
+@keyframes ptap {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-6px);
+  }
+  60% {
+    transform: translateY(2px) scale(0.94);
+  }
+}
+@keyframes pring {
+  0%,
+  55% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+@keyframes ppress {
+  0%,
+  10% {
+    transform: translateY(-6px);
+  }
+  20%,
+  85% {
+    transform: translateY(2px) scale(0.94);
+  }
+  100% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes phold {
+  0%,
+  18% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pdrag {
+  0%,
+  10% {
+    transform: translate(0, 0);
+  }
+  75%,
+  90% {
+    transform: translate(var(--dx), var(--dy));
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+@keyframes pcircle {
+  from {
+    transform: rotate(0) translateX(calc(var(--ui) * 1.6)) rotate(0);
+  }
+  to {
+    transform: rotate(360deg) translateX(calc(var(--ui) * 1.6)) rotate(-360deg);
+  }
+}
+.reduced #ptr * {
+  animation-duration: 3s !important;
+}
+
+/* title card */
+#titleCard {
+  position: absolute;
+  z-index: 11;
+  pointer-events: none;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+#titleCard.show {
+  opacity: 1;
+  top: auto;
+}
+#titleCard .tc-e {
+  font: 900 calc(var(--ui) * 0.8) var(--body);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  text-shadow: 0 2px 10px rgba(0, 0, 30, 0.6);
+  margin-top: calc(var(--ui) * 1.2);
+}
+#titleCard .tc-rule {
+  width: calc(var(--ui) * 4);
+  height: 3px;
+  background: var(--yellow);
+  margin: calc(var(--ui) * 0.5) auto;
+}
+#titleCard .tc-t {
+  font: 600 calc(var(--ui) * 2) var(--head);
+  text-shadow: 0 4px 18px rgba(0, 0, 30, 0.7);
+}
+#titleCard.chapter .tc-t {
+  font-size: calc(var(--ui) * 2.6);
+}
+#titleCard.hidden {
+  display: none;
+}
+
+/* ffwd badge + toast below the top band */
+#ffwd {
+  top: calc(var(--ui) * 4.2) !important;
+}
+#coach.cmp .c-text,
+#coach.cmp .c-obj,
+#coach.cmp .c-foot,
+#coach.cmp .c-btns {
+  flex: none;
+}
+#coach.cmp .c-foot.empty {
+  display: none;
+}
+#coach .c-more {
+  min-width: var(--hit, 40px);
+  min-height: var(--hit, 40px);
+}
+#coach .c-btns {
+  flex-wrap: wrap;
+}
+#coach .c-btns button {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---- v5: time-skip next to the objective pill ---- */
+#coach .c-objact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ui) * 0.5);
+  width: 100%;
+  min-height: calc(var(--hit, 40px) + 6px);
+  margin: calc(var(--ui) * 0.45) 0 calc(var(--ui) * 0.2);
+  font: 900 calc(var(--ui) * 1.05)/1.2 var(--body);
+  flex: none;
+  white-space: normal;
+  text-align: left;
+}
+#coach .c-objact svg {
+  width: calc(var(--ui) * 1.4);
+  height: calc(var(--ui) * 1.4);
+  fill: currentColor;
+  flex: none;
+}
+#coach .c-objact[hidden],
+#coach.vn .c-objact {
+  display: none;
+}
+#coach .c-obj-i {
+  flex: none;
+  min-height: var(--hit, 40px);
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cyan);
+  background: transparent;
+  color: var(--cyan);
+  font: 800 calc(var(--ui) * 0.78)/1 var(--body);
+  cursor: pointer;
+}
+#coach .c-obj-i[hidden] {
+  display: none;
+}
