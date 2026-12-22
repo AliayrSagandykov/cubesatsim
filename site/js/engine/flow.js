@@ -207,6 +207,8 @@ export class EngineFlow extends EngineTalk {
   startAction(k) {
     const s = STEPS[this.stepIdx];
     this.actionIdx = k;
+    this.hintLevel = 0;
+    this.hintSig = null;
     if (k >= this.defs.length) {
       this.stepComplete();
       return;
@@ -239,6 +241,7 @@ export class EngineFlow extends EngineTalk {
     if (this.actions[this.actionIdx] !== act) return;
     const s = STEPS[this.stepIdx];
     this.wrongTimes = [];
+    this.wrongRow = 0;
     if (this.actionIdx + 1 < this.defs.length) {
       this.startAction(this.actionIdx + 1);
       this.save();

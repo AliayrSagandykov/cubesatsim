@@ -1,6 +1,7 @@
 // pick — the learner finds and taps objects, wires or places (in order, or in any order; some need several taps).
 // Reads from the step data: targets ([{obj | wire | dest, effect}]), ordered, taps, tool
 // Writes: the `effect` operations of the picked targets
+import { MEANS } from '../config.js';
 import { t } from '../i18n.js';
 import { Action } from './base.js';
 
@@ -101,13 +102,26 @@ export class Pick extends Action {
     if (tg.wire) {
       this.e.ui.toast(t('m.tug'), 'good');
       const w = this.w.wires.get(tg.wire);
-      this.fx.traceWire(w, 0x3edc81, 0.5);
+      this.fx.traceWire(w, MEANS.ok, 0.5);
     } else if (this.step.id === 'bottom-melt') this.e.ui.toast(t('m.jackFirm'), 'good');
     this.e.audio.tick();
     this.updateMarkers();
     this.refresh();
     if (this.found.size === this.d.targets.length) this.later(() => this.done(), 250);
     return true;
+  }
+  hintPlan() {
+    const i = this.d.taps ? 0 : this.d.targets.findIndex((_, k) => !this.found.has(k));
+    const tg = this.d.targets[i];
+    if (!tg) return null;
+    const key = this.d.taps ? 'tap' : tg.dest ? 'plug' : tg.wire ? 'tug' : this.d.tool === 'iron' ? 'align' : 'find';
+    const x = tg.dest ? this.w.dests.get(tg.dest).label : tg.wire ? '' : t(this.nameKey(tg.obj)).split(' — ')[0];
+    const at = { id: i };
+    const steps = [
+      { k: key + '.a', at },
+      { k: key + '.b', at, g: 'tap' },
+    ];
+    return { key, v: { x, ...this.left() }, tool: this.d.tool, at, g: 'tap', steps, end: 'count' };
   }
   checklist() {
     if (this.d.ordered) {

@@ -1,20 +1,34 @@
 // UI, last part: pop-ups — help, handbook, information about a part, short messages.
-// This class has all the parts above it: base → zones → menu → progress → dock → toolbar → tray → panels.
+// This class has all the parts above it: base → zones → layers → menu → progress → dock → toolbar →
+// tray → panels → ask.
 // Styles: css/popups.css. The handbook itself: handbook.js.
 import { t } from '../i18n.js';
 import { STEPS } from '../data/index.js';
 import { DIAGRAMS, TALK_TITLES } from '../diagrams.js';
 import { $, h, esc, CHECK } from './dom.js';
-import { UIPanels } from './panels.js';
+import { UIAsk } from './ask.js';
+import { gtimeout, gclear, pauseClock, resumeClock } from '../clock.js';
 
-export class UI extends UIPanels {
+const KEYS = [
+  [['Esc', 'P'], 'esc'],
+  [['Enter', '␣'], 'go'],
+  [['1', '2', '3'], 'num'],
+  [['H'], 'hint'],
+  [['?'], 'help'],
+  [['I'], 'card'],
+  [['←', '→'], 'step'],
+  [['F'], 'flip'],
+];
+export class UI extends UIAsk {
   // "?" pop-up: everything the old card held — why, details, diagram, video time code, checklist, Back / Hint
   helpPop(on) {
     const e = this.e;
     const p = $('#helpPop');
     if (!on) {
+      if (p.classList.contains('hidden')) return;
       p.classList.add('hidden');
-      $('#shield').classList.add('hidden');
+      resumeClock('help');
+      if (!e.paused) e.coach.resume();
       this.layout();
       return;
     }
@@ -72,6 +86,12 @@ export class UI extends UIPanels {
     if (ul.children.length) sc.appendChild(ul);
     if (s.id === 'wrap-power')
       sc.appendChild(h('p', 'text', `<b>${esc(t('ui.troubleTitle'))}.</b> ${esc(t('ui.trouble'))}`));
+    // the keyboard map (engine/input.js); not on a phone or a tablet
+    if (matchMedia('(pointer: fine)').matches) {
+      const d = h('details', 'talk keys');
+      d.innerHTML = `<summary>${esc(t('ui.keys'))}</summary><dl>${KEYS.map(([k, id]) => `<dt>${k.map((x) => `<kbd>${esc(x)}</kbd>`).join(' ')}</dt><dd>${esc(t('ui.keys.' + id))}</dd>`).join('')}</dl>`;
+      sc.appendChild(d);
+    }
     const row = h('div', 'btnrow');
     const back = h('button', 'btn ghost small', esc(t('ui.back')));
     back.disabled = e.mode !== 'guided' || e.prevIdx(e.stepIdx) === e.stepIdx;
@@ -97,7 +117,8 @@ export class UI extends UIPanels {
     row.append(back, hint, rec, hbb);
     p.appendChild(row);
     p.classList.remove('hidden');
-    $('#shield').classList.remove('hidden');
+    pauseClock('help');
+    e.coach.pause();
     this.layout();
   }
   openHandbook(opts = {}) {
@@ -112,8 +133,8 @@ export class UI extends UIPanels {
     const el = $('#toast');
     el.textContent = text;
     el.className = 'show ' + kind;
-    clearTimeout(this.toastT);
-    this.toastT = setTimeout(() => {
+    gclear(this.toastT);
+    this.toastT = gtimeout(() => {
       el.className = '';
     }, 2600);
   }

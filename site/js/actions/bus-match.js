@@ -86,6 +86,20 @@ export class BusMatch extends Action {
     }
     return d;
   }
+  hintPlan() {
+    const slot = ['10', '7'].find((s) => !this.placed[s]);
+    if (!slot) return null;
+    const c = this.right(slot);
+    const chips = this.chips.filter((x) => !Object.values(this.placed).includes(x));
+    const chip = { el: () => document.querySelectorAll('#cardBody .chipbtn')[chips.indexOf(c)] };
+    const to = { el: () => document.querySelectorAll('#cardBody .tb-slot')[slot === '10' ? 0 : 1] };
+    const steps = [
+      { k: 'bus.a', at: chip, g: 'tap' },
+      { k: 'bus.b', at: to, g: 'tap' },
+    ];
+    const v = { x: t('tb.chip.' + c), d: t('tb.slot.' + slot), r: t('tb.why'), ...this.left() };
+    return { key: 'bus', v, at: { ...chip, to }, g: 'pin', steps, end: 'count' };
+  }
   checklist() {
     return [
       {

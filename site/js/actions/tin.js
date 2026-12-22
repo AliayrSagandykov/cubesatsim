@@ -3,7 +3,7 @@
 // Writes: wire ends (twisted, tinned), joints
 import { t } from '../i18n.js';
 import { Action } from './base.js';
-import { HoldSolder } from './hold-solder.js';
+import { SC, HoldSolder } from './hold-solder.js';
 import { Solder } from './solder.js';
 
 export class Tin extends Action {
@@ -113,6 +113,20 @@ export class Tin extends Action {
   }
   widget() {
     return Solder.prototype.widget.call(this);
+  }
+  hintPlan() {
+    const k = this.targets.findIndex((x) => !this.isDone(x));
+    if (k < 0) return null;
+    const twist = this.targets[k].wire && this.stateOf(this.targets[k]) === 'strip';
+    const key = twist ? 'twist' : 'tin';
+    const at = { id: k };
+    const g = twist ? 'tap' : 'hold';
+    const steps = [
+      { k: key + '.a', at },
+      { k: key + '.b', at, g },
+    ];
+    const v = { h: t('tool.hand'), s: this.sec(SC.heat + SC.fill), ...this.left() };
+    return { key, v, tool: twist ? 'hand' : 'iron', at, g, steps, end: 'count', sig: twist ? 'twist' : '' };
   }
   checklist() {
     const N = this.targets.length;

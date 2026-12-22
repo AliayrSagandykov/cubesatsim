@@ -127,25 +127,10 @@ export default {
     'Подсказываю: правильный вариант отмечен зелёным.',
     'Let me help: the right option is marked in green.',
   ],
-  'coach.idle.tool': [
-    'Төмендегі панельден «{x}» құралын алып, сары нысанды бас.',
-    'Возьми инструмент «{x}» на панели внизу и нажми на жёлтую цель.',
-    'Take the {x} from the bar below and tap the yellow target.',
-  ],
-  'coach.idle.look': [
-    'Сары нысанға қара — келесі әрекет сонда.',
-    'Посмотри на жёлтую цель — там следующее действие.',
-    "Look for the yellow target — that's the next move.",
-  ],
   'coach.idle.tray': [
     'Төмендегі науадан бөлшекті таңда, сосын сары сұлбаны бас.',
     'Выбери деталь в лотке внизу, потом нажми на жёлтый силуэт.',
     'Pick the part in the tray below, then tap the yellow outline.',
-  ],
-  'coach.idle.card': [
-    'Оң жақтағы карточкаға қара — тапсырма сонда.',
-    'Посмотри на карточку справа — задание там.',
-    'Look at the card on the right — the task is there.',
   ],
   'coach.skip.offer': [
     'Шын мәнінде әр істікше сол 2–3 секундта дәнекерленеді. Қалғандарын айналдырып жіберуге болады — немесе қолмен жалғастыра бер.',

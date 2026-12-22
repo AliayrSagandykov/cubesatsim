@@ -95,6 +95,43 @@ await proof('camera', async (b) => {
         await page.evaluate(() => window.__sim.completeAction());
       }
     }
+    // the camera rect of the work does not depend on what happens to stand in the coach's box: neither the buttons of the
+    // dialogue when the step begins, nor a hint (v7 lost up to 23 % of the picture that way, and the labels with it)
+    const free = () => page.evaluate(() => [window.__sim.camFree().w, window.__sim.camFree().h].join('×'));
+    for (const id of ['solder-header', 'solder-board3', 'solder-reg', 'solder-board2']) {
+      await page.evaluate((x) => {
+        const S = window.__sim;
+        S.goto(x);
+        for (let g = 0; g < 30 && S.beat() === 'say'; g++) S.advance();
+        S.relayout();
+      }, id);
+      const first = await free();
+      const again = await page.evaluate(() => {
+        const S = window.__sim,
+          ui = S.eng.ui;
+        ui._hk = ui._crK = null; // forget the measured heights, measure again without the dialogue
+        S.relayout();
+        return [S.camFree().w, S.camFree().h].join('×');
+      });
+      for (let k = 0; k < 2; k++) await page.evaluate(() => (window.__sim.eng.hint(), window.__sim.relayout()));
+      const hinted = await free();
+      checks += 2;
+      const at = `${vp.width}x${vp.height} ${id}: camera rect ${first}`;
+      if (again !== first) problems.push(`${at} after the dialogue, ${again} without it`);
+      if (hinted !== first) problems.push(`${at} → ${hinted} by a hint`);
+    }
+    if (vp.width === 1470) {
+      const n = await page.evaluate(() => {
+        const S = window.__sim;
+        S.goto('solder-board3');
+        for (let g = 0; g < 30 && S.beat() === 'say'; g++) S.advance();
+        S.renderOnce();
+        const seen = (x) => getComputedStyle(x).display !== 'none' && x.textContent;
+        return [...document.querySelectorAll('#labels .mk span')].filter(seen).length;
+      });
+      checks++;
+      if (n !== 6) problems.push(`solder-board3: ${n} of 6 labels on the board`);
+    }
     if (errors.length) problems.push(`${vp.width}x${vp.height} console: ${errors.slice(0, 3).join(' | ')}`);
     console.log(
       `${vp.width}x${vp.height}: tightest margins`,

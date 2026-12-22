@@ -1,4 +1,4 @@
-// UI, part 8: the side panels — the step card (with telemetry, diagram, summary), free build list, Inspect.
+// UI, part 9: the side panels — the step card (with telemetry, diagram, summary), free build list, Inspect.
 // Styles: css/panels.css. The buttons inside the card belong to the action (its widget()).
 // Must not change the world: it calls the engine.
 import { t, getLang, has as hasKey } from '../i18n.js';
@@ -38,9 +38,9 @@ export class UIPanels extends UITray {
     // action controls (dials, toggles, play-grounds …) → the panel; questions → the pop-up
     const ask = act && !act.doneFlag && ['check', 'predict', 'flightquiz', 'safety'].includes(def?.type);
     body.innerHTML = '';
-    $('#askBody').innerHTML = '';
+    $('#askQ').innerHTML = '';
     const w = act && !act.doneFlag ? act.widget() : null;
-    if (w) (ask ? $('#askBody') : body).appendChild(w);
+    if (w) (ask ? $('#askQ') : body).appendChild(w);
     if (s.version && !e.stepDone) {
       const seg = h('div', 'seg');
       seg.setAttribute('role', 'group');
@@ -79,6 +79,7 @@ export class UIPanels extends UITray {
     if (!$('#helpPop').classList.contains('hidden')) this.helpPop(true);
     this.renderProgress();
     this.layout();
+    this.askSync();
   }
   refreshCard() {
     clearTimeout(this._rc);
@@ -146,6 +147,9 @@ export class UIPanels extends UITray {
     const e = this.e;
     const p = $('#sbxPanel');
     if (e.mode !== 'sandbox' || e.sbxTask) return;
+    e.coach.setObjective(t('sbx.left'), ''); // not the objective of the last guided step
+    e.coach.setObjAction(null);
+    e.coach.setObjInfo(null);
     const S = e.state.sandbox;
     const done = new Set(S.done);
     let html = `<div class="eyebrow">${esc(t('sbx.title'))}</div><div class="eyebrow-rule"></div><h2>${esc(t('sbx.left'))}</h2>

@@ -90,6 +90,21 @@ export class Screw extends Action {
     this.refresh();
     if (this.order.length === this.d.screws.length) this.later(() => this.done(), 300);
   }
+  // the next screw: after an odd number of corner screws the one opposite the last
+  nextScrew() {
+    if (this.d.crisscross && this.order.length % 2 === 1)
+      return (this.d.screws.indexOf(this.order[this.order.length - 1]) + 2) % 4;
+    return this.d.screws.findIndex((s) => !this.order.includes(s));
+  }
+  hintPlan() {
+    const at = { id: this.nextScrew() };
+    const steps = [
+      { k: this.d.crisscross ? 'screwx.a' : 'screw.a', at },
+      { k: 'screw.b', at, g: 'hold' },
+    ];
+    const v = { s: this.sec(CONFIG.screw.fill), ...this.left() };
+    return { key: 'screw', v, tool: 'driver', at, g: 'hold', steps, end: 'count' };
+  }
   checklist() {
     const N = this.d.screws.length;
     return [

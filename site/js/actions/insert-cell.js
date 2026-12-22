@@ -162,6 +162,20 @@ export class InsertCell extends Action {
       },
     );
   }
+  hintPlan() {
+    const slot = this.d.cells.findIndex((_, k) => !this.inn.has(k));
+    if (slot < 0) return null;
+    const low = CONFIG.pack.cells[this.d.cells[slot]].spring === 'bottom';
+    const tile = { tile: this.sel ?? this.d.cells.findIndex((_, k) => !this.usedTray?.has(k)) };
+    const at = { id: 'slot' + slot };
+    const steps = [
+      { k: 'cell.a', at: tile, g: 'tap' },
+      { k: 'cell.b', at: tile },
+      { k: 'cell.c', at, g: 'tap' },
+    ];
+    const v = { w: t(low ? 'hint.low' : 'hint.high'), p: t(low ? 'ui.plusUp' : 'ui.minusUp'), ...this.left() };
+    return { key: 'cell', v, at, g: 'tap', steps, end: 'count' };
+  }
   checklist() {
     const N = this.d.cells.length;
     return [

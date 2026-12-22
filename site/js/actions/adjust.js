@@ -73,8 +73,8 @@ export class Adjust extends Action {
       `${(60 + 50 * Math.sin((deg * Math.PI) / 180)).toFixed(1)} ${(62 - 50 * Math.cos((deg * Math.PI) / 180)).toFixed(1)}`;
     const arc = (a, b, col, w) =>
       `<path d="M${P(a)} A50 50 0 0 1 ${P(b)}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
-    const gauge = `<svg class="gauge" viewBox="0 0 120 70" aria-hidden="true">${arc(-90, -18, '#7d8bb8', 10)}${arc(-18, 18, '#3EDC81', 13)}${arc(18, 90, '#FF4B4B', 10)}
-      <g class="needle"><line x1="60" y1="62" x2="60" y2="18" stroke="#FFD21A" stroke-width="4" stroke-linecap="round"/></g><circle cx="60" cy="62" r="5" fill="#FFD21A"/></svg>`;
+    const gauge = `<svg class="gauge" viewBox="0 0 120 70" aria-hidden="true">${arc(-90, -18, '#7d8bb8', 10)}${arc(-18, 18, 'var(--ok)', 13)}${arc(18, 90, 'var(--no)', 10)}
+      <g class="needle"><line x1="60" y1="62" x2="60" y2="18" stroke="var(--act)" stroke-width="4" stroke-linecap="round"/></g><circle cx="60" cy="62" r="5" fill="var(--act)"/></svg>`;
     el.innerHTML = `<div class="dial"><div class="nudges"><button class="btn small lo2" aria-label="${t('ui.lower')} ++">◀◀</button><button class="btn small lo" aria-label="${t('ui.lower')}">◀</button></div>
       <div class="readout">${this.easy ? gauge : '<div class="lcd"></div>'}<div class="state"></div></div>
       <div class="nudges"><button class="btn small hi2" aria-label="${t('ui.raise')} ++">▶▶</button><button class="btn small hi" aria-label="${t('ui.raise')}">▶</button></div></div>
@@ -126,6 +126,24 @@ export class Adjust extends Action {
       return true;
     }
     return false;
+  }
+  hintPlan() {
+    const C = CONFIG.volt;
+    const v = {
+      a: this.fmt(C.min),
+      z: this.fmt(C.max),
+      u: this.e.unitV(),
+      b: t('ui.confirm'),
+      q: this.v > C.max ? '◀◀' : '▶▶',
+    };
+    const at = { id: 'pot' };
+    const steps = [
+      { k: 'adjust.a', at, g: 'circle' },
+      { k: 'adjust.b', at: { sel: this.v > C.max ? '#cardBody .lo2' : '#cardBody .hi2' }, g: 'tap' },
+      { k: 'adjust.c', at: { sel: '#cardBody .lcd, #cardBody .gauge' } },
+      { k: 'adjust.d', at: { sel: '#cardBody .go' }, g: 'tap' },
+    ];
+    return { key: 'adjust', v, at, g: 'circle', steps, sig: '' };
   }
   checklist() {
     return [

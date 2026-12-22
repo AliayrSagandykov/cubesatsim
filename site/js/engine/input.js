@@ -1,6 +1,6 @@
 // Engine, part 8: pointer, touch and keyboard. Passes them on to the current action, Inspect or the camera.
 // Pointer events only (they work in Chrome and Safari). Must not contain rules of an action.
-// A new keyboard key: onKey. The gestures of the camera itself: camera/view.js.
+// A new keyboard key: onKey, and a line in the help table. The gestures of the camera itself: camera/view.js.
 import { TOOLS } from '../data/index.js';
 import { gnow } from '../clock.js';
 import { EngineTools } from './tools.js';
@@ -15,6 +15,8 @@ export class EngineInput extends EngineTools {
     document.addEventListener(
       'pointerdown',
       () => {
+        this.byTab = false;
+        if (this.ui.top === 'pause') return;
         this.lastActivity = gnow();
         this.idleStage = 0;
         this.ui.hidePointer?.();
@@ -27,7 +29,7 @@ export class EngineInput extends EngineTools {
       this.lastY = y;
       this.pointers.set(ev.pointerId, { x, y });
       this.audio.unlock();
-      if (this.paused || this.mode === 'menu') return;
+      if (this.ui.top) return; // a window is open (browsers without `inert`)
       if (this.pointers.size > 1) {
         const a = this.actions[this.actionIdx];
         if (a?.secondPointer && (a.hold?.active || a.cur != null)) {
@@ -69,6 +71,10 @@ export class EngineInput extends EngineTools {
     const up = (ev) => {
       const [x, y] = pos(ev);
       this.pointers.delete(ev.pointerId);
+      if (this.paused && this.consumed === ev.pointerId) {
+        this._held = [x, y, ev]; // let go during a pause: the action hears of it when the game goes on
+        return;
+      }
       if (this.consumed === ev.pointerId) {
         this.consumed = null;
         const a = this.actions[this.actionIdx];
@@ -89,59 +95,136 @@ export class EngineInput extends EngineTools {
     });
     c.addEventListener('contextmenu', (e) => e.preventDefault());
     window.addEventListener('keydown', (ev) => this.onKey(ev));
+    // a Space that has already done its work must not press the focused button as well when it is let go
+    window.addEventListener('keyup', (ev) => {
+      if (ev.code !== 'Space' || !this._spaceUsed) return;
+      this._spaceUsed = false;
+      ev.preventDefault();
+    });
   }
-  onKey(ev) {
-    this.lastActivity = gnow();
-    const tag = ev.target?.tagName;
-    const inField = tag === 'INPUT' || tag === 'TEXTAREA';
-    const modalOpen = !document.getElementById('modal').classList.contains('hidden');
-    if (this.ui.hb?.open) {
-      if (ev.key === 'Escape') {
-        ev.preventDefault();
-        this.ui.hb.close();
-      }
-      return;
-    }
-    if (ev.key === 'Escape') {
-      if (modalOpen) this.ui.modalClose?.();
-      else if (document.getElementById('rail').classList.contains('open')) this.ui.toggleDrawer(false);
-      else if (this.paused) this.resume();
-      else if (this.inspect) this.toggleInspect(false);
-      else if (this.mode === 'guided' || this.mode === 'sandbox') this.pause();
-      return;
-    }
-    if (inField || modalOpen || this.mode === 'menu') return;
-    if (ev.key === 'p' || ev.key === 'P' || ev.key === 'з' || ev.key === 'З') {
-      this.paused ? this.resume() : this.pause();
-      return;
-    }
-    if (this.paused) return;
-    if (this.coach.blocking && (ev.key === 'Enter' || (ev.code === 'Space' && this.coach.cur?.gate === 'tap'))) {
-      this.coach.tap();
-      if (this.coach.blocking) this.coach.ack();
-      ev.preventDefault();
-      return;
-    }
+  releaseHeld() {
+    const h = this._held;
+    this._held = null;
+    if (!h) return;
+    this.consumed = null;
+    if (!this.pointers.size) this.stage.controls.enabled = true;
     const a = this.actions[this.actionIdx];
-    if (a && !a.doneFlag && a.key(ev)) {
+    if (a && !a.doneFlag) a.up(...h);
+  }
+  // The whole keyboard. The same table stands in the help pop-up (ui/popups.js, texts ui.keys.*):
+  //   Esc        closes the top window, else leaves Inspect, else opens / closes the pause menu; P the same
+  //   Enter ␣    dialogue: finish the line, then go on; otherwise the one yellow button
+  //   1 2 3      question: the answer; otherwise the tools
+  //   H ? I      hint · help · handbook card of the tool in hand
+  //   ← →        step back / next, unless the action uses them (dials); F flips
+  // One key press does one thing. While paused only Esc, P, Enter and Tab work.
+  onKey(ev) {
+    const k = ev.key;
+    const code = ev.code;
+    const top = this.ui.top;
+    const tgt = ev.target;
+    const inField = /^(INPUT|TEXTAREA|SELECT)$/.test(tgt?.tagName || '');
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return; // a dial or a tile has used it already
+    if (top !== 'pause') this.lastActivity = gnow();
+    const used = () => {
       ev.preventDefault();
+      if (code === 'Space') this._spaceUsed = true;
+    };
+    // a button clicked with the mouse keeps the focus, but Enter then means the yellow button, not that one again
+    if (k === 'Tab') {
+      this.byTab = true;
+      return this.ui.trapTab(ev);
+    }
+    const typing = inField && !/^(checkbox|range|radio|button)$/.test(tgt.type || '');
+    const isP = code === 'KeyP' || /^[pPзЗ]$/.test(k);
+    if (k === 'Escape' || (isP && !typing)) {
+      used();
+      if (ev.repeat) return;
+      if (this.ui.closeTop()) return;
+      if (this.paused) this.resume();
+      else if (this.inspect) this.toggleInspect(false);
+      else this.pause(); // does nothing in the main menu
       return;
     }
-    if (ev.code === 'Space') {
-      ev.preventDefault();
+    const go = k === 'Enter' || code === 'Space';
+    // inside a window the focused button is pressed by the browser; nothing below it hears the key
+    if (top && top !== 'ask') {
+      if (go && ev.repeat) used();
+      else if (k === 'Enter' && (!this.ui.focusIn(top) || inField)) {
+        used();
+        this.ui.primary()?.click();
+      } else if (top === 'pause' && !this.ui.focusIn(top)) used();
       return;
     }
-    if (ev.key === 'h' || ev.key === 'H') {
-      this.hint();
+    if (typing) return;
+    // the opening dialogue
+    if (this.coach.blocking && this.beat === 'say') {
+      if (!go) {
+        if (this.commonKey(ev, k, code)) used();
+        else this.stepKey(ev, k);
+        return;
+      }
+      if (tgt.closest?.('.c-reply, #topbar') && !ev.repeat) return; // his reply buttons, the top bar: the button itself
+      used();
+      if (!ev.repeat) this.coach.enter();
       return;
     }
-    if (/^[1-8]$/.test(ev.key)) {
-      this.selectTool(TOOLS[+ev.key - 1]);
+    if (top === 'ask') {
+      if (go) {
+        const b = this.ui.primary();
+        if (b && !tgt.closest?.('#topbar')) {
+          used();
+          if (!ev.repeat) b.click();
+        } else if (ev.repeat) used();
+        return; // on a focused answer: the browser presses it
+      }
+      const n = /^[1-9]$/.test(k) ? +k : 0;
+      if (n) {
+        used();
+        if (!ev.repeat) document.querySelectorAll('#askQ .qz-btn:not(:disabled)')[n - 1]?.click();
+        return;
+      }
+      if (this.commonKey(ev, k, code)) used();
+      else this.stepKey(ev, k);
       return;
     }
-    if (tag === 'BUTTON' || tag === 'SUMMARY') return;
-    if (this.mode !== 'guided') return;
-    if (ev.key === 'ArrowRight' && !this.nextLocked) this.next();
-    if (ev.key === 'ArrowLeft') this.back();
+    if (inField && /^Arrow/.test(k)) return; // a slider in the panel
+    const a = this.actions[this.actionIdx];
+    if (a && !a.doneFlag && !this.inspect && !(ev.repeat && !/^Arrow/.test(k)) && a.key(ev)) return used();
+    if (go) {
+      if (tgt !== this.canvas && this.byTab && tgt.closest?.('button, summary, input, .blk, [tabindex]')) {
+        if (ev.repeat) used();
+        return; // the focused control
+      }
+      used();
+      if (!ev.repeat) this.ui.primary()?.click();
+      return;
+    }
+    if (/^[1-8]$/.test(k)) {
+      if (!ev.repeat) this.selectTool(TOOLS[+k - 1]);
+      return;
+    }
+    if (this.commonKey(ev, k, code)) return used();
+    this.stepKey(ev, k);
+  }
+  stepKey(ev, k) {
+    if (this.mode !== 'guided' || this.inspect || ev.repeat) return;
+    if (k === 'ArrowRight' && !this.nextLocked) this.next();
+    if (k === 'ArrowLeft') this.back();
+  }
+  // H, ?, I — the same in the dialogue, in a question and at work
+  commonKey(ev, k, code) {
+    const is = (c, re) => code === c || re.test(k);
+    const hint = is('KeyH', /^[hHрР]$/),
+      card = is('KeyI', /^[iIшШ]$/),
+      help = k === '?';
+    if (!hint && !card && !help) return false;
+    if (ev.repeat) return true;
+    if (card) this.ui.openHandbook(this.tool === 'hand' ? {} : { tab: 'tools', id: this.tool });
+    else if ((this.mode === 'guided' || this.sbxTask) && !this.inspect) {
+      if (help) this.ui.helpPop(true);
+      else if (!this.coach.blocking) this.hint(); // while he speaks or explains there is nothing to do yet
+    }
+    return true;
   }
 }

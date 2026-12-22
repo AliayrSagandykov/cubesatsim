@@ -29,14 +29,14 @@ export class Coach {
     const root = document.createElement('div');
     root.id = 'coach';
     root.className = 'hidden empty';
-    root.innerHTML = `<div class="c-body"></div><div class="c-face" role="img"></div><div class="c-bubble" role="status" aria-live="polite"><div class="c-obj" hidden><span class="c-obj-t"></span><button class="c-obj-i" hidden></button><span class="c-obj-n"></span></div><button class="c-objact btn primary" hidden></button><div class="c-name"></div><button class="c-replay" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><p class="c-text"></p><div class="c-prog"><span></span></div><div class="c-foot"><span class="c-replies"></span><button class="c-ok btn primary small hidden"></button><button class="c-more hidden"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>`;
+    root.innerHTML = `<div class="c-body"></div><div class="c-face" role="img"></div><div class="c-bubble" role="status" aria-live="polite"><div class="c-obj" hidden><span class="c-obj-t"></span><button class="c-obj-i" hidden></button><span class="c-obj-n"></span></div><button class="c-objact btn primary" hidden></button><div class="c-name"></div><button class="c-replay" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><p class="c-text"></p><div class="c-foot"><span class="c-replies"></span><button class="c-ok btn primary small hidden"></button><button class="c-more hidden"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>`;
     root.querySelector('.c-face').innerHTML = coachSVG(AVATAR_VIEW, 'face').replace('xMidYMax', 'xMidYMid');
     root.querySelector('.c-body').innerHTML = coachSVG();
     root
       .querySelector('.c-bubble')
       .insertAdjacentHTML(
         'beforeend',
-        '<div class="c-btns"><button class="c-back"></button><button class="c-hint"></button><button class="c-help">?</button></div>',
+        '<div class="c-btns"><button class="c-back"></button><button class="c-hint"><span></span><i class="dots3"><b></b><b></b><b></b></i></button><button class="c-help">?</button></div>',
       );
     document.getElementById('app').appendChild(root);
     this.el = root;
@@ -47,7 +47,6 @@ export class Coach {
     this.okBtn = root.querySelector('.c-ok');
     this.moreBtn = root.querySelector('.c-more');
     this.replayBtn = root.querySelector('.c-replay');
-    this.progEl = root.querySelector('.c-prog span');
     root.querySelector('.c-bubble').addEventListener('click', (ev) => {
       if (ev.target.closest('.c-ok') || ev.target.closest('.c-replay')) return;
       this.tap();
@@ -132,19 +131,16 @@ export class Coach {
     o.querySelector('.c-obj-t').textContent = text || '';
     o.querySelector('.c-obj-n').textContent = count || '';
   }
-  // listen-first: an unheard step intro / question / mistake explanation blocks play until it has been spoken
-  get listening() {
-    const m = this.cur;
-    return !!(m && m.must && !m.listened);
-  }
+  // a line with a gate waits for the learner: 'tap' = the dialogue, true = «Понял». Nobody ever has to wait for a line.
   get blocking() {
     const m = this.cur;
-    return !!(m && ((m.gate && !m.acked) || (m.must && !m.listened)));
+    return !!(m && m.gate && !m.acked);
   }
   get busy() {
     return !!this.cur;
   }
-  // items: strings or {k, text}. opts: {mood, gate, listen, force, minTime, queue}
+  // items: strings or {k, text}. opts: {mood, pose, gate, replies, queue, quiet}
+  // quiet: the text already stands on the screen (a question in its pop-up), the pop-up does not repeat it
   say(items, opts = {}) {
     if (!Array.isArray(items)) items = [items];
     items = items
@@ -153,9 +149,6 @@ export class Coach {
       .filter((x) => x.text);
     if (!items.length) return Promise.resolve();
     return new Promise((resolve) => {
-      const heard = this.e.state.heard || (this.e.state.heard = {});
-      const hk = (it) => it.k && `${it.k}|${getLang()}|${this.e.level}`;
-      const must = !!opts.listen && (opts.force || items.some((it) => !it.k || !heard[hk(it)]));
       const msg = {
         items,
         i: 0,
@@ -163,14 +156,12 @@ export class Coach {
         gate: opts.gate || false,
         replies: opts.replies || null,
         pose: opts.pose,
-        must,
-        listened: !must,
+        quiet: !!opts.quiet,
+        steps: opts.steps || null, // a sequence of the hint: one line at a time, «Дальше» in between
         resolve,
-        minTime: opts.minTime ?? 0,
         start: gnow(),
         typed: 0,
         acked: false,
-        hk,
       };
       this.history.push(items.map((x) => x.text).join(' '));
       if (this.cur && this.blocking) {
@@ -192,10 +183,9 @@ export class Coach {
     this.el.querySelector('.c-replies').innerHTML = '';
     this.el.querySelector('.c-name').textContent = CONFIG.coach.name[getLang()] || t('coach.name');
     this.okBtn.textContent = t('coach.ok');
-    msg.need = msg.items.map((it) => this.e.listenTime(it.text));
-    msg.got = msg.items.map(() => 0);
-    this.el.classList.toggle('must', msg.must);
+    this.el.classList.toggle('hinting', msg.pose === 'lean');
     this.startBubble();
+    this.e.ui?.askSync?.();
     this.e.audio.pop();
     this.e.audio.duck();
   }
@@ -210,6 +200,7 @@ export class Coach {
     this.okBtn.classList.add('hidden');
     this.moreBtn.classList.add('hidden');
     this.el.classList.add('typing');
+    if (this.el.classList.contains('cmp')) this.e.ui?.layout(); // his line may need more room
     this.spokenLog.push({ k: it.k, text: it.text });
     m.voice = this.e.voice ? this.e.voice.speak(it.text, { key: it.k, lang: getLang(), level: this.e.level }) : null;
     if (m.voice) {
@@ -227,13 +218,9 @@ export class Coach {
       m.spoken = true;
       this.render();
     }
+    m.steps?.(m.i);
+    this.render(); // the button that leads on is there from the first letter
     this.replayBtn.hidden = !(this.e.voice?.enabled && this.e.voice.usable());
-  }
-  bubbleListened(m) {
-    // has the current bubble been heard long enough?
-    if (!m.must) return true;
-    if (m.voice) return m.spoken;
-    return m.typed >= m.full.length && gnow() - m.bubbleStart >= m.need[m.i];
   }
   render() {
     const m = this.cur;
@@ -242,38 +229,31 @@ export class Coach {
     this.el.classList.toggle('vn-wait', !!(m.gate === 'tap'));
     this.textEl.textContent = m.full.slice(0, Math.floor(m.typed));
     const last = m.i >= m.items.length - 1;
-    if (m.must && !m.listened) {
-      const total = m.need.reduce((a, b) => a + b, 0) || 1;
-      const done = m.need.slice(0, m.i).reduce((a, b) => a + b, 0) + Math.min(m.need[m.i], gnow() - m.bubbleStart);
-      this.progEl.style.width =
-        Math.min(
-          100,
-          (m.voice ? (m.i + m.voice.progress() / Math.max(1, m.full.length)) / m.items.length : done / total) * 100,
-        ).toFixed(1) + '%';
-    } else this.progEl.style.width = '0';
-    if (m.typed >= m.full.length) {
+    const full = m.typed >= m.full.length;
+    if (full) {
       this.el.classList.remove('typing');
       if (!this.e.voice?.speaking) this.el.classList.remove('talking');
-      const ok = this.bubbleListened(m);
-      if (last && ok && m.must && !m.listened) {
-        m.listened = true;
-        for (const it of m.items) if (it.k) this.e.state.heard[m.hk(it)] = 1;
-        this.el.classList.remove('must');
-        this.e.onListened?.();
-      }
-      this.moreBtn.classList.toggle('hidden', last || !ok);
-      const tapGate = m.gate === 'tap';
-      this.okBtn.classList.toggle('hidden', !(last && m.gate && !tapGate && m.listened));
-      if (last && tapGate && m.listened && !m.acked) {
-        this.moreBtn.classList.toggle('hidden', !!m.replies);
-        this.renderReplies(m);
-      }
-      this.el.classList.toggle('waittap', !!(last && tapGate && m.listened && !m.acked));
-      if (last && m.gate && !tapGate && m.listened && !m.okFocused) {
-        m.okFocused = true;
-        this.okBtn.focus({ preventScroll: true });
-      }
     }
+    // the way forward is there from the first letter: ▸ finishes the line or goes on, «Понял» closes an explanation
+    const tapGate = m.gate === 'tap';
+    const choose = last && full && tapGate && !m.acked && !!m.replies;
+    if (choose) this.renderReplies(m);
+    this.moreBtn.classList.toggle('lbl', !!m.steps);
+    this.moreBtn.dataset.l = m.steps ? t('hint.next') : '';
+    this.moreBtn.classList.toggle('hidden', choose || m.acked || (last && !tapGate));
+    this.okBtn.classList.toggle('hidden', !(last && m.gate === true && !m.acked));
+    this.footState();
+    this.el.classList.toggle('waittap', last && full && tapGate && !m.acked);
+    if (last && m.gate === true && !m.okFocused && !this.e.ui?.top) {
+      m.okFocused = true;
+      this.okBtn.focus({ preventScroll: true });
+    }
+  }
+  // the row under the text takes no room while it has no button
+  footState() {
+    const ft = this.el.querySelector('.c-foot');
+    const off = (sel) => ft.querySelector(sel).classList.contains('hidden');
+    ft.classList.toggle('empty', !ft.querySelector('.c-replies').children.length && off('.c-ok') && off('.c-more'));
   }
   update() {
     // called every animation frame by the engine
@@ -287,16 +267,7 @@ export class Coach {
       }, 130);
       this.blinkT = n + 2.5 + Math.random() * 3.5;
     }
-    {
-      const ft = this.el.querySelector('.c-foot');
-      if (ft) {
-        const e =
-          !ft.querySelector('.c-replies')?.children.length &&
-          ft.querySelector('.c-ok')?.classList.contains('hidden') &&
-          ft.querySelector('.c-more')?.classList.contains('hidden');
-        if (ft.classList.contains('empty') !== !!e) ft.classList.toggle('empty', !!e);
-      }
-    }
+    this.footState();
     {
       const talking = this.el.classList.contains('typing') || this.el.classList.contains('talking');
       const mo = talking ? ['h', 'o', 'h', 'c'][Math.floor(n / 0.11) % 4] : 'c';
@@ -312,16 +283,14 @@ export class Coach {
       this.render();
       return;
     }
-    if (m.must && !m.listened) this.render();
     const last = m.i >= m.items.length - 1;
-    if (!this.bubbleListened(m)) return;
-    const readT = m.voice ? 0.4 : Math.max(1.6 + m.full.length * 0.045, m.must ? m.need[m.i] : 0);
-    if (!last && n - m.bubbleStart > readT && (!m.voice || m.spoken)) {
+    const readT = m.voice ? 0.4 : 1.6 + m.full.length * 0.045;
+    if (!last && !m.steps && n - m.bubbleStart > readT && (!m.voice || m.spoken)) {
       m.i++;
       this.startBubble();
       return;
     }
-    if (last && !m.gate && !m.resolved && n - m.start >= m.minTime && (!m.voice || m.spoken)) {
+    if (last && !m.gate && !m.resolved && (!m.voice || m.spoken)) {
       m.resolved = true;
       m.resolvedAt = n;
       m.resolve();
@@ -332,7 +301,6 @@ export class Coach {
   tap() {
     const m = this.cur;
     if (!m) return;
-    if (m.must && !this.bubbleListened(m)) return; // the first listen cannot be skipped
     if (m.typed < m.full.length) {
       m.typed = m.full.length;
       this.render();
@@ -344,15 +312,22 @@ export class Coach {
       return;
     }
     this.e.voice?.stop();
-    if (m.gate === 'tap' && m.listened) {
+    if (m.gate === 'tap') {
       this.ack();
       return;
     } // tapping on = «Понятно»
-    if (!m.gate && !m.resolved && gnow() - m.start >= m.minTime) {
+    if (!m.gate && !m.resolved) {
       m.resolved = true;
       m.resolvedAt = gnow() - 1;
       m.resolve();
     }
+  }
+  // Enter / Space: finish the line, go on, and close an explanation — one thing per press
+  enter() {
+    const m = this.cur;
+    if (!m) return;
+    if (m.gate === true && m.i >= m.items.length - 1 && m.typed >= m.full.length) this.ack();
+    else this.tap();
   }
   // visual-novel replies («Понятно» / «Ещё раз» / «А зачем?»); one prompt at most per step (engine decides)
   renderReplies(m) {
@@ -382,12 +357,20 @@ export class Coach {
   }
   ack() {
     const m = this.cur;
-    if (!m || !m.gate || !m.listened) return;
+    if (!m || !m.gate || m.acked) return;
     m.acked = true;
     this.e.audio.click();
     this.e.voice?.stop();
     this.finishMsg(m);
     this.next();
+  }
+  // the learner did it before the sequence was over
+  endSteps() {
+    const m = this.cur;
+    if (!m?.steps || m.resolved) return;
+    m.steps = null;
+    m.items = m.items.slice(0, m.i + 1);
+    this.render();
   }
   finishMsg(m) {
     this.el.querySelector('.c-replies').innerHTML = '';
@@ -404,7 +387,9 @@ export class Coach {
     if (q) this.begin(q);
     else {
       this.okBtn.classList.add('hidden');
+      this.moreBtn.classList.add('hidden');
       this.cur = Object.assign(this.cur || {}, { gate: false, acked: true });
+      this.e.ui?.askSync?.();
     }
   }
   pause() {
@@ -417,10 +402,8 @@ export class Coach {
   flush() {
     this.e.voice?.stop();
     const fin = (m) => {
-      m.listened = true;
       m.spoken = true;
       if (m.gate) m.acked = true;
-      for (const it of m.items) if (it.k && m.hk) this.e.state.heard[m.hk(it)] = 1;
       this.finishMsg(m);
     };
     if (this.cur) {
@@ -431,7 +414,7 @@ export class Coach {
       this.cur.gate = false;
       this.render();
       this.okBtn.classList.add('hidden');
-      this.el.classList.remove('must', 'talking');
+      this.el.classList.remove('talking');
     }
     for (const q of this.queue) fin(q);
     this.queue = [];

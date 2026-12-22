@@ -15,7 +15,6 @@
   background:
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 14px),
     linear-gradient(180deg, var(--navy0), var(--navy1) 60%, var(--royal));
-  z-index: 30;
   transition: opacity 0.4s;
 }
 #loading.gone {
@@ -62,7 +61,6 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 28;
   display: flex;
   align-items: center;
   padding: 0 0 0 7vw;
@@ -156,8 +154,6 @@
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 27;
-  background: rgba(5, 9, 40, 0.62);
   display: grid;
   place-items: center;
   padding: 16px;
@@ -320,5 +316,53 @@
   #pauseOv .panel {
     gap: 6px;
     padding: 14px;
+  }
+}
+
+#loading {
+  z-index: var(--z-loading);
+}
+#menu,
+#pauseOv {
+  z-index: var(--z-menu);
+}
+
+/* ---------- v7: language row */
+#menu .m-langs {
+  margin: 0 0 18px;
+}
+#menu .m-cap {
+  display: block;
+  margin: 0 0 7px;
+  font: 700 13px/1.2 var(--body);
+  color: var(--muted);
+}
+#menu .m-langs .m-lang {
+  align-items: center;
+  min-height: 58px;
+  padding: 10px 6px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+#menu .m-langs .m-lang.cur {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--navy0);
+}
+@media (max-width: 760px) {
+  #menu .m-langs {
+    margin-bottom: 14px;
+  }
+  #menu .m-langs .m-lang {
+    min-height: 50px;
+  }
+}
+@media (max-height: 480px) {
+  #menu .m-langs {
+    margin-bottom: 8px;
+  }
+  #menu .m-langs .m-lang {
+    min-height: 44px;
+    padding: 4px 6px;
   }
 }

@@ -1,9 +1,10 @@
 // route — the learner takes a wire end and brings it to the right terminal or hole; wrong polarity is refused with a reason.
 // Reads from the step data: routes ([{wire, to, state}]), dests, label, q, wrongMsg, wrongFx, swapFault
 // Writes: wire states
-import { CONFIG } from '../config.js';
+import { CONFIG, MEANS } from '../config.js';
 import { t } from '../i18n.js';
 import { V, Action } from './base.js';
+import { gtimeout } from '../clock.js';
 
 export class Route extends Action {
   start() {
@@ -98,8 +99,8 @@ export class Route extends Action {
     this.w.sync();
     this.e.audio.snap();
     const w = this.w.wires.get(r.wire);
-    this.fx.traceWire(w, 0x3edc81, 0.5).then(() =>
-      setTimeout(() => {
+    this.fx.traceWire(w, MEANS.ok, 0.5).then(() =>
+      gtimeout(() => {
         if (w.glow) w.glow.visible = false;
         this.e.stage.dirty = true;
       }, 400),
@@ -127,7 +128,7 @@ export class Route extends Action {
     for (const [k, r] of this.routes.entries()) {
       const w = this.w.wires.get(r.wire);
       if (w?.mat) {
-        w.mat.emissive.set(this.sel === k ? 0x5bcbff : 0x000000);
+        w.mat.emissive.set(this.sel === k ? MEANS.info : 0x000000);
         w.mat.emissiveIntensity = this.sel === k ? 0.6 : 0;
       }
     }
@@ -135,6 +136,20 @@ export class Route extends Action {
   }
   explainKey() {
     return this.d.wrongMsg || null;
+  }
+  hintPlan() {
+    const k = this.sel ?? this.routes.findIndex((_, i) => !this.connected.has(i));
+    const r = this.routes[k];
+    if (!r) return null;
+    const d = this.w.dests.get(r.to);
+    const at = { id: 'w' + k },
+      to = { id: 'd:' + r.to };
+    const steps = [
+      { k: 'route.a', at, g: 'tap' },
+      { k: 'route.b', at: to, g: 'tap' },
+    ];
+    const v = { x: this.e.wireText(this.w.wires.get(r.wire))[0], d: d?.label || r.to, ...this.left() };
+    return { key: 'route', v, at: { ...at, to }, g: 'pin', steps, end: 'count' };
   }
   checklist() {
     const N = this.routes.length;

@@ -1,4 +1,4 @@
-// Voice path with a stubbed speech API (off by default), listen-first timing without any speech API.
+// Voice path with a stubbed speech API (off by default), the dialogue without any speech API.
 import { area, BASE, log, fail, browser } from './lib.mjs';
 
 // voice: stubbed speechSynthesis (order, cancel on pause, clip precedence) and no API at all
@@ -112,7 +112,7 @@ async function voiceTests() {
   else log('  ok no kk voice installed → Kazakh shown as text, never read with a Russian voice');
   if (errors.length) fail('[voice] errors: ' + errors.slice(0, 4).join(' | '));
   await ctx.close();
-  // no speech API at all + listen-first timing (text-only reading time)
+  // no speech API at all: text only
   const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   await ctx2.addInitScript(() => {
     try {
@@ -129,41 +129,23 @@ async function voiceTests() {
   q.on('console', (m) => {
     if (m.type() === 'error') e2.push(m.text());
   });
-  await q.goto(BASE + (BASE.includes('?') ? '&' : '?') + 'test=1&listen=1&lang=ru&level=medium');
+  await q.goto(BASE + (BASE.includes('?') ? '&' : '?') + 'test=1&lang=ru&level=medium');
   await q.waitForFunction('window.__sim && window.__sim.steps');
   await q.mouse.click(640, 400);
-  await q.evaluate(() => {
-    const S = window.__sim;
-    S.state.heard;
-    S.eng.state.heard = {};
-    S.goto('solder-esp32');
-  });
-  await q.waitForTimeout(300);
-  const b1 = await q.evaluate(() => ({ blocking: window.__sim.coach.blocking, text: window.__sim.coach.text }));
-  await q.evaluate(() => window.__sim.tapCoach());
-  const b2 = await q.evaluate(() => window.__sim.coach.blocking);
-  const t0l = Date.now();
-  let b3 = true;
-  while (Date.now() - t0l < 16000) {
-    await q.waitForTimeout(250);
-    b3 = await q.evaluate(() => {
-      const S = window.__sim;
-      S.tapCoach();
-      return S.coach.blocking;
-    });
-    if (!b3) break;
-  } // v4: a listened intro needs one tap to continue (visual novel)
-  const secs = (Date.now() - t0l + 300) / 1000;
-  if (!b1.blocking || !b2 || b3 || secs < 3.5) fail(`listen-first: ${JSON.stringify([b1.blocking, b2, b3, secs])}`);
-  else
-    log(
-      `  ok no speech API: text only; first listen (intro + question with its rule) cannot be skipped, unlocks after ${secs.toFixed(1)} s of reading time`,
-    );
   await q.evaluate(() => window.__sim.goto('solder-esp32'));
   await q.waitForTimeout(100);
-  await q.evaluate(() => window.__sim.tapCoach());
-  if (await q.evaluate(() => window.__sim.coach.blocking)) fail('listen-first: already heard line should be skippable');
-  else log('  ok already-heard intro is skippable');
+  // v7: nobody has to wait for a line — one tap finishes it, the next one goes on (also the first time it is heard)
+  const n = await q.evaluate(() => {
+    const S = window.__sim;
+    let k = 0;
+    while (S.coach.blocking && k < 20) {
+      S.tapCoach();
+      k++;
+    }
+    return k;
+  });
+  if (n >= 20) fail('no speech API: the dialogue cannot be tapped away');
+  else log(`  ok no speech API: text only; the dialogue is tapped away with ${n} taps`);
   if (e2.length) fail('[no-voice] errors: ' + e2.slice(0, 4).join(' | '));
   await ctx2.close();
 }

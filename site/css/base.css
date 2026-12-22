@@ -37,15 +37,25 @@
   --navy0: #0a1245;
   --navy1: #17309f;
   --royal: #2450e8;
-  --panel: rgba(16, 26, 110, 0.78);
-  --panel2: rgba(10, 18, 80, 0.86);
+  /* surfaces: nearly solid, so the same panel looks the same over the light work mat and the dark studio */
+  --panel: rgba(16, 26, 110, 0.92);
+  --panel2: rgba(10, 18, 80, 0.93);
+  --window: rgba(14, 23, 98, 0.97); /* everything that stops the game */
+  --bar: rgba(10, 18, 80, 0.93); /* top bar */
   --line: rgba(255, 255, 255, 0.92);
   --line2: rgba(185, 198, 255, 0.35);
   --yellow: #ffd21a;
   --cyan: #5bcbff;
   --green: #3edc81;
   --red: #ff4b4b;
-  --orange: #ff9a2e;
+  --orange: #ff9a2e; /* only a wire colour */
+  /* what a colour means — the same in every part of the interface; on the 3D model: MEANS in js/config.js */
+  --act: var(--yellow); /* act here: targets, the one yellow button */
+  --ok: var(--green); /* done, correct */
+  --no: var(--red); /* wrong, dangerous */
+  --info: var(--cyan); /* information, selected */
+  --edge: rgba(10, 18, 69, 0.85); /* dark edge of rings and labels: readable on the light mat and on the dark studio */
+  --off: 0.4; /* everything that cannot be pressed now */
   --text: #fff;
   --muted: #b9c6ff;
   --r: 16px;
@@ -56,6 +66,26 @@
   --head: 'URW Gothic', 'Lato Black', 'Lato', sans-serif;
   --body: 'Lato', system-ui, sans-serif;
   --stageH: 100%;
+  /* the order of the layers, bottom to top. Every z-index of the game is one of these; which window is the top one is
+     decided in js/ui/layers.js, the shared scrim lies directly below it */
+  --z-stage: 0;
+  --z-hud: 10; /* top bar, tools, tray, Next, cube, side panels, objective */
+  --z-note: 20; /* toast, step title, time-skip badge */
+  --z-coach: 30; /* the dialogue */
+  --z-hand: 32; /* the pointing hand */
+  --z-drag: 34; /* a part carried from the tray */
+  --z-ask: 40; /* a question */
+  --z-window: 50; /* help, chapters, handbook opened during play */
+  --z-menu: 60; /* pause, main menu */
+  --z-dialog: 70; /* settings, confirmations, handbook opened from a menu */
+  --z-loading: 80;
+  /* one scrim for everything that stops the game */
+  --ink: 5, 9, 40;
+  --scrim: rgba(var(--ink), 0.72);
+  --scrim-blur: 3px;
+  /* the spotlight of the dialogue: the same ink around the subject, one strength per level; at work only a hint of it */
+  --spot: rgba(var(--ink), 0.66);
+  --spot-edge: rgba(185, 198, 255, 0.55);
 }
 * {
   box-sizing: border-box;
@@ -221,9 +251,7 @@ svg {
   color: var(--navy0);
 }
 .btn.primary:disabled {
-  background: rgba(255, 210, 26, 0.25);
-  border-color: transparent;
-  color: rgba(10, 18, 69, 0.6);
+  opacity: var(--off);
   cursor: not-allowed;
 }
 .btn.ghost {
@@ -255,15 +283,15 @@ svg {
   border: 2px solid var(--line2);
 }
 .msg.bad {
-  border-color: var(--red);
+  border-color: var(--no);
   background: rgba(255, 75, 75, 0.12);
 }
 .msg.good {
-  border-color: var(--green);
+  border-color: var(--ok);
   background: rgba(62, 220, 129, 0.1);
 }
 .msg.info {
-  border-color: var(--cyan);
+  border-color: var(--info);
   background: rgba(91, 203, 255, 0.1);
 }
 .msg .t {
@@ -274,13 +302,13 @@ svg {
   margin-bottom: 4px;
 }
 .msg.bad .t {
-  color: var(--red);
+  color: var(--no);
 }
 .msg.good .t {
-  color: var(--green);
+  color: var(--ok);
 }
 .msg.info .t {
-  color: var(--cyan);
+  color: var(--info);
 }
 .seg {
   display: flex;

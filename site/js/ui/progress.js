@@ -1,8 +1,9 @@
-// UI, part 4: the top bar — chapter and step progress, the drawer with the list of steps.
+// UI, part 5: the top bar — chapter and step progress, the drawer with the list of steps.
 // Styles: css/topbar.css.
 // Must not decide which step can be reached: engine.canReach does.
 import { t } from '../i18n.js';
 import { CHAPTERS, STEPS } from '../data/index.js';
+import { pauseClock, resumeClock } from '../clock.js';
 import { $, h, esc } from './dom.js';
 import { UIMenu } from './menu.js';
 
@@ -25,11 +26,11 @@ export class UIProgress extends UIMenu {
     const bars = segs
       .map((v, i) => {
         const y = H - 2 - (i + 1) * hh;
-        return `<rect x="5" y="${(y + 0.6).toFixed(1)}" width="18" height="${(hh - 1.2).toFixed(1)}" rx="1.2" fill="rgba(185,198,255,.18)"/><rect x="5" y="${(y + 0.6).toFixed(1)}" width="${(18 * v).toFixed(1)}" height="${(hh - 1.2).toFixed(1)}" rx="1.2" fill="${v >= 1 ? '#3EDC81' : '#FFD21A'}"/>`;
+        return `<rect x="5" y="${(y + 0.6).toFixed(1)}" width="18" height="${(hh - 1.2).toFixed(1)}" rx="1.2" fill="rgba(185,198,255,.18)"/><rect x="5" y="${(y + 0.6).toFixed(1)}" width="${(18 * v).toFixed(1)}" height="${(hh - 1.2).toFixed(1)}" rx="1.2" fill="${v >= 1 ? 'var(--ok)' : 'var(--act)'}"/>`;
       })
       .join('');
     p.querySelector('.pg-ch').innerHTML =
-      `<svg class="pg-sat" viewBox="0 0 28 44" aria-hidden="true"><rect x="3" y="1" width="22" height="40" rx="3" fill="none" stroke="#B9C6FF" stroke-width="1.6"/>${bars}<path d="M14 1v-1" stroke="#FFD21A"/></svg><span class="pg-txt"><small>${esc(t('ui.chapterOf'))} ${ci + 1} / ${n}</small>${esc(t('ch.' + cur.ch))}</span>`;
+      `<svg class="pg-sat" viewBox="0 0 28 44" aria-hidden="true"><rect x="3" y="1" width="22" height="40" rx="3" fill="none" stroke="#B9C6FF" stroke-width="1.6"/>${bars}<path d="M14 1v-1" stroke="var(--act)"/></svg><span class="pg-txt"><small>${esc(t('ui.chapterOf'))} ${ci + 1} / ${n}</small>${esc(t('ch.' + cur.ch))}</span>`;
     p.setAttribute('aria-label', t('ui.chapters') + ': ' + t('ch.' + cur.ch));
     p.querySelector('.pg-bar').innerHTML = '';
   }
@@ -38,6 +39,8 @@ export class UIProgress extends UIMenu {
     const on = force ?? !r.classList.contains('open');
     r.classList.toggle('open', on);
     if (on) this.renderRail();
+    on ? pauseClock('drawer') : resumeClock('drawer');
+    this.syncLayers();
   }
   renderRail() {
     const e = this.e;
@@ -65,8 +68,8 @@ export class UIProgress extends UIMenu {
           b.innerHTML = `<span class="smk"></span><span>${esc(t('s.' + s.id + '.t'))}</span>`;
           b.disabled = !e.canReach(i);
           b.onclick = () => {
-            e.goto(i);
             this.toggleDrawer(false);
+            e.goto(i);
           };
           li.appendChild(b);
           ul.appendChild(li);

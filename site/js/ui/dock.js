@@ -1,11 +1,13 @@
-// UI, part 5: guiding the eye — the Next button, the spotlight, the pointing hand, chapter title cards; reacts to the
+// UI, part 6: guiding the eye — the Next button, the spotlight, the pointing hand, chapter title cards; reacts to the
 // beat the engine reports. The coach's bubble itself is coach.js. Must not decide the beat.
 // Styles: css/coach.css.
+import { MEANS } from '../config.js';
 import { t, getLang } from '../i18n.js';
 import { STEPS } from '../data/index.js';
 import { R as rect } from '../layout.js';
 import { $, esc, LOCK } from './dom.js';
 import { UIProgress } from './progress.js';
+import { gtimeout, gclear } from '../clock.js';
 
 export class UIDock extends UIProgress {
   updateNext(force) {
@@ -26,11 +28,20 @@ export class UIDock extends UIProgress {
       if (wait) this.nudgeTool(need);
       else document.querySelectorAll('.tool.nudge').forEach((x) => x.classList.remove('nudge'));
     }
-    if (ck !== this._beatKey) {
+    // … or the screen is still laid out for another beat (a line skipped faster than this check runs)
+    if (ck !== this._beatKey || (!this.top && $('#app').dataset.beat !== beat)) {
       const prev = this._beat;
       this._beatKey = ck;
       this._beat = beat;
       this.onBeat(beat, prev);
+    }
+    e.hintTick();
+    this.followPointer();
+    // two mistakes in a row: when the explanation is closed, the hand shows where help is
+    if (e.wrongRow >= 2 && !e.coach.blocking && !this.top.replace('ask', '') && !e.hintLevel) {
+      e.wrongRow = 0;
+      e.coach.say([t('hint.after2')], { mood: 'thinking', queue: true });
+      this.pointAt({ sel: beat === 'ask' ? '#askPop .ak-hint' : '#coach .c-hint' }, 'tap', 'help');
     }
     const show = e.mode === 'guided' && !e.inspect;
     const locked = e.nextLocked;
@@ -86,18 +97,28 @@ export class UIDock extends UIProgress {
     const el = $('#spot');
     if (!el) return;
     const F = this.L?.free;
-    const beat = this._beat;
+    const beat = e.beat;
     const on = F && (beat === 'say' || beat === 'do' || beat === 'reward') && !e.inspect && e.mode !== 'menu';
     if (!on) {
       el.style.opacity = 0;
       return;
     }
-    const r = this.focusRect();
-    const cx = r ? r.x + r.w / 2 : F.x + F.w / 2,
-      cy = r ? r.y + r.h / 2 : F.y + F.h / 2;
-    const rad = r ? Math.max(r.w, r.h) * 0.62 + 40 : Math.min(F.w, F.h) * 0.45;
-    const a = beat === 'say' ? 0.62 : e.level === 'hard' ? 0.18 : 0.32;
-    el.style.background = `radial-gradient(circle ${Math.round(rad)}px at ${Math.round(cx)}px ${Math.round(cy)}px, rgba(5,9,40,0) 0%, rgba(5,9,40,0) 70%, rgba(5,9,40,${a}) 100%)`;
+    let r = this.focusRect();
+    let m = this.L.u * 3; // air around the subject
+    if ($('#app').dataset.focus === 'hint') {
+      const p = this._ptAt && e.hintPoint(this._ptAt.at.to || this._ptAt.at);
+      if (p)
+        r = rect(p.x - Math.max(p.w / 2, m), p.y - Math.max(p.h / 2, m), Math.max(p.w, 2 * m), Math.max(p.h, 2 * m));
+      m = this.L.u * 1.5;
+    }
+    const w = r ? r.w / 2 + m : F.w * 0.4,
+      h = r ? r.h / 2 + m : F.h * 0.4;
+    // the ellipse through the corners of the subject's box; its clear part is 80 % of the gradient
+    const px = (k, v) => el.style.setProperty(k, Math.round(v) + 'px');
+    px('--rx', (w * 1.18) / 0.8);
+    px('--ry', (h * 1.18) / 0.8);
+    px('--cx', r ? r.x + r.w / 2 : F.x + F.w / 2);
+    px('--cy', r ? r.y + r.h / 2 : F.y + F.h / 2);
     el.style.opacity = 1;
   }
   // projected bounding box of the focus subject (screen px)
@@ -135,8 +156,8 @@ export class UIDock extends UIProgress {
       } // the work starts: ease to the action pose
       if (beat === 'reward' && prev && prev !== 'reward' && !e.test) {
         const ids = (STEPS[e.stepIdx].focus || []).slice(0, 6);
-        const off = e.fx.highlight(ids, 0x3edc81);
-        setTimeout(off, 1400);
+        const off = e.fx.highlight(ids, MEANS.ok);
+        gtimeout(off, 1400);
       }
     }
     if (beat === 'ask') e.audio.pop();
@@ -151,17 +172,18 @@ export class UIDock extends UIProgress {
     if (e.level === 'hard') return;
     if (!every && this._gSeen.has(k)) return;
     this._gSeen.add(k);
-    clearTimeout(this._gT);
-    this._gT = setTimeout(
+    gclear(this._gT);
+    this._gT = gtimeout(
       () => {
-        if (e.beat === 'do') this.pointerDemo(e.callToAction(), 'first');
+        if (e.beat === 'do' && !this._ptAt) this.pointerDemo(e.callToAction(), 'first');
       },
       now ? 350 : 700,
     );
   }
-  pointerDemo(c, why) {
+  pointerDemo(c, why, moving) {
     const p = $('#ptr');
-    if (!p || !c) return;
+    if (!p || !c || this.top === 'pause') return;
+    this._ptAt = null;
     this.lastPointer = { ...c, why };
     p.className = 'g-' + c.gesture;
     p.style.left = c.x + 'px';
@@ -169,18 +191,69 @@ export class UIDock extends UIProgress {
     p.style.setProperty('--dx', (c.x2 ?? c.x) - c.x + 'px');
     p.style.setProperty('--dy', (c.y2 ?? c.y) - c.y + 'px');
     if (c.kind === 'tool') this.nudgeTool(c.tool);
-    clearTimeout(this._pT);
-    this._pT = setTimeout(() => this.hidePointer(), 3600);
+    if (moving) return; // following a target does not make it stay longer
+    gclear(this._pT);
+    this._pT = gtimeout(() => this.hidePointer(), why === 'hint' ? 12000 : 3600);
+  }
+  // the hand on a place of engine/hints.js; it follows the target while the camera moves
+  pointAt(at, g, why) {
+    this._ptAt = { at, g: g || 'look', why };
+    this.followPointer(true);
+  }
+  followPointer(first) {
+    const w = this._ptAt;
+    if (!w) return;
+    const c = this.e.hintPoint(w.at);
+    if (!c) return;
+    const to = w.at.to && this.e.hintPoint(w.at.to);
+    // on a wide control the hand stands on it, not beside it
+    const at = { x: c.x, y: c.y, gesture: w.g, kind: 'target', ...(to ? { x2: to.x, y2: to.y } : {}) };
+    const l = this.lastPointer;
+    if (
+      !first &&
+      l &&
+      !$('#ptr').classList.contains('hidden') &&
+      Math.hypot(l.x - at.x, l.y - at.y) < 1 &&
+      (l.x2 ?? 0) === (at.x2 ?? 0)
+    )
+      return;
+    this.pointerDemo(at, w.why, w.shown);
+    w.shown = true;
+    this._ptAt = w;
   }
   hidePointer() {
     const p = $('#ptr');
+    this._ptAt = null;
     if (p) p.className = 'hidden';
+    const app = $('#app');
+    if (app.dataset.focus) {
+      delete app.dataset.focus;
+      this.spot();
+    }
+  }
+  // level 1 of a hint: the place itself blinks
+  pulse(at) {
+    const el = at?.tile != null ? this.trayTile(at.tile) : at?.el ? at.el() : at?.sel ? $(at.sel) : null;
+    if (!el || el.matches('.tool')) return; // markers blink by themselves (action.hint), tools: nudgeTool
+    el.classList.remove('pulse1');
+    void el.getBoundingClientRect();
+    el.classList.add('pulse1');
+    gclear(this._puT);
+    this._puT = gtimeout(() => el.classList.remove('pulse1'), 4000);
+  }
+  hintDots() {
+    const n = this.e.nextHint || 1;
+    document.querySelectorAll('.c-hint').forEach((b) => {
+      b.dataset.n = n;
+      b.setAttribute('aria-label', t('hint.level', { n }));
+    });
   }
   // step / chapter opening title card (non-blocking, centred in the free rect)
   titleCard(s, action) {
     const e = this.e;
     const c = $('#titleCard');
     if (!c || action || e.mode !== 'guided') return;
+    $('#toast').className = ''; // «done» of the last step would lie on the title of this one
     const first = STEPS.findIndex((x) => x.ch === s.ch && e.stepVisible(x)) === STEPS.indexOf(s);
     c.querySelector('.tc-e').textContent = t('ch.' + s.ch);
     c.querySelector('.tc-t').textContent = t('s.' + s.id + '.t');
@@ -188,8 +261,8 @@ export class UIDock extends UIProgress {
     c.className = 'show' + (first ? ' chapter' : '');
     const F = this.L?.free;
     if (F) Object.assign(c.style, { left: F.x + 'px', top: F.y + 'px', width: F.w + 'px' });
-    clearTimeout(this._tcT);
-    this._tcT = setTimeout(
+    gclear(this._tcT);
+    this._tcT = gtimeout(
       () => {
         c.className = 'hidden';
       },

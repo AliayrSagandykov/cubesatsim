@@ -81,7 +81,6 @@ export class EngineSave extends EngineLevels {
     for (const g of [this.state.guided, this.state.sandbox]) if (!LEVELS.includes(g.level)) g.level = 'medium'; // saves from v2 → medium
     this.G.ideas ||= [];
     this.G.gates ||= [];
-    this.state.heard = saved.heard || {};
     this.state.easyIronSaid = !!saved.easyIronSaid;
     this.state.fluxSaid = !!saved.fluxSaid;
     this.state.introSaid = !!saved.introSaid;
@@ -91,7 +90,6 @@ export class EngineSave extends EngineLevels {
     this.state.lang = getLang();
     this.test = params.has('test');
     this.fastText = this.test;
-    this.listenTest = params.has('listen');
     if (params.get('level') && LEVELS.includes(params.get('level')))
       this.G.level = this.state.sandbox.level = params.get('level');
     this.applyLevel(this.G.level);

@@ -3,6 +3,7 @@
 // Writes: wires j2_* / j3_*
 import { t } from '../i18n.js';
 import { Action } from './base.js';
+import { gtimeout } from '../clock.js';
 
 export class Connect extends Action {
   start() {
@@ -85,7 +86,8 @@ export class Connect extends Action {
       this.connectOne(l);
       this.mark();
       this.refresh();
-      await new Promise((r) => setTimeout(r, this.e.reduced ? 10 : 120));
+      await new Promise((r) => gtimeout(r, this.e.reduced ? 10 : 120));
+      if (this.dead) return; // the learner went to another step meanwhile
     }
   }
   widget() {
@@ -96,6 +98,25 @@ export class Connect extends Action {
     b.textContent = t('ui.connectRest');
     b.onclick = () => this.rest();
     return b;
+  }
+  hintPlan() {
+    const x = this.sel ?? this.d.labels.find((l) => !this.done_.has(l));
+    if (!x) return null;
+    const at = { id: 's:' + x },
+      to = { id: 'd:' + x };
+    const steps = [
+      { k: 'connect.a', at, g: 'tap' },
+      { k: 'connect.b', at: to, g: 'tap' },
+    ];
+    if (this.done_.size >= 3) steps.push({ k: 'rest.b', at: { sel: '#cardBody .btn.primary' }, g: 'tap' });
+    return {
+      key: 'connect',
+      v: { x, b: t('ui.connectRest'), ...this.left() },
+      at: { ...at, to },
+      g: 'pin',
+      steps,
+      end: 'count',
+    };
   }
   checklist() {
     const N = this.d.labels.length;

@@ -2,7 +2,7 @@
 // Only looks: must never change the learner's progress.
 // The panel is ui/panels.js, the networks are config.js (NET_FILTERS).
 import { t, has } from '../i18n.js';
-import { NET_FILTERS } from '../config.js';
+import { NET_FILTERS, MEANS } from '../config.js';
 import { EngineSandbox } from './sandbox.js';
 
 export class EngineInspect extends EngineSandbox {
@@ -133,9 +133,9 @@ export class EngineInspect extends EngineSandbox {
     if (wh && (!oh || wh.distance <= oh.distance + 4)) {
       const w = W.wires.get(wh.object.userData.wireId);
       this._selWire = w;
-      w.mat.emissive.set(0xffd21a);
+      w.mat.emissive.set(MEANS.act);
       w.mat.emissiveIntensity = 0.7;
-      this.fx.traceWire(w, 0xffd21a, 0.5);
+      this.fx.traceWire(w, MEANS.act, 0.5);
       const [a, b] = this.wireText(w);
       const netName =
         w.net === 'PACK+' || w.net === 'BAT'
@@ -169,7 +169,7 @@ export class EngineInspect extends EngineSandbox {
       if (!id) return;
       const r = W.get(id);
       const info = r.info || id;
-      this._selOff = this.fx.highlight([id], 0x5bcbff);
+      this._selOff = this.fx.highlight([id], MEANS.info);
       const d = has('d.' + info) ? [t('d.' + info)] : [];
       this.ui.infoPop(t('n.' + info), d);
     } else this.ui.hidePop();

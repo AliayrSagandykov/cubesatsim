@@ -1251,57 +1251,6 @@
    "hard": "Rest the tip on the pin for about a second to heat it, then the solder takes another second to flow. Let go too early and you get a cold joint."
   }
  },
- "coach.idle.card": {
-  "kk": {
-   "easy": "Оң жақтағы карточкаға қара — тапсырма сонда.",
-   "medium": "Оң жақтағы карточкаға қара — тапсырма сонда.",
-   "hard": "Оң жақтағы карточкаға қара — тапсырма сонда."
-  },
-  "ru": {
-   "easy": "Посмотри на карточку справа — задание там.",
-   "medium": "Посмотри на карточку справа — задание там.",
-   "hard": "Посмотри на карточку справа — задание там."
-  },
-  "en": {
-   "easy": "Look at the card on the right — the task is there.",
-   "medium": "Look at the card on the right — the task is there.",
-   "hard": "Look at the card on the right — the task is there."
-  }
- },
- "coach.idle.look": {
-  "kk": {
-   "easy": "Сары нысанға қара — келесі әрекет сонда.",
-   "medium": "Сары нысанға қара — келесі әрекет сонда.",
-   "hard": "Сары нысанға қара — келесі әрекет сонда."
-  },
-  "ru": {
-   "easy": "Посмотри на жёлтую цель — там следующее действие.",
-   "medium": "Посмотри на жёлтую цель — там следующее действие.",
-   "hard": "Посмотри на жёлтую цель — там следующее действие."
-  },
-  "en": {
-   "easy": "Look for the yellow target — that's the next move.",
-   "medium": "Look for the yellow target — that's the next move.",
-   "hard": "Look for the yellow target — that's the next move."
-  }
- },
- "coach.idle.tool": {
-  "kk": {
-   "easy": "Төмендегі панельден «{x}» құралын алып, сары нысанды бас.",
-   "medium": "Төмендегі панельден «{x}» құралын алып, сары нысанды бас.",
-   "hard": "Төмендегі панельден «{x}» құралын алып, сары нысанды бас."
-  },
-  "ru": {
-   "easy": "Возьми инструмент «{x}» на панели внизу и нажми на жёлтую цель.",
-   "medium": "Возьми инструмент «{x}» на панели внизу и нажми на жёлтую цель.",
-   "hard": "Возьми инструмент «{x}» на панели внизу и нажми на жёлтую цель."
-  },
-  "en": {
-   "easy": "Take the {x} from the bar below and tap the yellow target.",
-   "medium": "Take the {x} from the bar below and tap the yellow target.",
-   "hard": "Take the {x} from the bar below and tap the yellow target."
-  }
- },
  "coach.idle.tray": {
   "kk": {
    "easy": "Төмендегі науадан бөлшекті таңда, сосын сары сұлбаны бас.",
@@ -6062,6 +6011,3223 @@
    "easy": "what is it?",
    "medium": "what is it?",
    "hard": "what is it?"
+  }
+ },
+ "hint.adjust.1": {
+  "kk": {
+   "easy": "Тілше жасыл бөлікке жеткенше бұранданы бұра.",
+   "medium": "Мультиметрде {a}–{z} {u} болғанша DC-DC бұрандасын бұра. 5,00 және одан жоғары — платаға қауіпті.",
+   "hard": "Мультиметрде {a}–{z} {u} болғанша DC-DC бұрандасын бұра. 5,00 және одан жоғары — платаға қауіпті."
+  },
+  "ru": {
+   "easy": "Крути винт, пока стрелка не дойдёт до зелёного.",
+   "medium": "Крути винт DC-DC, пока мультиметр не покажет {a}–{z} {u}. От 5,00 и выше — опасно для платы.",
+   "hard": "Крути винт DC-DC, пока мультиметр не покажет {a}–{z} {u}. От 5,00 и выше — опасно для платы."
+  },
+  "en": {
+   "easy": "Turn the screw until the needle is on green.",
+   "medium": "Turn the DC-DC screw until the meter reads {a}–{z} {u}. 5.00 and above is dangerous for the board.",
+   "hard": "Turn the DC-DC screw until the meter reads {a}–{z} {u}. 5.00 and above is dangerous for the board."
+  }
+ },
+ "hint.adjust.1@easy": [
+  "Тілше жасыл бөлікке жеткенше бұранданы бұра.",
+  "Крути винт, пока стрелка не дойдёт до зелёного.",
+  "Turn the screw until the needle is on green."
+ ],
+ "hint.adjust.2": {
+  "kk": {
+   "easy": "Бұрандадан ұстап, шеңбермен айналдыр: сағат тілімен — кернеу азаяды. Дәл жеткізу үшін — ◀ ▶.",
+   "medium": "Бұрандадан ұстап, шеңбермен айналдыр: сағат тілімен — кернеу азаяды. Дәл жеткізу үшін — ◀ ▶.",
+   "hard": "Бұрандадан ұстап, шеңбермен айналдыр: сағат тілімен — кернеу азаяды. Дәл жеткізу үшін — ◀ ▶."
+  },
+  "ru": {
+   "easy": "Возьмись за винт и веди по кругу: по часовой стрелке напряжение падает. Для точности — кнопки ◀ ▶.",
+   "medium": "Возьмись за винт и веди по кругу: по часовой стрелке напряжение падает. Для точности — кнопки ◀ ▶.",
+   "hard": "Возьмись за винт и веди по кругу: по часовой стрелке напряжение падает. Для точности — кнопки ◀ ▶."
+  },
+  "en": {
+   "easy": "Grab the screw and move in a circle: clockwise lowers the voltage. For the last bit use ◀ ▶.",
+   "medium": "Grab the screw and move in a circle: clockwise lowers the voltage. For the last bit use ◀ ▶.",
+   "hard": "Grab the screw and move in a circle: clockwise lowers the voltage. For the last bit use ◀ ▶."
+  }
+ },
+ "hint.adjust.a": {
+  "kk": {
+   "easy": "Бұранда осы. Басып ұстап, айналдыра жүргіз.",
+   "medium": "Бұранда осы. Басып ұстап, айналдыра жүргіз.",
+   "hard": "Бұранда осы. Басып ұстап, айналдыра жүргіз."
+  },
+  "ru": {
+   "easy": "Винт здесь. Нажми, держи и веди по кругу.",
+   "medium": "Винт здесь. Нажми, держи и веди по кругу.",
+   "hard": "Винт здесь. Нажми, держи и веди по кругу."
+  },
+  "en": {
+   "easy": "The screw is here. Press, hold and move in a circle.",
+   "medium": "The screw is here. Press, hold and move in a circle.",
+   "hard": "The screw is here. Press, hold and move in a circle."
+  }
+ },
+ "hint.adjust.b": {
+  "kk": {
+   "easy": "Түймемен де болады: «{q}» — үлкен қадам, жанындағысы — кіші қадам.",
+   "medium": "Түймемен де болады: «{q}» — үлкен қадам, жанындағысы — кіші қадам.",
+   "hard": "Түймемен де болады: «{q}» — үлкен қадам, жанындағысы — кіші қадам."
+  },
+  "ru": {
+   "easy": "Можно и кнопками: «{q}» — большой шаг, соседняя — маленький.",
+   "medium": "Можно и кнопками: «{q}» — большой шаг, соседняя — маленький.",
+   "hard": "Можно и кнопками: «{q}» — большой шаг, соседняя — маленький."
+  },
+  "en": {
+   "easy": "Buttons work too: «{q}» is a big step, the one beside it a small step.",
+   "medium": "Buttons work too: «{q}» is a big step, the one beside it a small step.",
+   "hard": "Buttons work too: «{q}» is a big step, the one beside it a small step."
+  }
+ },
+ "hint.adjust.c": {
+  "kk": {
+   "easy": "Тілше жасылда тұруы керек.",
+   "medium": "Осында {a}–{z} болуы керек.",
+   "hard": "Осында {a}–{z} болуы керек."
+  },
+  "ru": {
+   "easy": "Стрелка должна стоять на зелёном.",
+   "medium": "Здесь должно стать {a}–{z}.",
+   "hard": "Здесь должно стать {a}–{z}."
+  },
+  "en": {
+   "easy": "The needle must be on green.",
+   "medium": "This must read {a}–{z}.",
+   "hard": "This must read {a}–{z}."
+  }
+ },
+ "hint.adjust.c@easy": [
+  "Тілше жасылда тұруы керек.",
+  "Стрелка должна стоять на зелёном.",
+  "The needle must be on green."
+ ],
+ "hint.adjust.d": {
+  "kk": {
+   "easy": "Дұрыс болса, «{b}» түймесін бас.",
+   "medium": "Дұрыс болса, «{b}» түймесін бас.",
+   "hard": "Дұрыс болса, «{b}» түймесін бас."
+  },
+  "ru": {
+   "easy": "Когда так и есть, нажми «{b}».",
+   "medium": "Когда так и есть, нажми «{b}».",
+   "hard": "Когда так и есть, нажми «{b}»."
+  },
+  "en": {
+   "easy": "When it does, press «{b}».",
+   "medium": "When it does, press «{b}».",
+   "hard": "When it does, press «{b}»."
+  }
+ },
+ "hint.after2": {
+  "kk": {
+   "easy": "Қиын болса, «Кеңес» түймесін бас.",
+   "medium": "Қиын болса, «Кеңес» түймесін бас.",
+   "hard": "Қиын болса, «Кеңес» түймесін бас."
+  },
+  "ru": {
+   "easy": "Если трудно, нажми «Подсказка».",
+   "medium": "Если трудно, нажми «Подсказка».",
+   "hard": "Если трудно, нажми «Подсказка»."
+  },
+  "en": {
+   "easy": "If you are stuck, press “Hint”.",
+   "medium": "If you are stuck, press “Hint”.",
+   "hard": "If you are stuck, press “Hint”."
+  }
+ },
+ "hint.align.1": {
+  "kk": {
+   "easy": "Бөлшекті түзет: {x}. Дәнекерлеуішпен сары шеңберді бас. Қалғаны: {n}.",
+   "medium": "Бөлшекті түзет: {x}. Дәнекерлеуішпен сары шеңберді бас. Қалғаны: {n}.",
+   "hard": "Бөлшекті түзет: {x}. Дәнекерлеуішпен сары шеңберді бас. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Выровняй деталь: {x}. Нажми паяльником на жёлтый кружок. Осталось: {n}.",
+   "medium": "Выровняй деталь: {x}. Нажми паяльником на жёлтый кружок. Осталось: {n}.",
+   "hard": "Выровняй деталь: {x}. Нажми паяльником на жёлтый кружок. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Straighten the part: {x}. Press the yellow ring with the iron. Left: {n}.",
+   "medium": "Straighten the part: {x}. Press the yellow ring with the iron. Left: {n}.",
+   "hard": "Straighten the part: {x}. Press the yellow ring with the iron. Left: {n}."
+  }
+ },
+ "hint.align.2": {
+  "kk": {
+   "easy": "Дәнекерлеуішпен қол көрсеткен жерді бір рет бас: пин жібиді де, бөлшек тік тұрады.",
+   "medium": "Дәнекерлеуішпен қол көрсеткен жерді бір рет бас: пин жібиді де, бөлшек тік тұрады.",
+   "hard": "Дәнекерлеуішпен қол көрсеткен жерді бір рет бас: пин жібиді де, бөлшек тік тұрады."
+  },
+  "ru": {
+   "easy": "Нажми паяльником один раз, куда показывает рука: пин прогреется, и деталь встанет ровно.",
+   "medium": "Нажми паяльником один раз, куда показывает рука: пин прогреется, и деталь встанет ровно.",
+   "hard": "Нажми паяльником один раз, куда показывает рука: пин прогреется, и деталь встанет ровно."
+  },
+  "en": {
+   "easy": "Press once with the iron where the hand points: the pin warms up and the part sits straight.",
+   "medium": "Press once with the iron where the hand points: the pin warms up and the part sits straight.",
+   "hard": "Press once with the iron where the hand points: the pin warms up and the part sits straight."
+  }
+ },
+ "hint.align.a": {
+  "kk": {
+   "easy": "Бұл бөлшек әзір бір пинмен ғана ұсталып тұр, сондықтан оны түзетуге болады.",
+   "medium": "Бұл бөлшек әзір бір пинмен ғана ұсталып тұр, сондықтан оны түзетуге болады.",
+   "hard": "Бұл бөлшек әзір бір пинмен ғана ұсталып тұр, сондықтан оны түзетуге болады."
+  },
+  "ru": {
+   "easy": "Эта деталь держится пока на одном пине, поэтому её можно выровнять.",
+   "medium": "Эта деталь держится пока на одном пине, поэтому её можно выровнять.",
+   "hard": "Эта деталь держится пока на одном пине, поэтому её можно выровнять."
+  },
+  "en": {
+   "easy": "This part hangs on one pin so far, so it can still be straightened.",
+   "medium": "This part hangs on one pin so far, so it can still be straightened.",
+   "hard": "This part hangs on one pin so far, so it can still be straightened."
+  }
+ },
+ "hint.align.b": {
+  "kk": {
+   "easy": "Сары шеңберді бір рет бас — ол өзі түзеледі.",
+   "medium": "Сары шеңберді бір рет бас — ол өзі түзеледі.",
+   "hard": "Сары шеңберді бір рет бас — ол өзі түзеледі."
+  },
+  "ru": {
+   "easy": "Нажми на жёлтый кружок один раз — она выровняется.",
+   "medium": "Нажми на жёлтый кружок один раз — она выровняется.",
+   "hard": "Нажми на жёлтый кружок один раз — она выровняется."
+  },
+  "en": {
+   "easy": "Press the yellow ring once — it straightens.",
+   "medium": "Press the yellow ring once — it straightens.",
+   "hard": "Press the yellow ring once — it straightens."
+  }
+ },
+ "hint.ask.1": {
+  "kk": {
+   "easy": "Бұл сұрақ мынау туралы: {i}. Ол «{s}» қадамында түсіндірілген.",
+   "medium": "Бұл сұрақ мынау туралы: {i}. Ол «{s}» қадамында түсіндірілген.",
+   "hard": "Бұл сұрақ мынау туралы: {i}. Ол «{s}» қадамында түсіндірілген."
+  },
+  "ru": {
+   "easy": "Этот вопрос про {i}. Об этом говорили на шаге «{s}».",
+   "medium": "Этот вопрос про {i}. Об этом говорили на шаге «{s}».",
+   "hard": "Этот вопрос про {i}. Об этом говорили на шаге «{s}»."
+  },
+  "en": {
+   "easy": "This question is about {i}. It was explained in the step «{s}».",
+   "medium": "This question is about {i}. It was explained in the step «{s}».",
+   "hard": "This question is about {i}. It was explained in the step «{s}»."
+  }
+ },
+ "hint.ask.2": {
+  "kk": {
+   "easy": "Бір қате жауапты алып тастадым. Қалған жауаптар: {n}.",
+   "medium": "Бір қате жауапты алып тастадым. Қалған жауаптар: {n}.",
+   "hard": "Бір қате жауапты алып тастадым. Қалған жауаптар: {n}."
+  },
+  "ru": {
+   "easy": "Я убрал один неверный ответ. Осталось вариантов: {n}.",
+   "medium": "Я убрал один неверный ответ. Осталось вариантов: {n}.",
+   "hard": "Я убрал один неверный ответ. Осталось вариантов: {n}."
+  },
+  "en": {
+   "easy": "I took one wrong answer away. Answers left: {n}.",
+   "medium": "I took one wrong answer away. Answers left: {n}.",
+   "hard": "I took one wrong answer away. Answers left: {n}."
+  }
+ },
+ "hint.ask.3": {
+  "kk": {
+   "easy": "{r} Дұрыс жауап жасыл түспен белгіленді — оны бас.",
+   "medium": "{r} Дұрыс жауап жасыл түспен белгіленді — оны бас.",
+   "hard": "{r} Дұрыс жауап жасыл түспен белгіленді — оны бас."
+  },
+  "ru": {
+   "easy": "{r} Верный ответ отмечен зелёным — нажми на него.",
+   "medium": "{r} Верный ответ отмечен зелёным — нажми на него.",
+   "hard": "{r} Верный ответ отмечен зелёным — нажми на него."
+  },
+  "en": {
+   "easy": "{r} The right answer is marked green — press it.",
+   "medium": "{r} The right answer is marked green — press it.",
+   "hard": "{r} The right answer is marked green — press it."
+  }
+ },
+ "hint.bus.1": {
+  "kk": {
+   "easy": "Қай ажыратқыш қай платаға барады? Тақтайшаны таңда, сосын ажыратқышты бас. Қалғаны: {n}.",
+   "medium": "Қай ажыратқыш қай платаға барады? Тақтайшаны таңда, сосын ажыратқышты бас. Қалғаны: {n}.",
+   "hard": "Қай ажыратқыш қай платаға барады? Тақтайшаны таңда, сосын ажыратқышты бас. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Какой разъём идёт к какой плате? Выбери табличку, потом нажми на разъём. Осталось: {n}.",
+   "medium": "Какой разъём идёт к какой плате? Выбери табличку, потом нажми на разъём. Осталось: {n}.",
+   "hard": "Какой разъём идёт к какой плате? Выбери табличку, потом нажми на разъём. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Which header goes to which board? Choose a tag, then press the header. Left: {n}.",
+   "medium": "Which header goes to which board? Choose a tag, then press the header. Left: {n}.",
+   "hard": "Which header goes to which board? Choose a tag, then press the header. Left: {n}."
+  }
+ },
+ "hint.bus.2": {
+  "kk": {
+   "easy": "{r} Екі рет бас: тақтайшаны, сосын «{d}».",
+   "medium": "{r} Екі рет бас: тақтайшаны, сосын «{d}».",
+   "hard": "{r} Екі рет бас: тақтайшаны, сосын «{d}»."
+  },
+  "ru": {
+   "easy": "{r} Нажми дважды: на табличку, потом на «{d}».",
+   "medium": "{r} Нажми дважды: на табличку, потом на «{d}».",
+   "hard": "{r} Нажми дважды: на табличку, потом на «{d}»."
+  },
+  "en": {
+   "easy": "{r} Press twice: the tag, then «{d}».",
+   "medium": "{r} Press twice: the tag, then «{d}».",
+   "hard": "{r} Press twice: the tag, then «{d}»."
+  }
+ },
+ "hint.bus.a": {
+  "kk": {
+   "easy": "Мына тақтайшаны бас: «{x}».",
+   "medium": "Мына тақтайшаны бас: «{x}».",
+   "hard": "Мына тақтайшаны бас: «{x}»."
+  },
+  "ru": {
+   "easy": "Нажми на эту табличку: «{x}».",
+   "medium": "Нажми на эту табличку: «{x}».",
+   "hard": "Нажми на эту табличку: «{x}»."
+  },
+  "en": {
+   "easy": "Press this tag: «{x}».",
+   "medium": "Press this tag: «{x}».",
+   "hard": "Press this tag: «{x}»."
+  }
+ },
+ "hint.bus.b": {
+  "kk": {
+   "easy": "Енді оның ажыратқышын бас: «{d}».",
+   "medium": "Енді оның ажыратқышын бас: «{d}».",
+   "hard": "Енді оның ажыратқышын бас: «{d}»."
+  },
+  "ru": {
+   "easy": "Теперь нажми на её разъём: «{d}».",
+   "medium": "Теперь нажми на её разъём: «{d}».",
+   "hard": "Теперь нажми на её разъём: «{d}»."
+  },
+  "en": {
+   "easy": "Now press its header: «{d}».",
+   "medium": "Now press its header: «{d}».",
+   "hard": "Now press its header: «{d}»."
+  }
+ },
+ "hint.cell.1": {
+  "kk": {
+   "easy": "Аккумуляторды сал: серіппе жағында — минус. Серіппе қазір {w}. Қалғаны: {n}.",
+   "medium": "Аккумуляторды сал: серіппе жағында — минус. Серіппе қазір {w}. Қалғаны: {n}.",
+   "hard": "Аккумуляторды сал: серіппе жағында — минус. Серіппе қазір {w}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Вставь аккумулятор: к пружине — минусом. Пружина сейчас {w}. Осталось: {n}.",
+   "medium": "Вставь аккумулятор: к пружине — минусом. Пружина сейчас {w}. Осталось: {n}.",
+   "hard": "Вставь аккумулятор: к пружине — минусом. Пружина сейчас {w}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Put a cell in: minus goes to the spring. The spring is {w} here. Left: {n}.",
+   "medium": "Put a cell in: minus goes to the spring. The spring is {w} here. Left: {n}.",
+   "hard": "Put a cell in: minus goes to the spring. The spring is {w} here. Left: {n}."
+  }
+ },
+ "hint.cell.2": {
+  "kk": {
+   "easy": "Бұл ұяға «{p}» керек. Науадағы элементті таңда, керек болса аудар, сосын қол көрсеткен ұяны бас.",
+   "medium": "Бұл ұяға «{p}» керек. Науадағы элементті таңда, керек болса аудар, сосын қол көрсеткен ұяны бас.",
+   "hard": "Бұл ұяға «{p}» керек. Науадағы элементті таңда, керек болса аудар, сосын қол көрсеткен ұяны бас."
+  },
+  "ru": {
+   "easy": "Для этого места нужно «{p}». Выбери элемент в лотке, при необходимости переверни и нажми на место под рукой.",
+   "medium": "Для этого места нужно «{p}». Выбери элемент в лотке, при необходимости переверни и нажми на место под рукой.",
+   "hard": "Для этого места нужно «{p}». Выбери элемент в лотке, при необходимости переверни и нажми на место под рукой."
+  },
+  "en": {
+   "easy": "This slot needs «{p}». Pick a cell in the tray, turn it over if needed and press the slot under the hand.",
+   "medium": "This slot needs «{p}». Pick a cell in the tray, turn it over if needed and press the slot under the hand.",
+   "hard": "This slot needs «{p}». Pick a cell in the tray, turn it over if needed and press the slot under the hand."
+  }
+ },
+ "hint.cell.a": {
+  "kk": {
+   "easy": "Науадан элементті таңда: бір рет бас.",
+   "medium": "Науадан элементті таңда: бір рет бас.",
+   "hard": "Науадан элементті таңда: бір рет бас."
+  },
+  "ru": {
+   "easy": "Выбери элемент в лотке: нажми один раз.",
+   "medium": "Выбери элемент в лотке: нажми один раз.",
+   "hard": "Выбери элемент в лотке: нажми один раз."
+  },
+  "en": {
+   "easy": "Pick a cell in the tray: press it once.",
+   "medium": "Pick a cell in the tray: press it once.",
+   "hard": "Pick a cell in the tray: press it once."
+  }
+ },
+ "hint.cell.b": {
+  "kk": {
+   "easy": "Жазуына қара: «{p}» болуы керек. Басқаша болса, элементті тағы бір рет бас — ол аударылады.",
+   "medium": "Жазуына қара: «{p}» болуы керек. Басқаша болса, элементті тағы бір рет бас — ол аударылады.",
+   "hard": "Жазуына қара: «{p}» болуы керек. Басқаша болса, элементті тағы бір рет бас — ол аударылады."
+  },
+  "ru": {
+   "easy": "Посмотри на подпись: должно быть «{p}». Если нет, нажми на элемент ещё раз — он перевернётся.",
+   "medium": "Посмотри на подпись: должно быть «{p}». Если нет, нажми на элемент ещё раз — он перевернётся.",
+   "hard": "Посмотри на подпись: должно быть «{p}». Если нет, нажми на элемент ещё раз — он перевернётся."
+  },
+  "en": {
+   "easy": "Read its label: it must say «{p}». If not, press the cell again — it turns over.",
+   "medium": "Read its label: it must say «{p}». If not, press the cell again — it turns over.",
+   "hard": "Read its label: it must say «{p}». If not, press the cell again — it turns over."
+  }
+ },
+ "hint.cell.c": {
+  "kk": {
+   "easy": "Енді осы ұяны бас.",
+   "medium": "Енді осы ұяны бас.",
+   "hard": "Енді осы ұяны бас."
+  },
+  "ru": {
+   "easy": "Теперь нажми на это место.",
+   "medium": "Теперь нажми на это место.",
+   "hard": "Теперь нажми на это место."
+  },
+  "en": {
+   "easy": "Now press this slot.",
+   "medium": "Now press this slot.",
+   "hard": "Now press this slot."
+  }
+ },
+ "hint.connect.1": {
+  "kk": {
+   "easy": "Джампермен бірдей жазуларды қос. Қазір — {x} пен {x}. Қалғаны: {n}.",
+   "medium": "Джампермен бірдей жазуларды қос. Қазір — {x} пен {x}. Қалғаны: {n}.",
+   "hard": "Джампермен бірдей жазуларды қос. Қазір — {x} пен {x}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Соедини перемычкой одинаковые подписи. Сейчас — {x} и {x}. Осталось: {n}.",
+   "medium": "Соедини перемычкой одинаковые подписи. Сейчас — {x} и {x}. Осталось: {n}.",
+   "hard": "Соедини перемычкой одинаковые подписи. Сейчас — {x} и {x}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Join the same labels with a jumper wire. Now {x} and {x}. Left: {n}.",
+   "medium": "Join the same labels with a jumper wire. Now {x} and {x}. Left: {n}.",
+   "hard": "Join the same labels with a jumper wire. Now {x} and {x}. Left: {n}."
+  }
+ },
+ "hint.connect.2": {
+  "kk": {
+   "easy": "Екі рет бас: осы платадағы {x} пинін, сосын екінші платадағы {x} пинін. Қол жолды көрсетеді.",
+   "medium": "Екі рет бас: осы платадағы {x} пинін, сосын екінші платадағы {x} пинін. Қол жолды көрсетеді.",
+   "hard": "Екі рет бас: осы платадағы {x} пинін, сосын екінші платадағы {x} пинін. Қол жолды көрсетеді."
+  },
+  "ru": {
+   "easy": "Нажми дважды: на пин {x} здесь, потом на пин {x} на другой плате. Рука показывает путь.",
+   "medium": "Нажми дважды: на пин {x} здесь, потом на пин {x} на другой плате. Рука показывает путь.",
+   "hard": "Нажми дважды: на пин {x} здесь, потом на пин {x} на другой плате. Рука показывает путь."
+  },
+  "en": {
+   "easy": "Press twice: the {x} pin here, then the {x} pin on the other board. The hand shows the way.",
+   "medium": "Press twice: the {x} pin here, then the {x} pin on the other board. The hand shows the way.",
+   "hard": "Press twice: the {x} pin here, then the {x} pin on the other board. The hand shows the way."
+  }
+ },
+ "hint.connect.a": {
+  "kk": {
+   "easy": "{x} пинін бас.",
+   "medium": "{x} пинін бас.",
+   "hard": "{x} пинін бас."
+  },
+  "ru": {
+   "easy": "Нажми на пин {x}.",
+   "medium": "Нажми на пин {x}.",
+   "hard": "Нажми на пин {x}."
+  },
+  "en": {
+   "easy": "Press the {x} pin.",
+   "medium": "Press the {x} pin.",
+   "hard": "Press the {x} pin."
+  }
+ },
+ "hint.connect.b": {
+  "kk": {
+   "easy": "Енді екінші платадан дәл сондай жазуы бар пинді бас: {x}.",
+   "medium": "Енді екінші платадан дәл сондай жазуы бар пинді бас: {x}.",
+   "hard": "Енді екінші платадан дәл сондай жазуы бар пинді бас: {x}."
+  },
+  "ru": {
+   "easy": "Теперь нажми на пин с такой же подписью на другой плате: {x}.",
+   "medium": "Теперь нажми на пин с такой же подписью на другой плате: {x}.",
+   "hard": "Теперь нажми на пин с такой же подписью на другой плате: {x}."
+  },
+  "en": {
+   "easy": "Now press the pin with the same label on the other board: {x}.",
+   "medium": "Now press the pin with the same label on the other board: {x}.",
+   "hard": "Now press the pin with the same label on the other board: {x}."
+  }
+ },
+ "hint.diagram.1": {
+  "kk": {
+   "easy": "Сызбаның әр блогын бас. Келесісі: {x}. Қалғаны: {n}.",
+   "medium": "Сызбаның әр блогын бас. Келесісі: {x}. Қалғаны: {n}.",
+   "hard": "Сызбаның әр блогын бас. Келесісі: {x}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Нажми на каждый блок схемы. Следующий: {x}. Осталось: {n}.",
+   "medium": "Нажми на каждый блок схемы. Следующий: {x}. Осталось: {n}.",
+   "hard": "Нажми на каждый блок схемы. Следующий: {x}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Press every block of the diagram. Next: {x}. Left: {n}.",
+   "medium": "Press every block of the diagram. Next: {x}. Left: {n}.",
+   "hard": "Press every block of the diagram. Next: {x}. Left: {n}."
+  }
+ },
+ "hint.diagram.2": {
+  "kk": {
+   "easy": "Қол көрсеткен блокты бір рет бас: бұл — {x}. Ол модельде жанады.",
+   "medium": "Қол көрсеткен блокты бір рет бас: бұл — {x}. Ол модельде жанады.",
+   "hard": "Қол көрсеткен блокты бір рет бас: бұл — {x}. Ол модельде жанады."
+  },
+  "ru": {
+   "easy": "Нажми один раз на блок под рукой: это {x}. Он загорится на модели.",
+   "medium": "Нажми один раз на блок под рукой: это {x}. Он загорится на модели.",
+   "hard": "Нажми один раз на блок под рукой: это {x}. Он загорится на модели."
+  },
+  "en": {
+   "easy": "Press the block under the hand once: this is {x}. It lights up on the model.",
+   "medium": "Press the block under the hand once: this is {x}. It lights up on the model.",
+   "hard": "Press the block under the hand once: this is {x}. It lights up on the model."
+  }
+ },
+ "hint.diagram.a": {
+  "kk": {
+   "easy": "Әлі басылмаған блок: {x}.",
+   "medium": "Әлі басылмаған блок: {x}.",
+   "hard": "Әлі басылмаған блок: {x}."
+  },
+  "ru": {
+   "easy": "Этот блок ты ещё не нажимал: {x}.",
+   "medium": "Этот блок ты ещё не нажимал: {x}.",
+   "hard": "Этот блок ты ещё не нажимал: {x}."
+  },
+  "en": {
+   "easy": "You have not pressed this block yet: {x}.",
+   "medium": "You have not pressed this block yet: {x}.",
+   "hard": "You have not pressed this block yet: {x}."
+  }
+ },
+ "hint.diagram.b": {
+  "kk": {
+   "easy": "Бір рет бас та, модельде қай жерде жанғанын қара.",
+   "medium": "Бір рет бас та, модельде қай жерде жанғанын қара.",
+   "hard": "Бір рет бас та, модельде қай жерде жанғанын қара."
+  },
+  "ru": {
+   "easy": "Нажми один раз и посмотри, где он загорится на модели.",
+   "medium": "Нажми один раз и посмотри, где он загорится на модели.",
+   "hard": "Нажми один раз и посмотри, где он загорится на модели."
+  },
+  "en": {
+   "easy": "Press once and see where it lights up on the model.",
+   "medium": "Press once and see where it lights up on the model.",
+   "hard": "Press once and see where it lights up on the model."
+  }
+ },
+ "hint.dial.1": {
+  "kk": {
+   "easy": "Температураны {a}–{z} {u} аралығына қой: тетік немесе ▲ ▼ түймелері.",
+   "medium": "Температураны {a}–{z} {u} аралығына қой: тетік немесе ▲ ▼ түймелері.",
+   "hard": "Температураны {a}–{z} {u} аралығына қой: тетік немесе ▲ ▼ түймелері."
+  },
+  "ru": {
+   "easy": "Поставь температуру {a}–{z} {u}: ручка или кнопки ▲ ▼.",
+   "medium": "Поставь температуру {a}–{z} {u}: ручка или кнопки ▲ ▼.",
+   "hard": "Поставь температуру {a}–{z} {u}: ручка или кнопки ▲ ▼."
+  },
+  "en": {
+   "easy": "Set the temperature to {a}–{z} {u}: the knob or the ▲ ▼ buttons.",
+   "medium": "Set the temperature to {a}–{z} {u}: the knob or the ▲ ▼ buttons.",
+   "hard": "Set the temperature to {a}–{z} {u}: the knob or the ▲ ▼ buttons."
+  }
+ },
+ "hint.dial.2": {
+  "kk": {
+   "easy": "Қазір {v} {u}. {a} {u} болғанша қол көрсеткен түймені бас, сосын «{b}».",
+   "medium": "Қазір {v} {u}. {a} {u} болғанша қол көрсеткен түймені бас, сосын «{b}».",
+   "hard": "Қазір {v} {u}. {a} {u} болғанша қол көрсеткен түймені бас, сосын «{b}»."
+  },
+  "ru": {
+   "easy": "Сейчас {v} {u}. Нажимай кнопку под рукой, пока не будет от {a} до {z}, потом «{b}».",
+   "medium": "Сейчас {v} {u}. Нажимай кнопку под рукой, пока не будет от {a} до {z}, потом «{b}».",
+   "hard": "Сейчас {v} {u}. Нажимай кнопку под рукой, пока не будет от {a} до {z}, потом «{b}»."
+  },
+  "en": {
+   "easy": "It is {v} {u} now. Keep pressing the button under the hand until it is between {a} and {z}, then «{b}».",
+   "medium": "It is {v} {u} now. Keep pressing the button under the hand until it is between {a} and {z}, then «{b}».",
+   "hard": "It is {v} {u} now. Keep pressing the button under the hand until it is between {a} and {z}, then «{b}»."
+  }
+ },
+ "hint.dial.a": {
+  "kk": {
+   "easy": "Осы түйме температураны 10 {u}-қа өзгертеді. Бірнеше рет бас.",
+   "medium": "Осы түйме температураны 10 {u}-қа өзгертеді. Бірнеше рет бас.",
+   "hard": "Осы түйме температураны 10 {u}-қа өзгертеді. Бірнеше рет бас."
+  },
+  "ru": {
+   "easy": "Эта кнопка меняет температуру на 10 {u}. Нажми несколько раз.",
+   "medium": "Эта кнопка меняет температуру на 10 {u}. Нажми несколько раз.",
+   "hard": "Эта кнопка меняет температуру на 10 {u}. Нажми несколько раз."
+  },
+  "en": {
+   "easy": "This button changes the temperature by 10 {u}. Press it several times.",
+   "medium": "This button changes the temperature by 10 {u}. Press it several times.",
+   "hard": "This button changes the temperature by 10 {u}. Press it several times."
+  }
+ },
+ "hint.dial.b": {
+  "kk": {
+   "easy": "Осы жерде {a}–{z} болуы керек, мысалы {s}.",
+   "medium": "Осы жерде {a}–{z} болуы керек, мысалы {s}.",
+   "hard": "Осы жерде {a}–{z} болуы керек, мысалы {s}."
+  },
+  "ru": {
+   "easy": "Здесь должно быть от {a} до {z}, например {s}.",
+   "medium": "Здесь должно быть от {a} до {z}, например {s}.",
+   "hard": "Здесь должно быть от {a} до {z}, например {s}."
+  },
+  "en": {
+   "easy": "This must read between {a} and {z}, for example {s}.",
+   "medium": "This must read between {a} and {z}, for example {s}.",
+   "hard": "This must read between {a} and {z}, for example {s}."
+  }
+ },
+ "hint.dial.c": {
+  "kk": {
+   "easy": "Дұрыс болса, «{b}» түймесін бас.",
+   "medium": "Дұрыс болса, «{b}» түймесін бас.",
+   "hard": "Дұрыс болса, «{b}» түймесін бас."
+  },
+  "ru": {
+   "easy": "Когда так и есть, нажми «{b}».",
+   "medium": "Когда так и есть, нажми «{b}».",
+   "hard": "Когда так и есть, нажми «{b}»."
+  },
+  "en": {
+   "easy": "When it does, press «{b}».",
+   "medium": "When it does, press «{b}».",
+   "hard": "When it does, press «{b}»."
+  }
+ },
+ "hint.done": {
+  "kk": {
+   "easy": "Бұл қадам бітті. Төменгі оң жақтағы «{x}» түймесін бас.",
+   "medium": "Бұл қадам бітті. Төменгі оң жақтағы «{x}» түймесін бас.",
+   "hard": "Бұл қадам бітті. Төменгі оң жақтағы «{x}» түймесін бас."
+  },
+  "ru": {
+   "easy": "Этот шаг готов. Нажми «{x}» справа внизу.",
+   "medium": "Этот шаг готов. Нажми «{x}» справа внизу.",
+   "hard": "Этот шаг готов. Нажми «{x}» справа внизу."
+  },
+  "en": {
+   "easy": "This step is done. Press «{x}» at the bottom right.",
+   "medium": "This step is done. Press «{x}» at the bottom right.",
+   "hard": "This step is done. Press «{x}» at the bottom right."
+  }
+ },
+ "hint.end.count": {
+  "kk": {
+   "easy": "Осында {m} / {m} шыққанда, тапсырма бітеді.",
+   "medium": "Осында {m} / {m} шыққанда, тапсырма бітеді.",
+   "hard": "Осында {m} / {m} шыққанда, тапсырма бітеді."
+  },
+  "ru": {
+   "easy": "Когда здесь будет {m} / {m}, задание выполнено.",
+   "medium": "Когда здесь будет {m} / {m}, задание выполнено.",
+   "hard": "Когда здесь будет {m} / {m}, задание выполнено."
+  },
+  "en": {
+   "easy": "When this shows {m} / {m}, the task is done.",
+   "medium": "When this shows {m} / {m}, the task is done.",
+   "hard": "When this shows {m} / {m}, the task is done."
+  }
+ },
+ "hint.end.one": {
+  "kk": {
+   "easy": "Бәрі дұрыс болса, осы жерде келесі тапсырма шығады.",
+   "medium": "Бәрі дұрыс болса, осы жерде келесі тапсырма шығады.",
+   "hard": "Бәрі дұрыс болса, осы жерде келесі тапсырма шығады."
+  },
+  "ru": {
+   "easy": "Когда получится, здесь появится следующее задание.",
+   "medium": "Когда получится, здесь появится следующее задание.",
+   "hard": "Когда получится, здесь появится следующее задание."
+  },
+  "en": {
+   "easy": "When it works, the next task appears here.",
+   "medium": "When it works, the next task appears here.",
+   "hard": "When it works, the next task appears here."
+  }
+ },
+ "hint.fault.1": {
+  "kk": {
+   "easy": "Белгісі: {s} Осыған себеп болатын қатені таңда.",
+   "medium": "Белгісі: {s} Осыған себеп болатын қатені таңда.",
+   "hard": "Белгісі: {s} Осыған себеп болатын қатені таңда."
+  },
+  "ru": {
+   "easy": "Признак: {s} Выбери ошибку, которая к этому приводит.",
+   "medium": "Признак: {s} Выбери ошибку, которая к этому приводит.",
+   "hard": "Признак: {s} Выбери ошибку, которая к этому приводит."
+  },
+  "en": {
+   "easy": "The sign: {s} Choose the fault that causes it.",
+   "medium": "The sign: {s} Choose the fault that causes it.",
+   "hard": "The sign: {s} Choose the fault that causes it."
+  }
+ },
+ "hint.fault.2": {
+  "kk": {
+   "easy": "{r} Қол көрсеткен жауапты бас.",
+   "medium": "{r} Қол көрсеткен жауапты бас.",
+   "hard": "{r} Қол көрсеткен жауапты бас."
+  },
+  "ru": {
+   "easy": "{r} Нажми на ответ под рукой.",
+   "medium": "{r} Нажми на ответ под рукой.",
+   "hard": "{r} Нажми на ответ под рукой."
+  },
+  "en": {
+   "easy": "{r} Press the answer under the hand.",
+   "medium": "{r} Press the answer under the hand.",
+   "hard": "{r} Press the answer under the hand."
+  }
+ },
+ "hint.fault.a": {
+  "kk": {
+   "easy": "Белгіні тағы оқы: {s}",
+   "medium": "Белгіні тағы оқы: {s}",
+   "hard": "Белгіні тағы оқы: {s}"
+  },
+  "ru": {
+   "easy": "Перечитай признак: {s}",
+   "medium": "Перечитай признак: {s}",
+   "hard": "Перечитай признак: {s}"
+  },
+  "en": {
+   "easy": "Read the sign again: {s}",
+   "medium": "Read the sign again: {s}",
+   "hard": "Read the sign again: {s}"
+  }
+ },
+ "hint.fault.b": {
+  "kk": {
+   "easy": "Себебі мынау: «{x}». Соны бас.",
+   "medium": "Себебі мынау: «{x}». Соны бас.",
+   "hard": "Себебі мынау: «{x}». Соны бас."
+  },
+  "ru": {
+   "easy": "Причина вот эта: «{x}». Нажми на неё.",
+   "medium": "Причина вот эта: «{x}». Нажми на неё.",
+   "hard": "Причина вот эта: «{x}». Нажми на неё."
+  },
+  "en": {
+   "easy": "This is the cause: «{x}». Press it.",
+   "medium": "This is the cause: «{x}». Press it.",
+   "hard": "This is the cause: «{x}». Press it."
+  }
+ },
+ "hint.faultrun.1": {
+  "kk": {
+   "easy": "Спутникті қосып, белгілерін көр: «{b}» түймесі.",
+   "medium": "Спутникті қосып, белгілерін көр: «{b}» түймесі.",
+   "hard": "Спутникті қосып, белгілерін көр: «{b}» түймесі."
+  },
+  "ru": {
+   "easy": "Включи спутник и посмотри на признаки: кнопка «{b}».",
+   "medium": "Включи спутник и посмотри на признаки: кнопка «{b}».",
+   "hard": "Включи спутник и посмотри на признаки: кнопка «{b}»."
+  },
+  "en": {
+   "easy": "Switch the satellite on and look at the signs: the «{b}» button.",
+   "medium": "Switch the satellite on and look at the signs: the «{b}» button.",
+   "hard": "Switch the satellite on and look at the signs: the «{b}» button."
+  }
+ },
+ "hint.faultrun.2": {
+  "kk": {
+   "easy": "Қол көрсеткен «{b}» түймесін бір рет бас. Не болғанын мен айтамын.",
+   "medium": "Қол көрсеткен «{b}» түймесін бір рет бас. Не болғанын мен айтамын.",
+   "hard": "Қол көрсеткен «{b}» түймесін бір рет бас. Не болғанын мен айтамын."
+  },
+  "ru": {
+   "easy": "Нажми один раз «{b}» под рукой. Что произошло, скажу я.",
+   "medium": "Нажми один раз «{b}» под рукой. Что произошло, скажу я.",
+   "hard": "Нажми один раз «{b}» под рукой. Что произошло, скажу я."
+  },
+  "en": {
+   "easy": "Press «{b}» under the hand once. I will tell you what happens.",
+   "medium": "Press «{b}» under the hand once. I will tell you what happens.",
+   "hard": "Press «{b}» under the hand once. I will tell you what happens."
+  }
+ },
+ "hint.faultrun.a": {
+  "kk": {
+   "easy": "Осы түймені бас.",
+   "medium": "Осы түймені бас.",
+   "hard": "Осы түймені бас."
+  },
+  "ru": {
+   "easy": "Нажми эту кнопку.",
+   "medium": "Нажми эту кнопку.",
+   "hard": "Нажми эту кнопку."
+  },
+  "en": {
+   "easy": "Press this button.",
+   "medium": "Press this button.",
+   "hard": "Press this button."
+  }
+ },
+ "hint.find.1": {
+  "kk": {
+   "easy": "Модельден тап: {x}. Қалғаны: {n}.",
+   "medium": "Модельден тап: {x}. Қалғаны: {n}.",
+   "hard": "Модельден тап: {x}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Найди на модели: {x}. Осталось: {n}.",
+   "medium": "Найди на модели: {x}. Осталось: {n}.",
+   "hard": "Найди на модели: {x}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Find on the model: {x}. Left: {n}.",
+   "medium": "Find on the model: {x}. Left: {n}.",
+   "hard": "Find on the model: {x}. Left: {n}."
+  }
+ },
+ "hint.find.2": {
+  "kk": {
+   "easy": "Қол дәл соны көрсетіп тұр: {x}. Сары шеңберді бір рет бас.",
+   "medium": "Қол дәл соны көрсетіп тұр: {x}. Сары шеңберді бір рет бас.",
+   "hard": "Қол дәл соны көрсетіп тұр: {x}. Сары шеңберді бір рет бас."
+  },
+  "ru": {
+   "easy": "Рука показывает, где это: {x}. Нажми на жёлтый кружок один раз.",
+   "medium": "Рука показывает, где это: {x}. Нажми на жёлтый кружок один раз.",
+   "hard": "Рука показывает, где это: {x}. Нажми на жёлтый кружок один раз."
+  },
+  "en": {
+   "easy": "The hand shows where it is: {x}. Press the yellow ring once.",
+   "medium": "The hand shows where it is: {x}. Press the yellow ring once.",
+   "hard": "The hand shows where it is: {x}. Press the yellow ring once."
+  }
+ },
+ "hint.find.a": {
+  "kk": {
+   "easy": "Міне: {x}.",
+   "medium": "Міне: {x}.",
+   "hard": "Міне: {x}."
+  },
+  "ru": {
+   "easy": "Вот оно: {x}.",
+   "medium": "Вот оно: {x}.",
+   "hard": "Вот оно: {x}."
+  },
+  "en": {
+   "easy": "Here it is: {x}.",
+   "medium": "Here it is: {x}.",
+   "hard": "Here it is: {x}."
+  }
+ },
+ "hint.find.b": {
+  "kk": {
+   "easy": "Осы шеңберді бір рет басып, қоя бер. Ол жасылға айналады.",
+   "medium": "Осы шеңберді бір рет басып, қоя бер. Ол жасылға айналады.",
+   "hard": "Осы шеңберді бір рет басып, қоя бер. Ол жасылға айналады."
+  },
+  "ru": {
+   "easy": "Нажми на этот кружок один раз и отпусти. Он станет зелёным.",
+   "medium": "Нажми на этот кружок один раз и отпусти. Он станет зелёным.",
+   "hard": "Нажми на этот кружок один раз и отпусти. Он станет зелёным."
+  },
+  "en": {
+   "easy": "Press this ring once and let go. It turns green.",
+   "medium": "Press this ring once and let go. It turns green.",
+   "hard": "Press this ring once and let go. It turns green."
+  }
+ },
+ "hint.flight.1": {
+  "kk": {
+   "easy": "Спутникті ұшыр: «{b}» түймесі. Сосын деректерді бақыла.",
+   "medium": "Спутникті ұшыр: «{b}» түймесі. Сосын деректерді бақыла.",
+   "hard": "Спутникті ұшыр: «{b}» түймесі. Сосын деректерді бақыла."
+  },
+  "ru": {
+   "easy": "Отправь спутник в полёт: кнопка «{b}». Потом следи за данными.",
+   "medium": "Отправь спутник в полёт: кнопка «{b}». Потом следи за данными.",
+   "hard": "Отправь спутник в полёт: кнопка «{b}». Потом следи за данными."
+  },
+  "en": {
+   "easy": "Send the satellite up: the «{b}» button. Then watch the data.",
+   "medium": "Send the satellite up: the «{b}» button. Then watch the data.",
+   "hard": "Send the satellite up: the «{b}» button. Then watch the data."
+  }
+ },
+ "hint.flight.2": {
+  "kk": {
+   "easy": "Қол көрсеткен «{b}» түймесін бір рет бас.",
+   "medium": "Қол көрсеткен «{b}» түймесін бір рет бас.",
+   "hard": "Қол көрсеткен «{b}» түймесін бір рет бас."
+  },
+  "ru": {
+   "easy": "Нажми один раз «{b}» под рукой.",
+   "medium": "Нажми один раз «{b}» под рукой.",
+   "hard": "Нажми один раз «{b}» под рукой."
+  },
+  "en": {
+   "easy": "Press «{b}» under the hand once.",
+   "medium": "Press «{b}» under the hand once.",
+   "hard": "Press «{b}» under the hand once."
+  }
+ },
+ "hint.flight.a": {
+  "kk": {
+   "easy": "Осы түймемен ұшырамыз.",
+   "medium": "Осы түймемен ұшырамыз.",
+   "hard": "Осы түймемен ұшырамыз."
+  },
+  "ru": {
+   "easy": "Этой кнопкой запускаем.",
+   "medium": "Этой кнопкой запускаем.",
+   "hard": "Этой кнопкой запускаем."
+  },
+  "en": {
+   "easy": "This button starts the flight.",
+   "medium": "This button starts the flight.",
+   "hard": "This button starts the flight."
+  }
+ },
+ "hint.flight.b": {
+  "kk": {
+   "easy": "Осында биіктік, қысым және температура өзгереді. Ең үлкен биіктікті есте сақта.",
+   "medium": "Осында биіктік, қысым және температура өзгереді. Ең үлкен биіктікті есте сақта.",
+   "hard": "Осында биіктік, қысым және температура өзгереді. Ең үлкен биіктікті есте сақта."
+  },
+  "ru": {
+   "easy": "Здесь меняются высота, давление и температура. Запомни самую большую высоту.",
+   "medium": "Здесь меняются высота, давление и температура. Запомни самую большую высоту.",
+   "hard": "Здесь меняются высота, давление и температура. Запомни самую большую высоту."
+  },
+  "en": {
+   "easy": "Altitude, pressure and temperature change here. Remember the greatest altitude.",
+   "medium": "Altitude, pressure and temperature change here. Remember the greatest altitude.",
+   "hard": "Altitude, pressure and temperature change here. Remember the greatest altitude."
+  }
+ },
+ "hint.flip.1": {
+  "kk": {
+   "easy": "Платаны аудар: сары «{b}» түймесі немесе F пернесі.",
+   "medium": "Платаны аудар: сары «{b}» түймесі немесе F пернесі.",
+   "hard": "Платаны аудар: сары «{b}» түймесі немесе F пернесі."
+  },
+  "ru": {
+   "easy": "Переверни плату: жёлтая кнопка «{b}» или клавиша F.",
+   "medium": "Переверни плату: жёлтая кнопка «{b}» или клавиша F.",
+   "hard": "Переверни плату: жёлтая кнопка «{b}» или клавиша F."
+  },
+  "en": {
+   "easy": "Turn the board over: the yellow «{b}» button or the F key.",
+   "medium": "Turn the board over: the yellow «{b}» button or the F key.",
+   "hard": "Turn the board over: the yellow «{b}» button or the F key."
+  }
+ },
+ "hint.flip.2": {
+  "kk": {
+   "easy": "Платаның өзін, қол көрсеткен жерді, бір рет бас — ол аударылады.",
+   "medium": "Платаның өзін, қол көрсеткен жерді, бір рет бас — ол аударылады.",
+   "hard": "Платаның өзін, қол көрсеткен жерді, бір рет бас — ол аударылады."
+  },
+  "ru": {
+   "easy": "Нажми один раз прямо на плату, куда показывает рука, — она перевернётся.",
+   "medium": "Нажми один раз прямо на плату, куда показывает рука, — она перевернётся.",
+   "hard": "Нажми один раз прямо на плату, куда показывает рука, — она перевернётся."
+  },
+  "en": {
+   "easy": "Press the board itself once where the hand points — it turns over.",
+   "medium": "Press the board itself once where the hand points — it turns over.",
+   "hard": "Press the board itself once where the hand points — it turns over."
+  }
+ },
+ "hint.flip.a": {
+  "kk": {
+   "easy": "Бізге платаның артқы жағы керек: сол жақтан дәнекерлейміз.",
+   "medium": "Бізге платаның артқы жағы керек: сол жақтан дәнекерлейміз.",
+   "hard": "Бізге платаның артқы жағы керек: сол жақтан дәнекерлейміз."
+  },
+  "ru": {
+   "easy": "Нам нужна обратная сторона платы: паяем с неё.",
+   "medium": "Нам нужна обратная сторона платы: паяем с неё.",
+   "hard": "Нам нужна обратная сторона платы: паяем с неё."
+  },
+  "en": {
+   "easy": "We need the back of the board: that is the side we solder.",
+   "medium": "We need the back of the board: that is the side we solder.",
+   "hard": "We need the back of the board: that is the side we solder."
+  }
+ },
+ "hint.flip.b": {
+  "kk": {
+   "easy": "«{b}» түймесін бас.",
+   "medium": "«{b}» түймесін бас.",
+   "hard": "«{b}» түймесін бас."
+  },
+  "ru": {
+   "easy": "Нажми кнопку «{b}».",
+   "medium": "Нажми кнопку «{b}».",
+   "hard": "Нажми кнопку «{b}»."
+  },
+  "en": {
+   "easy": "Press the «{b}» button.",
+   "medium": "Press the «{b}» button.",
+   "hard": "Press the «{b}» button."
+  }
+ },
+ "hint.flying.1": {
+  "kk": {
+   "easy": "Спутник ұшып жүр. Биіктікке қара: ол өсіп, сосын төмендейді.",
+   "medium": "Спутник ұшып жүр. Биіктікке қара: ол өсіп, сосын төмендейді.",
+   "hard": "Спутник ұшып жүр. Биіктікке қара: ол өсіп, сосын төмендейді."
+  },
+  "ru": {
+   "easy": "Спутник летит. Смотри на высоту: она растёт, потом падает.",
+   "medium": "Спутник летит. Смотри на высоту: она растёт, потом падает.",
+   "hard": "Спутник летит. Смотри на высоту: она растёт, потом падает."
+  },
+  "en": {
+   "easy": "The satellite is flying. Watch the altitude: it grows, then falls.",
+   "medium": "The satellite is flying. Watch the altitude: it grows, then falls.",
+   "hard": "The satellite is flying. Watch the altitude: it grows, then falls."
+  }
+ },
+ "hint.flying.2": {
+  "kk": {
+   "easy": "Ештеңе баспай-ақ қой: қонғанша осы графикке қара.",
+   "medium": "Ештеңе баспай-ақ қой: қонғанша осы графикке қара.",
+   "hard": "Ештеңе баспай-ақ қой: қонғанша осы графикке қара."
+  },
+  "ru": {
+   "easy": "Нажимать ничего не надо: смотри на этот график до посадки.",
+   "medium": "Нажимать ничего не надо: смотри на этот график до посадки.",
+   "hard": "Нажимать ничего не надо: смотри на этот график до посадки."
+  },
+  "en": {
+   "easy": "There is nothing to press: watch this chart until landing.",
+   "medium": "There is nothing to press: watch this chart until landing.",
+   "hard": "There is nothing to press: watch this chart until landing."
+  }
+ },
+ "hint.flying.a": {
+  "kk": {
+   "easy": "Биіктік пен қысым қарама-қарсы өзгереді: жоғары — қысым аз.",
+   "medium": "Биіктік пен қысым қарама-қарсы өзгереді: жоғары — қысым аз.",
+   "hard": "Биіктік пен қысым қарама-қарсы өзгереді: жоғары — қысым аз."
+  },
+  "ru": {
+   "easy": "Высота и давление меняются наоборот: выше — давление меньше.",
+   "medium": "Высота и давление меняются наоборот: выше — давление меньше.",
+   "hard": "Высота и давление меняются наоборот: выше — давление меньше."
+  },
+  "en": {
+   "easy": "Altitude and pressure go opposite ways: higher means less pressure.",
+   "medium": "Altitude and pressure go opposite ways: higher means less pressure.",
+   "hard": "Altitude and pressure go opposite ways: higher means less pressure."
+  }
+ },
+ "hint.guard.1": {
+  "kk": {
+   "easy": "Алдымен қуатты өшір: «{b}». Қосулы кезде USB жалғауға болмайды.",
+   "medium": "Алдымен қуатты өшір: «{b}». Қосулы кезде USB жалғауға болмайды.",
+   "hard": "Алдымен қуатты өшір: «{b}». Қосулы кезде USB жалғауға болмайды."
+  },
+  "ru": {
+   "easy": "Сначала выключи питание: «{b}». При включённом питании USB не подключают.",
+   "medium": "Сначала выключи питание: «{b}». При включённом питании USB не подключают.",
+   "hard": "Сначала выключи питание: «{b}». При включённом питании USB не подключают."
+  },
+  "en": {
+   "easy": "Turn the power off first: «{b}». USB must not be plugged in while it is on.",
+   "medium": "Turn the power off first: «{b}». USB must not be plugged in while it is on.",
+   "hard": "Turn the power off first: «{b}». USB must not be plugged in while it is on."
+  }
+ },
+ "hint.guard.2": {
+  "kk": {
+   "easy": "Қол көрсеткен «{b}» түймесін бас. Содан кейін ғана кабельді жалға.",
+   "medium": "Қол көрсеткен «{b}» түймесін бас. Содан кейін ғана кабельді жалға.",
+   "hard": "Қол көрсеткен «{b}» түймесін бас. Содан кейін ғана кабельді жалға."
+  },
+  "ru": {
+   "easy": "Нажми «{b}», куда показывает рука. Только потом подключай кабель.",
+   "medium": "Нажми «{b}», куда показывает рука. Только потом подключай кабель.",
+   "hard": "Нажми «{b}», куда показывает рука. Только потом подключай кабель."
+  },
+  "en": {
+   "easy": "Press «{b}» under the hand. Only then plug the cable in.",
+   "medium": "Press «{b}» under the hand. Only then plug the cable in.",
+   "hard": "Press «{b}» under the hand. Only then plug the cable in."
+  }
+ },
+ "hint.guard.a": {
+  "kk": {
+   "easy": "Ажыратқыш қосулы тұр. «{b}» түймесін бас.",
+   "medium": "Ажыратқыш қосулы тұр. «{b}» түймесін бас.",
+   "hard": "Ажыратқыш қосулы тұр. «{b}» түймесін бас."
+  },
+  "ru": {
+   "easy": "Выключатель включён. Нажми «{b}».",
+   "medium": "Выключатель включён. Нажми «{b}».",
+   "hard": "Выключатель включён. Нажми «{b}»."
+  },
+  "en": {
+   "easy": "The switch is on. Press «{b}».",
+   "medium": "The switch is on. Press «{b}».",
+   "hard": "The switch is on. Press «{b}»."
+  }
+ },
+ "hint.high": {
+  "kk": {
+   "easy": "жоғарыда",
+   "medium": "жоғарыда",
+   "hard": "жоғарыда"
+  },
+  "ru": {
+   "easy": "вверху",
+   "medium": "вверху",
+   "hard": "вверху"
+  },
+  "en": {
+   "easy": "at the top",
+   "medium": "at the top",
+   "hard": "at the top"
+  }
+ },
+ "hint.hotspots.1": {
+  "kk": {
+   "easy": "Спутниктің бөліктерімен таныс: сары шеңберлерді бас. Келесісі: {x}. Қалғаны: {n}.",
+   "medium": "Спутниктің бөліктерімен таныс: сары шеңберлерді бас. Келесісі: {x}. Қалғаны: {n}.",
+   "hard": "Спутниктің бөліктерімен таныс: сары шеңберлерді бас. Келесісі: {x}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Познакомься с частями спутника: нажимай жёлтые кружки. Следующая: {x}. Осталось: {n}.",
+   "medium": "Познакомься с частями спутника: нажимай жёлтые кружки. Следующая: {x}. Осталось: {n}.",
+   "hard": "Познакомься с частями спутника: нажимай жёлтые кружки. Следующая: {x}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Meet the parts of the satellite: press the yellow rings. Next: {x}. Left: {n}.",
+   "medium": "Meet the parts of the satellite: press the yellow rings. Next: {x}. Left: {n}.",
+   "hard": "Meet the parts of the satellite: press the yellow rings. Next: {x}. Left: {n}."
+  }
+ },
+ "hint.hotspots.2": {
+  "kk": {
+   "easy": "Қол көрсеткен шеңберді бір рет бас: {x}.",
+   "medium": "Қол көрсеткен шеңберді бір рет бас: {x}.",
+   "hard": "Қол көрсеткен шеңберді бір рет бас: {x}."
+  },
+  "ru": {
+   "easy": "Нажми один раз на кружок под рукой: {x}.",
+   "medium": "Нажми один раз на кружок под рукой: {x}.",
+   "hard": "Нажми один раз на кружок под рукой: {x}."
+  },
+  "en": {
+   "easy": "Press the ring under the hand once: {x}.",
+   "medium": "Press the ring under the hand once: {x}.",
+   "hard": "Press the ring under the hand once: {x}."
+  }
+ },
+ "hint.hotspots.a": {
+  "kk": {
+   "easy": "Мына бөлікті әлі ашпадың: {x}.",
+   "medium": "Мына бөлікті әлі ашпадың: {x}.",
+   "hard": "Мына бөлікті әлі ашпадың: {x}."
+  },
+  "ru": {
+   "easy": "Эту часть ты ещё не открыл: {x}.",
+   "medium": "Эту часть ты ещё не открыл: {x}.",
+   "hard": "Эту часть ты ещё не открыл: {x}."
+  },
+  "en": {
+   "easy": "You have not opened this part yet: {x}.",
+   "medium": "You have not opened this part yet: {x}.",
+   "hard": "You have not opened this part yet: {x}."
+  }
+ },
+ "hint.hotspots.b": {
+  "kk": {
+   "easy": "Шеңберді бір рет бас та, оның не істейтінін оқы.",
+   "medium": "Шеңберді бір рет бас та, оның не істейтінін оқы.",
+   "hard": "Шеңберді бір рет бас та, оның не істейтінін оқы."
+  },
+  "ru": {
+   "easy": "Нажми на кружок один раз и прочитай, что она делает.",
+   "medium": "Нажми на кружок один раз и прочитай, что она делает.",
+   "hard": "Нажми на кружок один раз и прочитай, что она делает."
+  },
+  "en": {
+   "easy": "Press the ring once and read what it does.",
+   "medium": "Press the ring once and read what it does.",
+   "hard": "Press the ring once and read what it does."
+  }
+ },
+ "hint.idea.boards": {
+  "kk": {
+   "easy": "платалардың міндеттері",
+   "medium": "платалардың міндеттері",
+   "hard": "платалардың міндеттері"
+  },
+  "ru": {
+   "easy": "задачи трёх плат",
+   "medium": "задачи трёх плат",
+   "hard": "задачи трёх плат"
+  },
+  "en": {
+   "easy": "what the three boards do",
+   "medium": "what the three boards do",
+   "hard": "what the three boards do"
+  }
+ },
+ "hint.idea.cap": {
+  "kk": {
+   "easy": "конденсатордың полярлығы",
+   "medium": "конденсатордың полярлығы",
+   "hard": "конденсатордың полярлығы"
+  },
+  "ru": {
+   "easy": "полярность конденсатора",
+   "medium": "полярность конденсатора",
+   "hard": "полярность конденсатора"
+  },
+  "en": {
+   "easy": "the polarity of the capacitor",
+   "medium": "the polarity of the capacitor",
+   "hard": "the polarity of the capacitor"
+  }
+ },
+ "hint.idea.cells": {
+  "kk": {
+   "easy": "аккумулятордың полярлығы",
+   "medium": "аккумулятордың полярлығы",
+   "hard": "аккумулятордың полярлығы"
+  },
+  "ru": {
+   "easy": "полярность аккумуляторов",
+   "medium": "полярность аккумуляторов",
+   "hard": "полярность аккумуляторов"
+  },
+  "en": {
+   "easy": "the polarity of the cells",
+   "medium": "the polarity of the cells",
+   "hard": "the polarity of the cells"
+  }
+ },
+ "hint.idea.chain": {
+  "kk": {
+   "easy": "қуат тізбегі",
+   "medium": "қуат тізбегі",
+   "hard": "қуат тізбегі"
+  },
+  "ru": {
+   "easy": "цепочку питания",
+   "medium": "цепочку питания",
+   "hard": "цепочку питания"
+  },
+  "en": {
+   "easy": "the power chain",
+   "medium": "the power chain",
+   "hard": "the power chain"
+  }
+ },
+ "hint.idea.dcdc": {
+  "kk": {
+   "easy": "DC-DC кернеуін баптау",
+   "medium": "DC-DC кернеуін баптау",
+   "hard": "DC-DC кернеуін баптау"
+  },
+  "ru": {
+   "easy": "настройку напряжения DC-DC",
+   "medium": "настройку напряжения DC-DC",
+   "hard": "настройку напряжения DC-DC"
+  },
+  "en": {
+   "easy": "setting the DC-DC voltage",
+   "medium": "setting the DC-DC voltage",
+   "hard": "setting the DC-DC voltage"
+  }
+ },
+ "hint.idea.flight": {
+  "kk": {
+   "easy": "ұшу деректері",
+   "medium": "ұшу деректері",
+   "hard": "ұшу деректері"
+  },
+  "ru": {
+   "easy": "данные полёта",
+   "medium": "данные полёта",
+   "hard": "данные полёта"
+  },
+  "en": {
+   "easy": "the flight data",
+   "medium": "the flight data",
+   "hard": "the flight data"
+  }
+ },
+ "hint.idea.i2c": {
+  "kk": {
+   "easy": "I2C шинасы",
+   "medium": "I2C шинасы",
+   "hard": "I2C шинасы"
+  },
+  "ru": {
+   "easy": "шину I2C",
+   "medium": "шину I2C",
+   "hard": "шину I2C"
+  },
+  "en": {
+   "easy": "the I2C bus",
+   "medium": "the I2C bus",
+   "hard": "the I2C bus"
+  }
+ },
+ "hint.idea.joint": {
+  "kk": {
+   "easy": "жақсы дәнекер қандай болады",
+   "medium": "жақсы дәнекер қандай болады",
+   "hard": "жақсы дәнекер қандай болады"
+  },
+  "ru": {
+   "easy": "то, как выглядит хорошая пайка",
+   "medium": "то, как выглядит хорошая пайка",
+   "hard": "то, как выглядит хорошая пайка"
+  },
+  "en": {
+   "easy": "what a good joint looks like",
+   "medium": "what a good joint looks like",
+   "hard": "what a good joint looks like"
+  }
+ },
+ "hint.idea.legs": {
+  "kk": {
+   "easy": "ажыратқыштың ұзын және қысқа аяқтары",
+   "medium": "ажыратқыштың ұзын және қысқа аяқтары",
+   "hard": "ажыратқыштың ұзын және қысқа аяқтары"
+  },
+  "ru": {
+   "easy": "длинные и короткие ножки разъёма",
+   "medium": "длинные и короткие ножки разъёма",
+   "hard": "длинные и короткие ножки разъёма"
+  },
+  "en": {
+   "easy": "the long and short legs of the header",
+   "medium": "the long and short legs of the header",
+   "hard": "the long and short legs of the header"
+  }
+ },
+ "hint.idea.louvre": {
+  "kk": {
+   "easy": "панель саңылауларының бағыты",
+   "medium": "панель саңылауларының бағыты",
+   "hard": "панель саңылауларының бағыты"
+  },
+  "ru": {
+   "easy": "направление жалюзи на панелях",
+   "medium": "направление жалюзи на панелях",
+   "hard": "направление жалюзи на панелях"
+  },
+  "en": {
+   "easy": "which way the louvres face",
+   "medium": "which way the louvres face",
+   "hard": "which way the louvres face"
+  }
+ },
+ "hint.idea.melt": {
+  "kk": {
+   "easy": "ұяны ыстық пластикке енгізу",
+   "medium": "ұяны ыстық пластикке енгізу",
+   "hard": "ұяны ыстық пластикке енгізу"
+  },
+  "ru": {
+   "easy": "посадку разъёма в горячий пластик",
+   "medium": "посадку разъёма в горячий пластик",
+   "hard": "посадку разъёма в горячий пластик"
+  },
+  "en": {
+   "easy": "pushing the socket into hot plastic",
+   "medium": "pushing the socket into hot plastic",
+   "hard": "pushing the socket into hot plastic"
+  }
+ },
+ "hint.idea.outpol": {
+  "kk": {
+   "easy": "DC-DC шығысының полярлығы",
+   "medium": "DC-DC шығысының полярлығы",
+   "hard": "DC-DC шығысының полярлығы"
+  },
+  "ru": {
+   "easy": "полярность выхода DC-DC",
+   "medium": "полярность выхода DC-DC",
+   "hard": "полярность выхода DC-DC"
+  },
+  "en": {
+   "easy": "the polarity of the DC-DC output",
+   "medium": "the polarity of the DC-DC output",
+   "hard": "the polarity of the DC-DC output"
+  }
+ },
+ "hint.idea.predict": {
+  "kk": {
+   "easy": "қуат тізбегіндегі кернеу",
+   "medium": "қуат тізбегіндегі кернеу",
+   "hard": "қуат тізбегіндегі кернеу"
+  },
+  "ru": {
+   "easy": "напряжение в цепочке питания",
+   "medium": "напряжение в цепочке питания",
+   "hard": "напряжение в цепочке питания"
+  },
+  "en": {
+   "easy": "the voltage along the power chain",
+   "medium": "the voltage along the power chain",
+   "hard": "the voltage along the power chain"
+  }
+ },
+ "hint.idea.reg": {
+  "kk": {
+   "easy": "3,3 В тұрақтандырғыш",
+   "medium": "3,3 В тұрақтандырғыш",
+   "hard": "3,3 В тұрақтандырғыш"
+  },
+  "ru": {
+   "easy": "стабилизатор на 3,3 В",
+   "medium": "стабилизатор на 3,3 В",
+   "hard": "стабилизатор на 3,3 В"
+  },
+  "en": {
+   "easy": "the 3.3 V regulator",
+   "medium": "the 3.3 V regulator",
+   "hard": "the 3.3 V regulator"
+  }
+ },
+ "hint.idea.rules": {
+  "kk": {
+   "easy": "батареямен жұмыс ережелері",
+   "medium": "батареямен жұмыс ережелері",
+   "hard": "батареямен жұмыс ережелері"
+  },
+  "ru": {
+   "easy": "правила работы с батареей",
+   "medium": "правила работы с батареей",
+   "hard": "правила работы с батареей"
+  },
+  "en": {
+   "easy": "the battery rules",
+   "medium": "the battery rules",
+   "hard": "the battery rules"
+  }
+ },
+ "hint.idea.safety": {
+  "kk": {
+   "easy": "қауіпсіздік ережелері",
+   "medium": "қауіпсіздік ережелері",
+   "hard": "қауіпсіздік ережелері"
+  },
+  "ru": {
+   "easy": "правила безопасности",
+   "medium": "правила безопасности",
+   "hard": "правила безопасности"
+  },
+  "en": {
+   "easy": "the safety rules",
+   "medium": "the safety rules",
+   "hard": "the safety rules"
+  }
+ },
+ "hint.idea.screws": {
+  "kk": {
+   "easy": "бұранданы қалай бекіту керек",
+   "medium": "бұранданы қалай бекіту керек",
+   "hard": "бұранданы қалай бекіту керек"
+  },
+  "ru": {
+   "easy": "то, как закручивать винты",
+   "medium": "то, как закручивать винты",
+   "hard": "то, как закручивать винты"
+  },
+  "en": {
+   "easy": "how to tighten screws",
+   "medium": "how to tighten screws",
+   "hard": "how to tighten screws"
+  }
+ },
+ "hint.idea.sd": {
+  "kk": {
+   "easy": "microSD модулінің орны",
+   "medium": "microSD модулінің орны",
+   "hard": "microSD модулінің орны"
+  },
+  "ru": {
+   "easy": "место модуля microSD",
+   "medium": "место модуля microSD",
+   "hard": "место модуля microSD"
+  },
+  "en": {
+   "easy": "the place of the microSD module",
+   "medium": "the place of the microSD module",
+   "hard": "the place of the microSD module"
+  }
+ },
+ "hint.idea.spi": {
+  "kk": {
+   "easy": "SPI шинасы",
+   "medium": "SPI шинасы",
+   "hard": "SPI шинасы"
+  },
+  "ru": {
+   "easy": "шину SPI",
+   "medium": "шину SPI",
+   "hard": "шину SPI"
+  },
+  "en": {
+   "easy": "the SPI bus",
+   "medium": "the SPI bus",
+   "hard": "the SPI bus"
+  }
+ },
+ "hint.idea.uart": {
+  "kk": {
+   "easy": "UART байланысы",
+   "medium": "UART байланысы",
+   "hard": "UART байланысы"
+  },
+  "ru": {
+   "easy": "связь по UART",
+   "medium": "связь по UART",
+   "hard": "связь по UART"
+  },
+  "en": {
+   "easy": "the UART link",
+   "medium": "the UART link",
+   "hard": "the UART link"
+  }
+ },
+ "hint.idea.usb": {
+  "kk": {
+   "easy": "ESP32-нің USB жағы",
+   "medium": "ESP32-нің USB жағы",
+   "hard": "ESP32-нің USB жағы"
+  },
+  "ru": {
+   "easy": "сторону USB у ESP32",
+   "medium": "сторону USB у ESP32",
+   "hard": "сторону USB у ESP32"
+  },
+  "en": {
+   "easy": "the USB side of the ESP32",
+   "medium": "the USB side of the ESP32",
+   "hard": "the USB side of the ESP32"
+  }
+ },
+ "hint.level": {
+  "kk": {
+   "easy": "Кеңес, {n}-деңгей / 3",
+   "medium": "Кеңес, {n}-деңгей / 3",
+   "hard": "Кеңес, {n}-деңгей / 3"
+  },
+  "ru": {
+   "easy": "Подсказка, уровень {n} из 3",
+   "medium": "Подсказка, уровень {n} из 3",
+   "hard": "Подсказка, уровень {n} из 3"
+  },
+  "en": {
+   "easy": "Hint, level {n} of 3",
+   "medium": "Hint, level {n} of 3",
+   "hard": "Hint, level {n} of 3"
+  }
+ },
+ "hint.low": {
+  "kk": {
+   "easy": "төменде",
+   "medium": "төменде",
+   "hard": "төменде"
+  },
+  "ru": {
+   "easy": "внизу",
+   "medium": "внизу",
+   "hard": "внизу"
+  },
+  "en": {
+   "easy": "at the bottom",
+   "medium": "at the bottom",
+   "hard": "at the bottom"
+  }
+ },
+ "hint.melt.1": {
+  "kk": {
+   "easy": "Дәнекерлеуішпен тесіктің шетін жібіт: сары шеңбер. Сосын ұяны бірден енгіз.",
+   "medium": "Дәнекерлеуішпен тесіктің шетін жібіт: сары шеңбер. Сосын ұяны бірден енгіз.",
+   "hard": "Дәнекерлеуішпен тесіктің шетін жібіт: сары шеңбер. Сосын ұяны бірден енгіз."
+  },
+  "ru": {
+   "easy": "Размягчи паяльником край отверстия: жёлтый кружок. Потом сразу вставь разъём.",
+   "medium": "Размягчи паяльником край отверстия: жёлтый кружок. Потом сразу вставь разъём.",
+   "hard": "Размягчи паяльником край отверстия: жёлтый кружок. Потом сразу вставь разъём."
+  },
+  "en": {
+   "easy": "Soften the edge of the hole with the iron: the yellow ring. Then push the socket in at once.",
+   "medium": "Soften the edge of the hole with the iron: the yellow ring. Then push the socket in at once.",
+   "hard": "Soften the edge of the hole with the iron: the yellow ring. Then push the socket in at once."
+  }
+ },
+ "hint.melt.2": {
+  "kk": {
+   "easy": "Қол көрсеткен жерді басып, сақина толғанша ұста — шамамен {s} секунд. Сосын «{b}» түймесі шығады.",
+   "medium": "Қол көрсеткен жерді басып, сақина толғанша ұста — шамамен {s} секунд. Сосын «{b}» түймесі шығады.",
+   "hard": "Қол көрсеткен жерді басып, сақина толғанша ұста — шамамен {s} секунд. Сосын «{b}» түймесі шығады."
+  },
+  "ru": {
+   "easy": "Нажми под рукой и держи, пока кольцо не заполнится, — около {s} секунды. Потом появится кнопка «{b}».",
+   "medium": "Нажми под рукой и держи, пока кольцо не заполнится, — около {s} секунды. Потом появится кнопка «{b}».",
+   "hard": "Нажми под рукой и держи, пока кольцо не заполнится, — около {s} секунды. Потом появится кнопка «{b}»."
+  },
+  "en": {
+   "easy": "Press under the hand and hold until the ring is full — about {s} seconds. Then the «{b}» button appears.",
+   "medium": "Press under the hand and hold until the ring is full — about {s} seconds. Then the «{b}» button appears.",
+   "hard": "Press under the hand and hold until the ring is full — about {s} seconds. Then the «{b}» button appears."
+  }
+ },
+ "hint.melt.a": {
+  "kk": {
+   "easy": "Дәнекерлеуішті тесіктің шетіне қой.",
+   "medium": "Дәнекерлеуішті тесіктің шетіне қой.",
+   "hard": "Дәнекерлеуішті тесіктің шетіне қой."
+  },
+  "ru": {
+   "easy": "Приложи паяльник к краю отверстия.",
+   "medium": "Приложи паяльник к краю отверстия.",
+   "hard": "Приложи паяльник к краю отверстия."
+  },
+  "en": {
+   "easy": "Put the iron on the edge of the hole.",
+   "medium": "Put the iron on the edge of the hole.",
+   "hard": "Put the iron on the edge of the hole."
+  }
+ },
+ "hint.melt.b": {
+  "kk": {
+   "easy": "Басып ұста, {s} секундтай: пластик жұмсарады.",
+   "medium": "Басып ұста, {s} секундтай: пластик жұмсарады.",
+   "hard": "Басып ұста, {s} секундтай: пластик жұмсарады."
+  },
+  "ru": {
+   "easy": "Нажми и держи около {s} секунды: пластик станет мягким.",
+   "medium": "Нажми и держи около {s} секунды: пластик станет мягким.",
+   "hard": "Нажми и держи около {s} секунды: пластик станет мягким."
+  },
+  "en": {
+   "easy": "Press and hold for about {s} seconds: the plastic turns soft.",
+   "medium": "Press and hold for about {s} seconds: the plastic turns soft.",
+   "hard": "Press and hold for about {s} seconds: the plastic turns soft."
+  }
+ },
+ "hint.meltin.1": {
+  "kk": {
+   "easy": "Пластик ыстық! Суығанша енгіз: «{b}» түймесі.",
+   "medium": "Пластик ыстық! Суығанша енгіз: «{b}» түймесі.",
+   "hard": "Пластик ыстық! Суығанша енгіз: «{b}» түймесі."
+  },
+  "ru": {
+   "easy": "Пластик горячий! Вставляй, пока не остыл: кнопка «{b}».",
+   "medium": "Пластик горячий! Вставляй, пока не остыл: кнопка «{b}».",
+   "hard": "Пластик горячий! Вставляй, пока не остыл: кнопка «{b}»."
+  },
+  "en": {
+   "easy": "The plastic is hot! Push it in before it cools: the «{b}» button.",
+   "medium": "The plastic is hot! Push it in before it cools: the «{b}» button.",
+   "hard": "The plastic is hot! Push it in before it cools: the «{b}» button."
+  }
+ },
+ "hint.meltin.2": {
+  "kk": {
+   "easy": "«{b}» түймесін қазір бас: пластик {s} секундта қатады.",
+   "medium": "«{b}» түймесін қазір бас: пластик {s} секундта қатады.",
+   "hard": "«{b}» түймесін қазір бас: пластик {s} секундта қатады."
+  },
+  "ru": {
+   "easy": "Нажми «{b}» прямо сейчас: пластик застынет за {s} секунд.",
+   "medium": "Нажми «{b}» прямо сейчас: пластик застынет за {s} секунд.",
+   "hard": "Нажми «{b}» прямо сейчас: пластик застынет за {s} секунд."
+  },
+  "en": {
+   "easy": "Press «{b}» right now: the plastic sets in {s} seconds.",
+   "medium": "Press «{b}» right now: the plastic sets in {s} seconds.",
+   "hard": "Press «{b}» right now: the plastic sets in {s} seconds."
+  }
+ },
+ "hint.meltin.a": {
+  "kk": {
+   "easy": "Осы жолақ азайып жатыр — пластик суып барады.",
+   "medium": "Осы жолақ азайып жатыр — пластик суып барады.",
+   "hard": "Осы жолақ азайып жатыр — пластик суып барады."
+  },
+  "ru": {
+   "easy": "Эта полоска убывает — пластик остывает.",
+   "medium": "Эта полоска убывает — пластик остывает.",
+   "hard": "Эта полоска убывает — пластик остывает."
+  },
+  "en": {
+   "easy": "This bar is running down — the plastic is cooling.",
+   "medium": "This bar is running down — the plastic is cooling.",
+   "hard": "This bar is running down — the plastic is cooling."
+  }
+ },
+ "hint.meltin.b": {
+  "kk": {
+   "easy": "Осы түймені бас — ұя орнына түседі.",
+   "medium": "Осы түймені бас — ұя орнына түседі.",
+   "hard": "Осы түймені бас — ұя орнына түседі."
+  },
+  "ru": {
+   "easy": "Нажми эту кнопку — разъём встанет на место.",
+   "medium": "Нажми эту кнопку — разъём встанет на место.",
+   "hard": "Нажми эту кнопку — разъём встанет на место."
+  },
+  "en": {
+   "easy": "Press this button — the socket goes in.",
+   "medium": "Press this button — the socket goes in.",
+   "hard": "Press this button — the socket goes in."
+  }
+ },
+ "hint.next": {
+  "kk": {
+   "easy": "Әрі қарай",
+   "medium": "Әрі қарай",
+   "hard": "Әрі қарай"
+  },
+  "ru": {
+   "easy": "Дальше",
+   "medium": "Дальше",
+   "hard": "Дальше"
+  },
+  "en": {
+   "easy": "Next",
+   "medium": "Next",
+   "hard": "Next"
+  }
+ },
+ "hint.packet.1": {
+  "kk": {
+   "easy": "Пакет қазір мында: {f}. Ол әрі қарай қайда барады? Қалғаны: {n}.",
+   "medium": "Дерек пакетін жүргіз: {f} → {g}. Осы аралықта қай шина бар? Қалғаны: {n}.",
+   "hard": "Дерек пакетін жүргіз: {f} → {g}. Осы аралықта қай шина бар? Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Пакет сейчас здесь: {f}. Куда он пойдёт дальше? Осталось: {n}.",
+   "medium": "Проведи пакет данных: {f} → {g}. Какая шина на этом участке? Осталось: {n}.",
+   "hard": "Проведи пакет данных: {f} → {g}. Какая шина на этом участке? Осталось: {n}."
+  },
+  "en": {
+   "easy": "The packet is here now: {f}. Where does it go next? Left: {n}.",
+   "medium": "Lead the data packet: {f} → {g}. Which bus is on this part? Left: {n}.",
+   "hard": "Lead the data packet: {f} → {g}. Which bus is on this part? Left: {n}."
+  }
+ },
+ "hint.packet.1@easy": [
+  "Пакет қазір мында: {f}. Ол әрі қарай қайда барады? Қалғаны: {n}.",
+  "Пакет сейчас здесь: {f}. Куда он пойдёт дальше? Осталось: {n}.",
+  "The packet is here now: {f}. Where does it go next? Left: {n}."
+ ],
+ "hint.packet.2": {
+  "kk": {
+   "easy": "{r} Қол көрсеткен жауапты бас.",
+   "medium": "{r} Қол көрсеткен жауапты бас.",
+   "hard": "{r} Қол көрсеткен жауапты бас."
+  },
+  "ru": {
+   "easy": "{r} Нажми на ответ под рукой.",
+   "medium": "{r} Нажми на ответ под рукой.",
+   "hard": "{r} Нажми на ответ под рукой."
+  },
+  "en": {
+   "easy": "{r} Press the answer under the hand.",
+   "medium": "{r} Press the answer under the hand.",
+   "hard": "{r} Press the answer under the hand."
+  }
+ },
+ "hint.packet.a": {
+  "kk": {
+   "easy": "Сызбаға қара: сары блоктар — қазіргі бөлік.",
+   "medium": "Сызбаға қара: сары блоктар — қазіргі бөлік.",
+   "hard": "Сызбаға қара: сары блоктар — қазіргі бөлік."
+  },
+  "ru": {
+   "easy": "Посмотри на схему: жёлтые блоки — текущий участок.",
+   "medium": "Посмотри на схему: жёлтые блоки — текущий участок.",
+   "hard": "Посмотри на схему: жёлтые блоки — текущий участок."
+  },
+  "en": {
+   "easy": "Look at the diagram: the yellow blocks are the current part.",
+   "medium": "Look at the diagram: the yellow blocks are the current part.",
+   "hard": "Look at the diagram: the yellow blocks are the current part."
+  }
+ },
+ "hint.packet.b": {
+  "kk": {
+   "easy": "{r} Сондықтан «{x}» дегенді бас.",
+   "medium": "{r} Сондықтан «{x}» дегенді бас.",
+   "hard": "{r} Сондықтан «{x}» дегенді бас."
+  },
+  "ru": {
+   "easy": "{r} Поэтому нажми «{x}».",
+   "medium": "{r} Поэтому нажми «{x}».",
+   "hard": "{r} Поэтому нажми «{x}»."
+  },
+  "en": {
+   "easy": "{r} So press «{x}».",
+   "medium": "{r} So press «{x}».",
+   "hard": "{r} So press «{x}»."
+  }
+ },
+ "hint.place.1": {
+  "kk": {
+   "easy": "Науадан ал: {x}. Сары сұлбаға апар. Қалғаны: {n}.",
+   "medium": "Бөлшекті орнына қой: {x}. Ол төмендегі науада, орны — сары сұлба. Қалғаны: {n}.",
+   "hard": "Бөлшекті орнына қой: {x}. Ол төмендегі науада, орны — сары сұлба. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Возьми в лотке: {x}. Веди на жёлтый силуэт. Осталось: {n}.",
+   "medium": "Поставь деталь на место: {x}. Она в лотке внизу, её место — жёлтый силуэт. Осталось: {n}.",
+   "hard": "Поставь деталь на место: {x}. Она в лотке внизу, её место — жёлтый силуэт. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Take it from the tray: {x}. Move it to the yellow shape. Left: {n}.",
+   "medium": "Put the part in place: {x}. It is in the tray below, its place is the yellow outline. Left: {n}.",
+   "hard": "Put the part in place: {x}. It is in the tray below, its place is the yellow outline. Left: {n}."
+  }
+ },
+ "hint.place.1@easy": [
+  "Науадан ал: {x}. Сары сұлбаға апар. Қалғаны: {n}.",
+  "Возьми в лотке: {x}. Веди на жёлтый силуэт. Осталось: {n}.",
+  "Take it from the tray: {x}. Move it to the yellow shape. Left: {n}."
+ ],
+ "hint.place.2": {
+  "kk": {
+   "easy": "Бөлшекті науадан сары сұлбаға сүйреп апарып, жібер. Немесе екі рет бас: бөлшекті, сосын сұлбаны.",
+   "medium": "Бөлшекті науадан сары сұлбаға сүйреп апарып, жібер. Немесе екі рет бас: бөлшекті, сосын сұлбаны.",
+   "hard": "Бөлшекті науадан сары сұлбаға сүйреп апарып, жібер. Немесе екі рет бас: бөлшекті, сосын сұлбаны."
+  },
+  "ru": {
+   "easy": "Потяни деталь из лотка на жёлтый силуэт и отпусти. Или нажми дважды: на деталь, потом на силуэт.",
+   "medium": "Потяни деталь из лотка на жёлтый силуэт и отпусти. Или нажми дважды: на деталь, потом на силуэт.",
+   "hard": "Потяни деталь из лотка на жёлтый силуэт и отпусти. Или нажми дважды: на деталь, потом на силуэт."
+  },
+  "en": {
+   "easy": "Drag the part from the tray to the yellow outline and let go. Or press twice: the part, then the outline.",
+   "medium": "Drag the part from the tray to the yellow outline and let go. Or press twice: the part, then the outline.",
+   "hard": "Drag the part from the tray to the yellow outline and let go. Or press twice: the part, then the outline."
+  }
+ },
+ "hint.place.a": {
+  "kk": {
+   "easy": "Науадағы бөлшек осы: {x}. Оны бас.",
+   "medium": "Науадағы бөлшек осы: {x}. Оны бас.",
+   "hard": "Науадағы бөлшек осы: {x}. Оны бас."
+  },
+  "ru": {
+   "easy": "Вот эта деталь в лотке: {x}. Нажми на неё.",
+   "medium": "Вот эта деталь в лотке: {x}. Нажми на неё.",
+   "hard": "Вот эта деталь в лотке: {x}. Нажми на неё."
+  },
+  "en": {
+   "easy": "This is the part in the tray: {x}. Press it.",
+   "medium": "This is the part in the tray: {x}. Press it.",
+   "hard": "This is the part in the tray: {x}. Press it."
+  }
+ },
+ "hint.place.b": {
+  "kk": {
+   "easy": "Енді осы сары сұлбаны бас — бөлшек өзі орнына түседі.",
+   "medium": "Енді осы сары сұлбаны бас — бөлшек өзі орнына түседі.",
+   "hard": "Енді осы сары сұлбаны бас — бөлшек өзі орнына түседі."
+  },
+  "ru": {
+   "easy": "Теперь нажми на этот жёлтый силуэт — деталь встанет сама.",
+   "medium": "Теперь нажми на этот жёлтый силуэт — деталь встанет сама.",
+   "hard": "Теперь нажми на этот жёлтый силуэт — деталь встанет сама."
+  },
+  "en": {
+   "easy": "Now press this yellow outline — the part goes in by itself.",
+   "medium": "Now press this yellow outline — the part goes in by itself.",
+   "hard": "Now press this yellow outline — the part goes in by itself."
+  }
+ },
+ "hint.placeq.1": {
+  "kk": {
+   "easy": "Бөлшек: {x}. Оны екі түрлі қоюға болады, бірі ғана дұрыс. Екі сұлбаны салыстыр да, дұрысын бас.",
+   "medium": "Бөлшек: {x}. Оны екі түрлі қоюға болады, бірі ғана дұрыс. Екі сұлбаны салыстыр да, дұрысын бас.",
+   "hard": "Бөлшек: {x}. Оны екі түрлі қоюға болады, бірі ғана дұрыс. Екі сұлбаны салыстыр да, дұрысын бас."
+  },
+  "ru": {
+   "easy": "Деталь: {x}. Её можно поставить по-разному, верно только одно. Сравни силуэты и нажми на верный.",
+   "medium": "Деталь: {x}. Её можно поставить по-разному, верно только одно. Сравни силуэты и нажми на верный.",
+   "hard": "Деталь: {x}. Её можно поставить по-разному, верно только одно. Сравни силуэты и нажми на верный."
+  },
+  "en": {
+   "easy": "The part: {x}. It can go in different ways, only one is right. Compare the outlines and press the right one.",
+   "medium": "The part: {x}. It can go in different ways, only one is right. Compare the outlines and press the right one.",
+   "hard": "The part: {x}. It can go in different ways, only one is right. Compare the outlines and press the right one."
+  }
+ },
+ "hint.placeq.2": {
+  "kk": {
+   "easy": "{r} Дұрыс сұлба — «{o}»: соны бір рет бас.",
+   "medium": "{r} Дұрыс сұлба — «{o}»: соны бір рет бас.",
+   "hard": "{r} Дұрыс сұлба — «{o}»: соны бір рет бас."
+  },
+  "ru": {
+   "easy": "{r} Верный силуэт — «{o}»: нажми на него один раз.",
+   "medium": "{r} Верный силуэт — «{o}»: нажми на него один раз.",
+   "hard": "{r} Верный силуэт — «{o}»: нажми на него один раз."
+  },
+  "en": {
+   "easy": "{r} The right outline is «{o}»: press it once.",
+   "medium": "{r} The right outline is «{o}»: press it once.",
+   "hard": "{r} The right outline is «{o}»: press it once."
+  }
+ },
+ "hint.placeq.a": {
+  "kk": {
+   "easy": "Қоятын бөлшек осы: {x}. Ол қолыңда.",
+   "medium": "Қоятын бөлшек осы: {x}. Ол қолыңда.",
+   "hard": "Қоятын бөлшек осы: {x}. Ол қолыңда."
+  },
+  "ru": {
+   "easy": "Ставим вот эту деталь: {x}. Она уже в руке.",
+   "medium": "Ставим вот эту деталь: {x}. Она уже в руке.",
+   "hard": "Ставим вот эту деталь: {x}. Она уже в руке."
+  },
+  "en": {
+   "easy": "This is the part to place: {x}. You already hold it.",
+   "medium": "This is the part to place: {x}. You already hold it.",
+   "hard": "This is the part to place: {x}. You already hold it."
+  }
+ },
+ "hint.placeq.b": {
+  "kk": {
+   "easy": "{r}",
+   "medium": "{r}",
+   "hard": "{r}"
+  },
+  "ru": {
+   "easy": "{r}",
+   "medium": "{r}",
+   "hard": "{r}"
+  },
+  "en": {
+   "easy": "{r}",
+   "medium": "{r}",
+   "hard": "{r}"
+  }
+ },
+ "hint.placeq.c": {
+  "kk": {
+   "easy": "Сондықтан мына сұлба керек: «{o}». Соны бас.",
+   "medium": "Сондықтан мына сұлба керек: «{o}». Соны бас.",
+   "hard": "Сондықтан мына сұлба керек: «{o}». Соны бас."
+  },
+  "ru": {
+   "easy": "Поэтому нужен этот силуэт: «{o}». Нажми на него.",
+   "medium": "Поэтому нужен этот силуэт: «{o}». Нажми на него.",
+   "hard": "Поэтому нужен этот силуэт: «{o}». Нажми на него."
+  },
+  "en": {
+   "easy": "So you need this outline: «{o}». Press it.",
+   "medium": "So you need this outline: «{o}». Press it.",
+   "hard": "So you need this outline: «{o}». Press it."
+  }
+ },
+ "hint.plug.1": {
+  "kk": {
+   "easy": "Антеннаның {x} коннекторын сырт еткіз: ол сары шеңбердің ішінде.",
+   "medium": "Антеннаның {x} коннекторын сырт еткіз: ол сары шеңбердің ішінде.",
+   "hard": "Антеннаның {x} коннекторын сырт еткіз: ол сары шеңбердің ішінде."
+  },
+  "ru": {
+   "easy": "Защёлкни разъём антенны {x}: он в жёлтом кружке.",
+   "medium": "Защёлкни разъём антенны {x}: он в жёлтом кружке.",
+   "hard": "Защёлкни разъём антенны {x}: он в жёлтом кружке."
+  },
+  "en": {
+   "easy": "Snap the {x} antenna plug in: it is in the yellow ring.",
+   "medium": "Snap the {x} antenna plug in: it is in the yellow ring.",
+   "hard": "Snap the {x} antenna plug in: it is in the yellow ring."
+  }
+ },
+ "hint.plug.2": {
+  "kk": {
+   "easy": "Қол көрсеткен {x} ұясын бір рет бас — коннектор сырт етіп орнына түседі.",
+   "medium": "Қол көрсеткен {x} ұясын бір рет бас — коннектор сырт етіп орнына түседі.",
+   "hard": "Қол көрсеткен {x} ұясын бір рет бас — коннектор сырт етіп орнына түседі."
+  },
+  "ru": {
+   "easy": "Нажми один раз на гнездо {x}, куда показывает рука, — разъём защёлкнется.",
+   "medium": "Нажми один раз на гнездо {x}, куда показывает рука, — разъём защёлкнется.",
+   "hard": "Нажми один раз на гнездо {x}, куда показывает рука, — разъём защёлкнется."
+  },
+  "en": {
+   "easy": "Press the {x} socket once where the hand points — the plug clicks in.",
+   "medium": "Press the {x} socket once where the hand points — the plug clicks in.",
+   "hard": "Press the {x} socket once where the hand points — the plug clicks in."
+  }
+ },
+ "hint.plug.a": {
+  "kk": {
+   "easy": "Бұл — платадағы {x} ұясы.",
+   "medium": "Бұл — платадағы {x} ұясы.",
+   "hard": "Бұл — платадағы {x} ұясы."
+  },
+  "ru": {
+   "easy": "Это гнездо {x} на плате.",
+   "medium": "Это гнездо {x} на плате.",
+   "hard": "Это гнездо {x} на плате."
+  },
+  "en": {
+   "easy": "This is the {x} socket on the board.",
+   "medium": "This is the {x} socket on the board.",
+   "hard": "This is the {x} socket on the board."
+  }
+ },
+ "hint.plug.b": {
+  "kk": {
+   "easy": "Оны бір рет бас та, сырт еткенін күт.",
+   "medium": "Оны бір рет бас та, сырт еткенін күт.",
+   "hard": "Оны бір рет бас та, сырт еткенін күт."
+  },
+  "ru": {
+   "easy": "Нажми на него один раз и дождись щелчка.",
+   "medium": "Нажми на него один раз и дождись щелчка.",
+   "hard": "Нажми на него один раз и дождись щелчка."
+  },
+  "en": {
+   "easy": "Press it once and wait for the click.",
+   "medium": "Press it once and wait for the click.",
+   "hard": "Press it once and wait for the click."
+  }
+ },
+ "hint.probe.1": {
+  "kk": {
+   "easy": "Кернеуді тізбек бойымен өлше. Қазір: {x}. Қалғаны: {n}.",
+   "medium": "Кернеуді тізбек бойымен өлше. Қазір: {x}. Қалғаны: {n}.",
+   "hard": "Кернеуді тізбек бойымен өлше. Қазір: {x}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Измерь напряжение по порядку цепочки. Сейчас: {x}. Осталось: {n}.",
+   "medium": "Измерь напряжение по порядку цепочки. Сейчас: {x}. Осталось: {n}.",
+   "hard": "Измерь напряжение по порядку цепочки. Сейчас: {x}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Measure the voltage along the chain. Now: {x}. Left: {n}.",
+   "medium": "Measure the voltage along the chain. Now: {x}. Left: {n}.",
+   "hard": "Measure the voltage along the chain. Now: {x}. Left: {n}."
+  }
+ },
+ "hint.probe.2": {
+  "kk": {
+   "easy": "Қол көрсеткен нүктені бір рет бас: {x}. Мән оң жақта шығады.",
+   "medium": "Қол көрсеткен нүктені бір рет бас: {x}. Мән оң жақта шығады.",
+   "hard": "Қол көрсеткен нүктені бір рет бас: {x}. Мән оң жақта шығады."
+  },
+  "ru": {
+   "easy": "Нажми один раз на точку под рукой: {x}. Значение появится на панели.",
+   "medium": "Нажми один раз на точку под рукой: {x}. Значение появится на панели.",
+   "hard": "Нажми один раз на точку под рукой: {x}. Значение появится на панели."
+  },
+  "en": {
+   "easy": "Press the point under the hand once: {x}. The value appears in the panel.",
+   "medium": "Press the point under the hand once: {x}. The value appears in the panel.",
+   "hard": "Press the point under the hand once: {x}. The value appears in the panel."
+  }
+ },
+ "hint.probe.a": {
+  "kk": {
+   "easy": "Келесі нүкте осы: {x}.",
+   "medium": "Келесі нүкте осы: {x}.",
+   "hard": "Келесі нүкте осы: {x}."
+  },
+  "ru": {
+   "easy": "Следующая точка здесь: {x}.",
+   "medium": "Следующая точка здесь: {x}.",
+   "hard": "Следующая точка здесь: {x}."
+  },
+  "en": {
+   "easy": "The next point is here: {x}.",
+   "medium": "The next point is here: {x}.",
+   "hard": "The next point is here: {x}."
+  }
+ },
+ "hint.probe.b": {
+  "kk": {
+   "easy": "Бір рет бас та, мәнді оқы: әр сатыда кернеу азаяды.",
+   "medium": "Бір рет бас та, мәнді оқы: әр сатыда кернеу азаяды.",
+   "hard": "Бір рет бас та, мәнді оқы: әр сатыда кернеу азаяды."
+  },
+  "ru": {
+   "easy": "Нажми один раз и прочитай значение: на каждой ступени напряжение ниже.",
+   "medium": "Нажми один раз и прочитай значение: на каждой ступени напряжение ниже.",
+   "hard": "Нажми один раз и прочитай значение: на каждой ступени напряжение ниже."
+  },
+  "en": {
+   "easy": "Press once and read the value: the voltage drops at every stage.",
+   "medium": "Press once and read the value: the voltage drops at every stage.",
+   "hard": "Press once and read the value: the voltage drops at every stage."
+  }
+ },
+ "hint.rest.b": {
+  "kk": {
+   "easy": "Қалғанын осы түйме бірден қосады: «{b}».",
+   "medium": "Қалғанын осы түйме бірден қосады: «{b}».",
+   "hard": "Қалғанын осы түйме бірден қосады: «{b}»."
+  },
+  "ru": {
+   "easy": "Остальные соединит эта кнопка: «{b}».",
+   "medium": "Остальные соединит эта кнопка: «{b}».",
+   "hard": "Остальные соединит эта кнопка: «{b}»."
+  },
+  "en": {
+   "easy": "This button connects the rest: «{b}».",
+   "medium": "This button connects the rest: «{b}».",
+   "hard": "This button connects the rest: «{b}»."
+  }
+ },
+ "hint.route.1": {
+  "kk": {
+   "easy": "Сымның ұшын оның орнына апар: түсі бірдей. Қалғаны: {n}.",
+   "medium": "Сымды жалға: {x}. Қосылатын жері — {d}. Қалғаны: {n}.",
+   "hard": "Сымды жалға: {x}. Қосылатын жері — {d}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Отведи конец провода на его место: цвет одинаковый. Осталось: {n}.",
+   "medium": "Подключи провод: {x}. Ему нужно место {d}. Осталось: {n}.",
+   "hard": "Подключи провод: {x}. Ему нужно место {d}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Take the wire end to its place: the same colour. Left: {n}.",
+   "medium": "Connect the wire: {x}. It belongs to {d}. Left: {n}.",
+   "hard": "Connect the wire: {x}. It belongs to {d}. Left: {n}."
+  }
+ },
+ "hint.route.1@easy": [
+  "Сымның ұшын оның орнына апар: түсі бірдей. Қалғаны: {n}.",
+  "Отведи конец провода на его место: цвет одинаковый. Осталось: {n}.",
+  "Take the wire end to its place: the same colour. Left: {n}."
+ ],
+ "hint.route.2": {
+  "kk": {
+   "easy": "Екі рет бас: сымның ұшын, сосын түсі сондай шеңберді. Қол жолды көрсетеді.",
+   "medium": "Екі рет бас: алдымен сымның ұшын, сосын оның орнын — {d}. Қол жолды көрсетеді.",
+   "hard": "Екі рет бас: алдымен сымның ұшын, сосын оның орнын — {d}. Қол жолды көрсетеді."
+  },
+  "ru": {
+   "easy": "Нажми дважды: на конец провода, потом на кружок такого же цвета. Рука показывает путь.",
+   "medium": "Нажми дважды: сначала на конец провода, потом на его место — {d}. Рука показывает путь.",
+   "hard": "Нажми дважды: сначала на конец провода, потом на его место — {d}. Рука показывает путь."
+  },
+  "en": {
+   "easy": "Press twice: the wire end, then the ring of the same colour. The hand shows the way.",
+   "medium": "Press twice: first the wire end, then its place — {d}. The hand shows the way.",
+   "hard": "Press twice: first the wire end, then its place — {d}. The hand shows the way."
+  }
+ },
+ "hint.route.2@easy": [
+  "Екі рет бас: сымның ұшын, сосын түсі сондай шеңберді. Қол жолды көрсетеді.",
+  "Нажми дважды: на конец провода, потом на кружок такого же цвета. Рука показывает путь.",
+  "Press twice: the wire end, then the ring of the same colour. The hand shows the way."
+ ],
+ "hint.route.a": {
+  "kk": {
+   "easy": "Бұл — сымның ұшы: {x}. Оны бас.",
+   "medium": "Бұл — сымның ұшы: {x}. Оны бас.",
+   "hard": "Бұл — сымның ұшы: {x}. Оны бас."
+  },
+  "ru": {
+   "easy": "Это конец провода: {x}. Нажми на него.",
+   "medium": "Это конец провода: {x}. Нажми на него.",
+   "hard": "Это конец провода: {x}. Нажми на него."
+  },
+  "en": {
+   "easy": "This is the wire end: {x}. Press it.",
+   "medium": "This is the wire end: {x}. Press it.",
+   "hard": "This is the wire end: {x}. Press it."
+  }
+ },
+ "hint.route.b": {
+  "kk": {
+   "easy": "Енді түсі сондай шеңберді бас.",
+   "medium": "Енді оның орнын бас: {d}.",
+   "hard": "Енді оның орнын бас: {d}."
+  },
+  "ru": {
+   "easy": "Теперь нажми на кружок такого же цвета.",
+   "medium": "Теперь нажми на его место: {d}.",
+   "hard": "Теперь нажми на его место: {d}."
+  },
+  "en": {
+   "easy": "Now press the ring of the same colour.",
+   "medium": "Now press its place: {d}.",
+   "hard": "Now press its place: {d}."
+  }
+ },
+ "hint.route.b@easy": [
+  "Енді түсі сондай шеңберді бас.",
+  "Теперь нажми на кружок такого же цвета.",
+  "Now press the ring of the same colour."
+ ],
+ "hint.rule.1": {
+  "kk": {
+   "easy": "Ережені оқы: «{x}». Сосын сары «{b}» түймесін бас.",
+   "medium": "Ережені оқы: «{x}». Сосын сары «{b}» түймесін бас.",
+   "hard": "Ережені оқы: «{x}». Сосын сары «{b}» түймесін бас."
+  },
+  "ru": {
+   "easy": "Прочитай правило: «{x}». Потом нажми жёлтую кнопку «{b}».",
+   "medium": "Прочитай правило: «{x}». Потом нажми жёлтую кнопку «{b}».",
+   "hard": "Прочитай правило: «{x}». Потом нажми жёлтую кнопку «{b}»."
+  },
+  "en": {
+   "easy": "Read the rule: «{x}». Then press the yellow «{b}» button.",
+   "medium": "Read the rule: «{x}». Then press the yellow «{b}» button.",
+   "hard": "Read the rule: «{x}». Then press the yellow «{b}» button."
+  }
+ },
+ "hint.rule.2": {
+  "kk": {
+   "easy": "«{b}» түймесі — суреттің астында, қол көрсетіп тұр. Бір рет бас.",
+   "medium": "«{b}» түймесі — суреттің астында, қол көрсетіп тұр. Бір рет бас.",
+   "hard": "«{b}» түймесі — суреттің астында, қол көрсетіп тұр. Бір рет бас."
+  },
+  "ru": {
+   "easy": "Кнопка «{b}» — под картинкой, на неё показывает рука. Нажми один раз.",
+   "medium": "Кнопка «{b}» — под картинкой, на неё показывает рука. Нажми один раз.",
+   "hard": "Кнопка «{b}» — под картинкой, на неё показывает рука. Нажми один раз."
+  },
+  "en": {
+   "easy": "The «{b}» button is under the picture, the hand points at it. Press it once.",
+   "medium": "The «{b}» button is under the picture, the hand points at it. Press it once.",
+   "hard": "The «{b}» button is under the picture, the hand points at it. Press it once."
+  }
+ },
+ "hint.rule.3": {
+  "kk": {
+   "easy": "Суретке қара, астындағы сөйлемді оқы, сосын «{b}» түймесін бас. Осылай тағы {n} карточка.",
+   "medium": "Суретке қара, астындағы сөйлемді оқы, сосын «{b}» түймесін бас. Осылай тағы {n} карточка.",
+   "hard": "Суретке қара, астындағы сөйлемді оқы, сосын «{b}» түймесін бас. Осылай тағы {n} карточка."
+  },
+  "ru": {
+   "easy": "Посмотри на картинку, прочитай фразу под ней и нажми «{b}». Таких карточек осталось: {n}.",
+   "medium": "Посмотри на картинку, прочитай фразу под ней и нажми «{b}». Таких карточек осталось: {n}.",
+   "hard": "Посмотри на картинку, прочитай фразу под ней и нажми «{b}». Таких карточек осталось: {n}."
+  },
+  "en": {
+   "easy": "Look at the picture, read the sentence below it and press «{b}». Cards left: {n}.",
+   "medium": "Look at the picture, read the sentence below it and press «{b}». Cards left: {n}.",
+   "hard": "Look at the picture, read the sentence below it and press «{b}». Cards left: {n}."
+  }
+ },
+ "hint.screw.1": {
+  "kk": {
+   "easy": "Бұрандаларды бұрағышпен бекіт: сары шеңберлер. Қалғаны: {n}.",
+   "medium": "Бұрандаларды бұрағышпен бекіт: сары шеңберлер. Қалғаны: {n}.",
+   "hard": "Бұрандаларды бұрағышпен бекіт: сары шеңберлер. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Закрути винты отвёрткой: жёлтые кружки. Осталось: {n}.",
+   "medium": "Закрути винты отвёрткой: жёлтые кружки. Осталось: {n}.",
+   "hard": "Закрути винты отвёрткой: жёлтые кружки. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Tighten the screws with the driver: the yellow rings. Left: {n}.",
+   "medium": "Tighten the screws with the driver: the yellow rings. Left: {n}.",
+   "hard": "Tighten the screws with the driver: the yellow rings. Left: {n}."
+  }
+ },
+ "hint.screw.2": {
+  "kk": {
+   "easy": "Осы бұранданы басып, ұстап тұр. Сақина толғанда жібер.",
+   "medium": "Қол көрсеткен бұранданы басып, сақина толғанша ұста — шамамен {s} секунд. Сосын бірден жібер.",
+   "hard": "Қол көрсеткен бұранданы басып, сақина толғанша ұста — шамамен {s} секунд. Сосын бірден жібер."
+  },
+  "ru": {
+   "easy": "Нажми на этот винт и держи. Кольцо заполнилось — отпусти.",
+   "medium": "Нажми на винт под рукой и держи, пока кольцо не заполнится, — около {s} секунды. Потом сразу отпусти.",
+   "hard": "Нажми на винт под рукой и держи, пока кольцо не заполнится, — около {s} секунды. Потом сразу отпусти."
+  },
+  "en": {
+   "easy": "Press this screw and hold. When the ring is full, let go.",
+   "medium": "Press the screw under the hand and hold until the ring is full — about {s} seconds. Then let go at once.",
+   "hard": "Press the screw under the hand and hold until the ring is full — about {s} seconds. Then let go at once."
+  }
+ },
+ "hint.screw.2@easy": [
+  "Осы бұранданы басып, ұстап тұр. Сақина толғанда жібер.",
+  "Нажми на этот винт и держи. Кольцо заполнилось — отпусти.",
+  "Press this screw and hold. When the ring is full, let go."
+ ],
+ "hint.screw.a": {
+  "kk": {
+   "easy": "Енді осы бұранда.",
+   "medium": "Енді осы бұранда.",
+   "hard": "Енді осы бұранда."
+  },
+  "ru": {
+   "easy": "Сейчас — вот этот винт.",
+   "medium": "Сейчас — вот этот винт.",
+   "hard": "Сейчас — вот этот винт."
+  },
+  "en": {
+   "easy": "This is the next screw.",
+   "medium": "This is the next screw.",
+   "hard": "This is the next screw."
+  }
+ },
+ "hint.screw.b": {
+  "kk": {
+   "easy": "Басып ұста, шамамен {s} секунд: сақина толады. Толғанда жібер, артық бұрама.",
+   "medium": "Басып ұста, шамамен {s} секунд: сақина толады. Толғанда жібер, артық бұрама.",
+   "hard": "Басып ұста, шамамен {s} секунд: сақина толады. Толғанда жібер, артық бұрама."
+  },
+  "ru": {
+   "easy": "Нажми и держи около {s} секунды: кольцо заполняется. Заполнилось — отпусти, не перетягивай.",
+   "medium": "Нажми и держи около {s} секунды: кольцо заполняется. Заполнилось — отпусти, не перетягивай.",
+   "hard": "Нажми и держи около {s} секунды: кольцо заполняется. Заполнилось — отпусти, не перетягивай."
+  },
+  "en": {
+   "easy": "Press and hold for about {s} seconds: the ring fills up. When it is full, let go, do not overtighten.",
+   "medium": "Press and hold for about {s} seconds: the ring fills up. When it is full, let go, do not overtighten.",
+   "hard": "Press and hold for about {s} seconds: the ring fills up. When it is full, let go, do not overtighten."
+  }
+ },
+ "hint.screwx.a": {
+  "kk": {
+   "easy": "Енді осы бұранда: бұрыштарды айқыш-ұйқыш бекітеміз, қарама-қарсысы — келесі.",
+   "medium": "Енді осы бұранда: бұрыштарды айқыш-ұйқыш бекітеміз, қарама-қарсысы — келесі.",
+   "hard": "Енді осы бұранда: бұрыштарды айқыш-ұйқыш бекітеміз, қарама-қарсысы — келесі."
+  },
+  "ru": {
+   "easy": "Сейчас — вот этот винт: углы закручиваем крест-накрест, следующий — напротив.",
+   "medium": "Сейчас — вот этот винт: углы закручиваем крест-накрест, следующий — напротив.",
+   "hard": "Сейчас — вот этот винт: углы закручиваем крест-накрест, следующий — напротив."
+  },
+  "en": {
+   "easy": "This is the next screw: corners go criss-cross, the next one is opposite.",
+   "medium": "This is the next screw: corners go criss-cross, the next one is opposite.",
+   "hard": "This is the next screw: corners go criss-cross, the next one is opposite."
+  }
+ },
+ "hint.sensors.1": {
+  "kk": {
+   "easy": "Датчикті тап: шамды жап, үрле, платаны еңкейт — қай сан өзгеретінін қара. Қалғаны: {n}.",
+   "medium": "Датчикті тап: шамды жап, үрле, платаны еңкейт — қай сан өзгеретінін қара. Қалғаны: {n}.",
+   "hard": "Датчикті тап: шамды жап, үрле, платаны еңкейт — қай сан өзгеретінін қара. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Узнай датчик: закрой свет, подуй, наклони плату — и смотри, какое число меняется. Осталось: {n}.",
+   "medium": "Узнай датчик: закрой свет, подуй, наклони плату — и смотри, какое число меняется. Осталось: {n}.",
+   "hard": "Узнай датчик: закрой свет, подуй, наклони плату — и смотри, какое число меняется. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Find the sensor: cover the light, breathe, tilt the board — see which number changes. Left: {n}.",
+   "medium": "Find the sensor: cover the light, breathe, tilt the board — see which number changes. Left: {n}.",
+   "hard": "Find the sensor: cover the light, breathe, tilt the board — see which number changes. Left: {n}."
+  }
+ },
+ "hint.sensors.2": {
+  "kk": {
+   "easy": "Мына мәнді қара: «{v}». {r} Жанындағы түймені бас та, датчикті таңда.",
+   "medium": "Мына мәнді қара: «{v}». {r} Жанындағы түймені бас та, датчикті таңда.",
+   "hard": "Мына мәнді қара: «{v}». {r} Жанындағы түймені бас та, датчикті таңда."
+  },
+  "ru": {
+   "easy": "Посмотри на это значение: «{v}». {r} Нажми кнопку рядом и выбери датчик.",
+   "medium": "Посмотри на это значение: «{v}». {r} Нажми кнопку рядом и выбери датчик.",
+   "hard": "Посмотри на это значение: «{v}». {r} Нажми кнопку рядом и выбери датчик."
+  },
+  "en": {
+   "easy": "Look at this value: «{v}». {r} Press the button beside it and choose the sensor.",
+   "medium": "Look at this value: «{v}». {r} Press the button beside it and choose the sensor.",
+   "hard": "Look at this value: «{v}». {r} Press the button beside it and choose the sensor."
+  }
+ },
+ "hint.sensors.a": {
+  "kk": {
+   "easy": "Осы басқарумен ойна: оң жақтағы сан өзгереді.",
+   "medium": "Осы басқарумен ойна: оң жақтағы сан өзгереді.",
+   "hard": "Осы басқарумен ойна: оң жақтағы сан өзгереді."
+  },
+  "ru": {
+   "easy": "Попробуй это управление: число в списке изменится.",
+   "medium": "Попробуй это управление: число в списке изменится.",
+   "hard": "Попробуй это управление: число в списке изменится."
+  },
+  "en": {
+   "easy": "Try this control: a number in the list changes.",
+   "medium": "Try this control: a number in the list changes.",
+   "hard": "Try this control: a number in the list changes."
+  }
+ },
+ "hint.sensors.b": {
+  "kk": {
+   "easy": "Өзгеретін жол осы. «{q}» түймесін бас.",
+   "medium": "Өзгеретін жол осы. «{q}» түймесін бас.",
+   "hard": "Өзгеретін жол осы. «{q}» түймесін бас."
+  },
+  "ru": {
+   "easy": "Меняется вот эта строка. Нажми «{q}».",
+   "medium": "Меняется вот эта строка. Нажми «{q}».",
+   "hard": "Меняется вот эта строка. Нажми «{q}»."
+  },
+  "en": {
+   "easy": "This is the line that changes. Press «{q}».",
+   "medium": "This is the line that changes. Press «{q}».",
+   "hard": "This is the line that changes. Press «{q}»."
+  }
+ },
+ "hint.sensors.c": {
+  "kk": {
+   "easy": "Тізімнен таңда: бұл — {x}.",
+   "medium": "Тізімнен таңда: бұл — {x}.",
+   "hard": "Тізімнен таңда: бұл — {x}."
+  },
+  "ru": {
+   "easy": "Выбери из списка: это {x}.",
+   "medium": "Выбери из списка: это {x}.",
+   "hard": "Выбери из списка: это {x}."
+  },
+  "en": {
+   "easy": "Choose from the list: this is {x}.",
+   "medium": "Choose from the list: this is {x}.",
+   "hard": "Choose from the list: this is {x}."
+  }
+ },
+ "hint.seq": {
+  "kk": {
+   "easy": "{i} / {m}. {x}",
+   "medium": "{i} / {m}. {x}",
+   "hard": "{i} / {m}. {x}"
+  },
+  "ru": {
+   "easy": "{i} из {m}. {x}",
+   "medium": "{i} из {m}. {x}",
+   "hard": "{i} из {m}. {x}"
+  },
+  "en": {
+   "easy": "{i} of {m}. {x}",
+   "medium": "{i} of {m}. {x}",
+   "hard": "{i} of {m}. {x}"
+  }
+ },
+ "hint.serial.1": {
+  "kk": {
+   "easy": "Платаларды тексер: «{b}» түймесін бас та, қай модуль жауап беретінін оқы.",
+   "medium": "Платаларды тексер: «{b}» түймесін бас та, қай модуль жауап беретінін оқы.",
+   "hard": "Платаларды тексер: «{b}» түймесін бас та, қай модуль жауап беретінін оқы."
+  },
+  "ru": {
+   "easy": "Проверь платы: нажми «{b}» и прочитай, какие модули отвечают.",
+   "medium": "Проверь платы: нажми «{b}» и прочитай, какие модули отвечают.",
+   "hard": "Проверь платы: нажми «{b}» и прочитай, какие модули отвечают."
+  },
+  "en": {
+   "easy": "Test the boards: press «{b}» and read which modules answer.",
+   "medium": "Test the boards: press «{b}» and read which modules answer.",
+   "hard": "Test the boards: press «{b}» and read which modules answer."
+  }
+ },
+ "hint.serial.2": {
+  "kk": {
+   "easy": "Қол көрсеткен «{b}» түймесін бір рет бас. Бірнеше секундта {m} жол шығады.",
+   "medium": "Қол көрсеткен «{b}» түймесін бір рет бас. Бірнеше секундта {m} жол шығады.",
+   "hard": "Қол көрсеткен «{b}» түймесін бір рет бас. Бірнеше секундта {m} жол шығады."
+  },
+  "ru": {
+   "easy": "Нажми один раз «{b}» под рукой. За несколько секунд появятся {m} строк.",
+   "medium": "Нажми один раз «{b}» под рукой. За несколько секунд появятся {m} строк.",
+   "hard": "Нажми один раз «{b}» под рукой. За несколько секунд появятся {m} строк."
+  },
+  "en": {
+   "easy": "Press «{b}» under the hand once. {m} lines appear within a few seconds.",
+   "medium": "Press «{b}» under the hand once. {m} lines appear within a few seconds.",
+   "hard": "Press «{b}» under the hand once. {m} lines appear within a few seconds."
+  }
+ },
+ "hint.serial.a": {
+  "kk": {
+   "easy": "Осы түймені бас.",
+   "medium": "Осы түймені бас.",
+   "hard": "Осы түймені бас."
+  },
+  "ru": {
+   "easy": "Нажми эту кнопку.",
+   "medium": "Нажми эту кнопку.",
+   "hard": "Нажми эту кнопку."
+  },
+  "en": {
+   "easy": "Press this button.",
+   "medium": "Press this button.",
+   "hard": "Press this button."
+  }
+ },
+ "hint.serial.b": {
+  "kk": {
+   "easy": "Осында тізім шығады: OK — модуль жауап берді, жауап жоқ болса — ол әлі қосылмаған.",
+   "medium": "Осында тізім шығады: OK — модуль жауап берді, жауап жоқ болса — ол әлі қосылмаған.",
+   "hard": "Осында тізім шығады: OK — модуль жауап берді, жауап жоқ болса — ол әлі қосылмаған."
+  },
+  "ru": {
+   "easy": "Здесь появится список: OK — модуль ответил, нет ответа — он ещё не подключён.",
+   "medium": "Здесь появится список: OK — модуль ответил, нет ответа — он ещё не подключён.",
+   "hard": "Здесь появится список: OK — модуль ответил, нет ответа — он ещё не подключён."
+  },
+  "en": {
+   "easy": "A list appears here: OK means the module answered, no answer means it is not connected yet.",
+   "medium": "A list appears here: OK means the module answered, no answer means it is not connected yet.",
+   "hard": "A list appears here: OK means the module answered, no answer means it is not connected yet."
+  }
+ },
+ "hint.skipping": {
+  "kk": {
+   "easy": "Қалған пиндер айналдырып көрсетіліп жатыр. Санауыш толғанша күт: {n} қалды.",
+   "medium": "Қалған пиндер айналдырып көрсетіліп жатыр. Санауыш толғанша күт: {n} қалды.",
+   "hard": "Қалған пиндер айналдырып көрсетіліп жатыр. Санауыш толғанша күт: {n} қалды."
+  },
+  "ru": {
+   "easy": "Остальные пины паяются в перемотке. Подожди, пока счётчик дойдёт до конца: осталось {n}.",
+   "medium": "Остальные пины паяются в перемотке. Подожди, пока счётчик дойдёт до конца: осталось {n}.",
+   "hard": "Остальные пины паяются в перемотке. Подожди, пока счётчик дойдёт до конца: осталось {n}."
+  },
+  "en": {
+   "easy": "The other pins are being fast-forwarded. Wait for the counter: {n} left.",
+   "medium": "The other pins are being fast-forwarded. Wait for the counter: {n} left.",
+   "hard": "The other pins are being fast-forwarded. Wait for the counter: {n} left."
+  }
+ },
+ "hint.solder.1": {
+  "kk": {
+   "easy": "Пиндерді дәнекерле, сары шеңберлер: {p}. Қалғаны: {n}.",
+   "medium": "Пиндерді дәнекерле, сары шеңберлер: {p}. Қалғаны: {n}.",
+   "hard": "Пиндерді дәнекерле, сары шеңберлер: {p}. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Припаяй пины в жёлтых кружках: {p}. Осталось: {n}.",
+   "medium": "Припаяй пины в жёлтых кружках: {p}. Осталось: {n}.",
+   "hard": "Припаяй пины в жёлтых кружках: {p}. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Solder the pins in the yellow rings: {p}. Left: {n}.",
+   "medium": "Solder the pins in the yellow rings: {p}. Left: {n}.",
+   "hard": "Solder the pins in the yellow rings: {p}. Left: {n}."
+  }
+ },
+ "hint.solder.2": {
+  "kk": {
+   "easy": "Қол көрсеткен пинді бір рет бас та, қара: ол {s} секундта өзі дәнекерленеді.",
+   "medium": "Қол көрсеткен пинді басып, жіберме: шамамен {s} секунд. Сақина жасыл болып, ішкі сақина толғанда жібер.",
+   "hard": "Қол көрсеткен пинді басып, жіберме: шамамен {s} секунд. Сақина жасыл болып, ішкі сақина толғанда жібер."
+  },
+  "ru": {
+   "easy": "Нажми на пин под рукой один раз и смотри: он припаяется сам за {s} секунды.",
+   "medium": "Нажми на пин под рукой и держи около {s} секунд. Отпусти, когда кольцо зелёное и внутреннее кольцо замкнулось.",
+   "hard": "Нажми на пин под рукой и держи около {s} секунд. Отпусти, когда кольцо зелёное и внутреннее кольцо замкнулось."
+  },
+  "en": {
+   "easy": "Press the pin under the hand once and watch: it solders itself in {s} seconds.",
+   "medium": "Press the pin under the hand and hold for about {s} seconds. Let go when the ring is green and the inner ring has closed.",
+   "hard": "Press the pin under the hand and hold for about {s} seconds. Let go when the ring is green and the inner ring has closed."
+  }
+ },
+ "hint.solder.2@easy": [
+  "Қол көрсеткен пинді бір рет бас та, қара: ол {s} секундта өзі дәнекерленеді.",
+  "Нажми на пин под рукой один раз и смотри: он припаяется сам за {s} секунды.",
+  "Press the pin under the hand once and watch: it solders itself in {s} seconds."
+ ],
+ "hint.solder.a": {
+  "kk": {
+   "easy": "Дәнекерлеуіш ұшын осы пинге апар.",
+   "medium": "Дәнекерлеуіш ұшын осы пинге апар.",
+   "hard": "Дәнекерлеуіш ұшын осы пинге апар."
+  },
+  "ru": {
+   "easy": "Наведи жало на этот пин.",
+   "medium": "Наведи жало на этот пин.",
+   "hard": "Наведи жало на этот пин."
+  },
+  "en": {
+   "easy": "Move the tip to this pin.",
+   "medium": "Move the tip to this pin.",
+   "hard": "Move the tip to this pin."
+  }
+ },
+ "hint.solder.b": {
+  "kk": {
+   "easy": "Бір рет бас. Пин қызады, дәнекер ағады.",
+   "medium": "Басып, ұстап тұр: алдымен пин қызады, сосын дәнекер ағады.",
+   "hard": "Басып, ұстап тұр: алдымен пин қызады, сосын дәнекер ағады."
+  },
+  "ru": {
+   "easy": "Нажми один раз. Пин нагреется, припой потечёт.",
+   "medium": "Нажми и держи: сначала пин греется, потом течёт припой.",
+   "hard": "Нажми и держи: сначала пин греется, потом течёт припой."
+  },
+  "en": {
+   "easy": "Press once. The pin heats up, the solder flows.",
+   "medium": "Press and hold: first the pin heats up, then the solder flows.",
+   "hard": "Press and hold: first the pin heats up, then the solder flows."
+  }
+ },
+ "hint.solder.b@easy": [
+  "Бір рет бас. Пин қызады, дәнекер ағады.",
+  "Нажми один раз. Пин нагреется, припой потечёт.",
+  "Press once. The pin heats up, the solder flows."
+ ],
+ "hint.solder.c": {
+  "kk": {
+   "easy": "Күте тұр: жылтыр конус шығады.",
+   "medium": "Шамамен {s} секундтан кейін жібер. Ертерек — суық дәнекер, {o} секундтан асса — қызып кетеді.",
+   "hard": "Шамамен {s} секундтан кейін жібер. Ертерек — суық дәнекер, {o} секундтан асса — қызып кетеді."
+  },
+  "ru": {
+   "easy": "Подожди: появится блестящий конус.",
+   "medium": "Отпусти примерно через {s} секунды. Раньше — холодная пайка, дольше {o} секунд — перегрев.",
+   "hard": "Отпусти примерно через {s} секунды. Раньше — холодная пайка, дольше {o} секунд — перегрев."
+  },
+  "en": {
+   "easy": "Wait: a shiny cone appears.",
+   "medium": "Let go after about {s} seconds. Earlier is a cold joint, longer than {o} seconds is too hot.",
+   "hard": "Let go after about {s} seconds. Earlier is a cold joint, longer than {o} seconds is too hot."
+  }
+ },
+ "hint.solder.c@easy": [
+  "Күте тұр: жылтыр конус шығады.",
+  "Подожди: появится блестящий конус.",
+  "Wait: a shiny cone appears."
+ ],
+ "hint.strip.1": {
+  "kk": {
+   "easy": "Сым ұштарының оқшаулауын стриппермен ал: сары шеңберлер. Қалғаны: {n}.",
+   "medium": "Сым ұштарының оқшаулауын стриппермен ал: сары шеңберлер. Қалғаны: {n}.",
+   "hard": "Сым ұштарының оқшаулауын стриппермен ал: сары шеңберлер. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Сними изоляцию с концов проводов стриппером: жёлтые кружки. Осталось: {n}.",
+   "medium": "Сними изоляцию с концов проводов стриппером: жёлтые кружки. Осталось: {n}.",
+   "hard": "Сними изоляцию с концов проводов стриппером: жёлтые кружки. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Strip the wire ends with the stripper: the yellow rings. Left: {n}.",
+   "medium": "Strip the wire ends with the stripper: the yellow rings. Left: {n}.",
+   "hard": "Strip the wire ends with the stripper: the yellow rings. Left: {n}."
+  }
+ },
+ "hint.strip.2": {
+  "kk": {
+   "easy": "Қол көрсеткен сым ұшын бір рет бас — оқшаулау сырғып түседі.",
+   "medium": "Қол көрсеткен сым ұшын бір рет бас — оқшаулау сырғып түседі.",
+   "hard": "Қол көрсеткен сым ұшын бір рет бас — оқшаулау сырғып түседі."
+  },
+  "ru": {
+   "easy": "Нажми один раз на конец провода под рукой — изоляция соскользнёт.",
+   "medium": "Нажми один раз на конец провода под рукой — изоляция соскользнёт.",
+   "hard": "Нажми один раз на конец провода под рукой — изоляция соскользнёт."
+  },
+  "en": {
+   "easy": "Press the wire end under the hand once — the insulation slides off.",
+   "medium": "Press the wire end under the hand once — the insulation slides off.",
+   "hard": "Press the wire end under the hand once — the insulation slides off."
+  }
+ },
+ "hint.strip.a": {
+  "kk": {
+   "easy": "Стрипперді осы сымның ұшына апар.",
+   "medium": "Стрипперді осы сымның ұшына апар.",
+   "hard": "Стрипперді осы сымның ұшына апар."
+  },
+  "ru": {
+   "easy": "Поднеси стриппер к концу этого провода.",
+   "medium": "Поднеси стриппер к концу этого провода.",
+   "hard": "Поднеси стриппер к концу этого провода."
+  },
+  "en": {
+   "easy": "Move the stripper to the end of this wire.",
+   "medium": "Move the stripper to the end of this wire.",
+   "hard": "Move the stripper to the end of this wire."
+  }
+ },
+ "hint.strip.b": {
+  "kk": {
+   "easy": "Бір рет бас: жалаңаш мыс көрінеді.",
+   "medium": "Бір рет бас: жалаңаш мыс көрінеді.",
+   "hard": "Бір рет бас: жалаңаш мыс көрінеді."
+  },
+  "ru": {
+   "easy": "Нажми один раз: появится голая медь.",
+   "medium": "Нажми один раз: появится голая медь.",
+   "hard": "Нажми один раз: появится голая медь."
+  },
+  "en": {
+   "easy": "Press once: bare copper shows.",
+   "medium": "Press once: bare copper shows.",
+   "hard": "Press once: bare copper shows."
+  }
+ },
+ "hint.tap.1": {
+  "kk": {
+   "easy": "Плитаны бұрағыштың сабымен қақ: сары шеңберді бас. Қалған соққы: {n}.",
+   "medium": "Плитаны бұрағыштың сабымен қақ: сары шеңберді бас. Қалған соққы: {n}.",
+   "hard": "Плитаны бұрағыштың сабымен қақ: сары шеңберді бас. Қалған соққы: {n}."
+  },
+  "ru": {
+   "easy": "Осади плиту ручкой отвёртки: нажимай на жёлтый кружок. Осталось ударов: {n}.",
+   "medium": "Осади плиту ручкой отвёртки: нажимай на жёлтый кружок. Осталось ударов: {n}.",
+   "hard": "Осади плиту ручкой отвёртки: нажимай на жёлтый кружок. Осталось ударов: {n}."
+  },
+  "en": {
+   "easy": "Tap the plate down with the screwdriver handle: press the yellow ring. Taps left: {n}.",
+   "medium": "Tap the plate down with the screwdriver handle: press the yellow ring. Taps left: {n}.",
+   "hard": "Tap the plate down with the screwdriver handle: press the yellow ring. Taps left: {n}."
+  }
+ },
+ "hint.tap.2": {
+  "kk": {
+   "easy": "Бір жерді {m} рет қысқа бас — қол көрсеткен шеңберді.",
+   "medium": "Бір жерді {m} рет қысқа бас — қол көрсеткен шеңберді.",
+   "hard": "Бір жерді {m} рет қысқа бас — қол көрсеткен шеңберді."
+  },
+  "ru": {
+   "easy": "Нажми коротко {m} раза в одно место — на кружок, куда показывает рука.",
+   "medium": "Нажми коротко {m} раза в одно место — на кружок, куда показывает рука.",
+   "hard": "Нажми коротко {m} раза в одно место — на кружок, куда показывает рука."
+  },
+  "en": {
+   "easy": "Press the same place {m} times, briefly — the ring under the hand.",
+   "medium": "Press the same place {m} times, briefly — the ring under the hand.",
+   "hard": "Press the same place {m} times, briefly — the ring under the hand."
+  }
+ },
+ "hint.tap.a": {
+  "kk": {
+   "easy": "Осы жерден қағамыз.",
+   "medium": "Осы жерден қағамыз.",
+   "hard": "Осы жерден қағамыз."
+  },
+  "ru": {
+   "easy": "Стучим вот здесь.",
+   "medium": "Стучим вот здесь.",
+   "hard": "Стучим вот здесь."
+  },
+  "en": {
+   "easy": "This is where to tap.",
+   "medium": "This is where to tap.",
+   "hard": "This is where to tap."
+  }
+ },
+ "hint.tap.b": {
+  "kk": {
+   "easy": "Басып, қоя бер — және тағы. Санауышқа қара.",
+   "medium": "Басып, қоя бер — және тағы. Санауышқа қара.",
+   "hard": "Басып, қоя бер — және тағы. Санауышқа қара."
+  },
+  "ru": {
+   "easy": "Нажми и отпусти, потом ещё раз. Следи за счётчиком.",
+   "medium": "Нажми и отпусти, потом ещё раз. Следи за счётчиком.",
+   "hard": "Нажми и отпусти, потом ещё раз. Следи за счётчиком."
+  },
+  "en": {
+   "easy": "Press and let go, then again. Watch the counter.",
+   "medium": "Press and let go, then again. Watch the counter.",
+   "hard": "Press and let go, then again. Watch the counter."
+  }
+ },
+ "hint.ticks.1": {
+  "kk": {
+   "easy": "Тізімді оқып, әр жолды белгіле. Келесісі: «{x}». Қалғаны: {n}.",
+   "medium": "Тізімді оқып, әр жолды белгіле. Келесісі: «{x}». Қалғаны: {n}.",
+   "hard": "Тізімді оқып, әр жолды белгіле. Келесісі: «{x}». Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Прочитай список и отметь каждую строку. Следующая: «{x}». Осталось: {n}.",
+   "medium": "Прочитай список и отметь каждую строку. Следующая: «{x}». Осталось: {n}.",
+   "hard": "Прочитай список и отметь каждую строку. Следующая: «{x}». Осталось: {n}."
+  },
+  "en": {
+   "easy": "Read the list and tick every line. The next one: «{x}». Left: {n}.",
+   "medium": "Read the list and tick every line. The next one: «{x}». Left: {n}.",
+   "hard": "Read the list and tick every line. The next one: «{x}». Left: {n}."
+  }
+ },
+ "hint.ticks.2": {
+  "kk": {
+   "easy": "Қол көрсеткен жолды бас — құсбелгі қойылады.",
+   "medium": "Қол көрсеткен жолды бас — құсбелгі қойылады.",
+   "hard": "Қол көрсеткен жолды бас — құсбелгі қойылады."
+  },
+  "ru": {
+   "easy": "Нажми на строку под рукой — появится галочка.",
+   "medium": "Нажми на строку под рукой — появится галочка.",
+   "hard": "Нажми на строку под рукой — появится галочка."
+  },
+  "en": {
+   "easy": "Press the line under the hand — a tick appears.",
+   "medium": "Press the line under the hand — a tick appears.",
+   "hard": "Press the line under the hand — a tick appears."
+  }
+ },
+ "hint.ticks.a": {
+  "kk": {
+   "easy": "Мына жолды оқы: «{x}».",
+   "medium": "Мына жолды оқы: «{x}».",
+   "hard": "Мына жолды оқы: «{x}»."
+  },
+  "ru": {
+   "easy": "Прочитай эту строку: «{x}».",
+   "medium": "Прочитай эту строку: «{x}».",
+   "hard": "Прочитай эту строку: «{x}»."
+  },
+  "en": {
+   "easy": "Read this line: «{x}».",
+   "medium": "Read this line: «{x}».",
+   "hard": "Read this line: «{x}»."
+  }
+ },
+ "hint.ticks.b": {
+  "kk": {
+   "easy": "Келіссең, оны бас. Барлық жол белгіленуі керек.",
+   "medium": "Келіссең, оны бас. Барлық жол белгіленуі керек.",
+   "hard": "Келіссең, оны бас. Барлық жол белгіленуі керек."
+  },
+  "ru": {
+   "easy": "Согласен — нажми на неё. Отметить нужно все строки.",
+   "medium": "Согласен — нажми на неё. Отметить нужно все строки.",
+   "hard": "Согласен — нажми на неё. Отметить нужно все строки."
+  },
+  "en": {
+   "easy": "If you agree, press it. Every line has to be ticked.",
+   "medium": "If you agree, press it. Every line has to be ticked.",
+   "hard": "If you agree, press it. Every line has to be ticked."
+  }
+ },
+ "hint.tin.1": {
+  "kk": {
+   "easy": "Ұштарды дәнекермен қапта, яғни қалайыла: дәнекерлеуіш, сары шеңберлер. Қалғаны: {n}.",
+   "medium": "Ұштарды дәнекермен қапта, яғни қалайыла: дәнекерлеуіш, сары шеңберлер. Қалғаны: {n}.",
+   "hard": "Ұштарды дәнекермен қапта, яғни қалайыла: дәнекерлеуіш, сары шеңберлер. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Залуди концы, то есть покрой их припоем: паяльник, жёлтые кружки. Осталось: {n}.",
+   "medium": "Залуди концы, то есть покрой их припоем: паяльник, жёлтые кружки. Осталось: {n}.",
+   "hard": "Залуди концы, то есть покрой их припоем: паяльник, жёлтые кружки. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Tin the ends, that is, coat them with solder: the iron, the yellow rings. Left: {n}.",
+   "medium": "Tin the ends, that is, coat them with solder: the iron, the yellow rings. Left: {n}.",
+   "hard": "Tin the ends, that is, coat them with solder: the iron, the yellow rings. Left: {n}."
+  }
+ },
+ "hint.tin.2": {
+  "kk": {
+   "easy": "Қол көрсеткен ұшты басып, шамамен {s} секунд ұста, сосын жібер.",
+   "medium": "Қол көрсеткен ұшты басып, шамамен {s} секунд ұста, сосын жібер.",
+   "hard": "Қол көрсеткен ұшты басып, шамамен {s} секунд ұста, сосын жібер."
+  },
+  "ru": {
+   "easy": "Нажми на конец под рукой, держи около {s} секунд и отпусти.",
+   "medium": "Нажми на конец под рукой, держи около {s} секунд и отпусти.",
+   "hard": "Нажми на конец под рукой, держи около {s} секунд и отпусти."
+  },
+  "en": {
+   "easy": "Press the end under the hand, hold for about {s} seconds and let go.",
+   "medium": "Press the end under the hand, hold for about {s} seconds and let go.",
+   "hard": "Press the end under the hand, hold for about {s} seconds and let go."
+  }
+ },
+ "hint.tin.a": {
+  "kk": {
+   "easy": "Дәнекерлеуіш ұшын осында қой.",
+   "medium": "Дәнекерлеуіш ұшын осында қой.",
+   "hard": "Дәнекерлеуіш ұшын осында қой."
+  },
+  "ru": {
+   "easy": "Приложи жало сюда.",
+   "medium": "Приложи жало сюда.",
+   "hard": "Приложи жало сюда."
+  },
+  "en": {
+   "easy": "Put the tip here.",
+   "medium": "Put the tip here.",
+   "hard": "Put the tip here."
+  }
+ },
+ "hint.tin.b": {
+  "kk": {
+   "easy": "{s} секундтай ұста: металл қызады, дәнекер оны жұқа қаптайды. Сосын жібер.",
+   "medium": "{s} секундтай ұста: металл қызады, дәнекер оны жұқа қаптайды. Сосын жібер.",
+   "hard": "{s} секундтай ұста: металл қызады, дәнекер оны жұқа қаптайды. Сосын жібер."
+  },
+  "ru": {
+   "easy": "Держи около {s} секунд: металл прогреется, припой покроет его тонким слоем. Потом отпусти.",
+   "medium": "Держи около {s} секунд: металл прогреется, припой покроет его тонким слоем. Потом отпусти.",
+   "hard": "Держи около {s} секунд: металл прогреется, припой покроет его тонким слоем. Потом отпусти."
+  },
+  "en": {
+   "easy": "Hold for about {s} seconds: the metal heats up and the solder coats it. Then let go.",
+   "medium": "Hold for about {s} seconds: the metal heats up and the solder coats it. Then let go.",
+   "hard": "Hold for about {s} seconds: the metal heats up and the solder coats it. Then let go."
+  }
+ },
+ "hint.toggle.1": {
+  "kk": {
+   "easy": "Тапсырма: {x}. Модельдегі сары шеңберді бас.",
+   "medium": "Тапсырма: {x}. Модельдегі сары шеңберді бас.",
+   "hard": "Тапсырма: {x}. Модельдегі сары шеңберді бас."
+  },
+  "ru": {
+   "easy": "Задание: {x}. Нажми на жёлтый кружок на модели.",
+   "medium": "Задание: {x}. Нажми на жёлтый кружок на модели.",
+   "hard": "Задание: {x}. Нажми на жёлтый кружок на модели."
+  },
+  "en": {
+   "easy": "The task: {x}. Press the yellow ring on the model.",
+   "medium": "The task: {x}. Press the yellow ring on the model.",
+   "hard": "The task: {x}. Press the yellow ring on the model."
+  }
+ },
+ "hint.toggle.2": {
+  "kk": {
+   "easy": "Қол көрсеткен шеңберді бір рет бас та, қозғалысы біткенше күт.",
+   "medium": "Қол көрсеткен шеңберді бір рет бас та, қозғалысы біткенше күт.",
+   "hard": "Қол көрсеткен шеңберді бір рет бас та, қозғалысы біткенше күт."
+  },
+  "ru": {
+   "easy": "Нажми один раз на кружок под рукой и дождись, пока движение закончится.",
+   "medium": "Нажми один раз на кружок под рукой и дождись, пока движение закончится.",
+   "hard": "Нажми один раз на кружок под рукой и дождись, пока движение закончится."
+  },
+  "en": {
+   "easy": "Press the ring under the hand once and wait until the movement ends.",
+   "medium": "Press the ring under the hand once and wait until the movement ends.",
+   "hard": "Press the ring under the hand once and wait until the movement ends."
+  }
+ },
+ "hint.toggle.a": {
+  "kk": {
+   "easy": "Керегі осы жерде: {x}.",
+   "medium": "Керегі осы жерде: {x}.",
+   "hard": "Керегі осы жерде: {x}."
+  },
+  "ru": {
+   "easy": "Нужное место здесь: {x}.",
+   "medium": "Нужное место здесь: {x}.",
+   "hard": "Нужное место здесь: {x}."
+  },
+  "en": {
+   "easy": "This is the place: {x}.",
+   "medium": "This is the place: {x}.",
+   "hard": "This is the place: {x}."
+  }
+ },
+ "hint.toggle.b": {
+  "kk": {
+   "easy": "Бір рет басып, жібер.",
+   "medium": "Бір рет басып, жібер.",
+   "hard": "Бір рет басып, жібер."
+  },
+  "ru": {
+   "easy": "Нажми один раз и отпусти.",
+   "medium": "Нажми один раз и отпусти.",
+   "hard": "Нажми один раз и отпусти."
+  },
+  "en": {
+   "easy": "Press once and let go.",
+   "medium": "Press once and let go.",
+   "hard": "Press once and let go."
+  }
+ },
+ "hint.tool.1": {
+  "kk": {
+   "easy": "«{x}» құралын ал — {k} саны бар түйме.",
+   "medium": "«{x}» құралын ал — {k} саны бар түйме.",
+   "hard": "«{x}» құралын ал — {k} саны бар түйме."
+  },
+  "ru": {
+   "easy": "Возьми «{x}» — кнопка с цифрой {k}.",
+   "medium": "Возьми «{x}» — кнопка с цифрой {k}.",
+   "hard": "Возьми «{x}» — кнопка с цифрой {k}."
+  },
+  "en": {
+   "easy": "Take the {x} — the button with the number {k}.",
+   "medium": "Take the {x} — the button with the number {k}.",
+   "hard": "Take the {x} — the button with the number {k}."
+  }
+ },
+ "hint.tool.2": {
+  "kk": {
+   "easy": "Алдымен «{x}» құралын ал: қол көрсетіп тұрған {k} саны бар түймені бір рет бас.",
+   "medium": "Алдымен «{x}» құралын ал: қол көрсетіп тұрған {k} саны бар түймені бір рет бас.",
+   "hard": "Алдымен «{x}» құралын ал: қол көрсетіп тұрған {k} саны бар түймені бір рет бас."
+  },
+  "ru": {
+   "easy": "Сначала возьми «{x}»: нажми один раз на кнопку с цифрой {k}, на неё показывает рука.",
+   "medium": "Сначала возьми «{x}»: нажми один раз на кнопку с цифрой {k}, на неё показывает рука.",
+   "hard": "Сначала возьми «{x}»: нажми один раз на кнопку с цифрой {k}, на неё показывает рука."
+  },
+  "en": {
+   "easy": "First take the {x}: press the button with the number {k} once, the hand is pointing at it.",
+   "medium": "First take the {x}: press the button with the number {k} once, the hand is pointing at it.",
+   "hard": "First take the {x}: press the button with the number {k} once, the hand is pointing at it."
+  }
+ },
+ "hint.tool.a": {
+  "kk": {
+   "easy": "{k} саны бар түймені бас — қолыңда «{x}» болады.",
+   "medium": "{k} саны бар түймені бас — қолыңда «{x}» болады.",
+   "hard": "{k} саны бар түймені бас — қолыңда «{x}» болады."
+  },
+  "ru": {
+   "easy": "Нажми кнопку с цифрой {k} — в руке окажется «{x}».",
+   "medium": "Нажми кнопку с цифрой {k} — в руке окажется «{x}».",
+   "hard": "Нажми кнопку с цифрой {k} — в руке окажется «{x}»."
+  },
+  "en": {
+   "easy": "Press the button with the number {k} — now you hold the {x}.",
+   "medium": "Press the button with the number {k} — now you hold the {x}.",
+   "hard": "Press the button with the number {k} — now you hold the {x}."
+  }
+ },
+ "hint.trace.1": {
+  "kk": {
+   "easy": "Әр сымды қарап шық: қайдан шығып, қайда барады. Сары шеңберлер. Қалғаны: {n}.",
+   "medium": "Әр сымды қарап шық: қайдан шығып, қайда барады. Сары шеңберлер. Қалғаны: {n}.",
+   "hard": "Әр сымды қарап шық: қайдан шығып, қайда барады. Сары шеңберлер. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Посмотри каждый провод: откуда и куда он идёт. Жёлтые кружки. Осталось: {n}.",
+   "medium": "Посмотри каждый провод: откуда и куда он идёт. Жёлтые кружки. Осталось: {n}.",
+   "hard": "Посмотри каждый провод: откуда и куда он идёт. Жёлтые кружки. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Look at every wire: where it comes from and where it goes. The yellow rings. Left: {n}.",
+   "medium": "Look at every wire: where it comes from and where it goes. The yellow rings. Left: {n}.",
+   "hard": "Look at every wire: where it comes from and where it goes. The yellow rings. Left: {n}."
+  }
+ },
+ "hint.trace.2": {
+  "kk": {
+   "easy": "Қол көрсеткен шеңберді бір рет бас — сым жанып, екі ұшының аты шығады.",
+   "medium": "Қол көрсеткен шеңберді бір рет бас — сым жанып, екі ұшының аты шығады.",
+   "hard": "Қол көрсеткен шеңберді бір рет бас — сым жанып, екі ұшының аты шығады."
+  },
+  "ru": {
+   "easy": "Нажми один раз на кружок под рукой — провод загорится и подпишутся оба конца.",
+   "medium": "Нажми один раз на кружок под рукой — провод загорится и подпишутся оба конца.",
+   "hard": "Нажми один раз на кружок под рукой — провод загорится и подпишутся оба конца."
+  },
+  "en": {
+   "easy": "Press the ring under the hand once — the wire lights up and both ends are named.",
+   "medium": "Press the ring under the hand once — the wire lights up and both ends are named.",
+   "hard": "Press the ring under the hand once — the wire lights up and both ends are named."
+  }
+ },
+ "hint.trace.a": {
+  "kk": {
+   "easy": "Мынау — әлі қаралмаған сым: {x}.",
+   "medium": "Мынау — әлі қаралмаған сым: {x}.",
+   "hard": "Мынау — әлі қаралмаған сым: {x}."
+  },
+  "ru": {
+   "easy": "Вот провод, который ты ещё не смотрел: {x}.",
+   "medium": "Вот провод, который ты ещё не смотрел: {x}.",
+   "hard": "Вот провод, который ты ещё не смотрел: {x}."
+  },
+  "en": {
+   "easy": "Here is a wire you have not looked at yet: {x}.",
+   "medium": "Here is a wire you have not looked at yet: {x}.",
+   "hard": "Here is a wire you have not looked at yet: {x}."
+  }
+ },
+ "hint.trace.b": {
+  "kk": {
+   "easy": "Бір рет бас та, жарықтың қайда жүгіргенін бақыла.",
+   "medium": "Бір рет бас та, жарықтың қайда жүгіргенін бақыла.",
+   "hard": "Бір рет бас та, жарықтың қайда жүгіргенін бақыла."
+  },
+  "ru": {
+   "easy": "Нажми один раз и проследи, куда бежит свет.",
+   "medium": "Нажми один раз и проследи, куда бежит свет.",
+   "hard": "Нажми один раз и проследи, куда бежит свет."
+  },
+  "en": {
+   "easy": "Press once and watch where the light runs.",
+   "medium": "Press once and watch where the light runs.",
+   "hard": "Press once and watch where the light runs."
+  }
+ },
+ "hint.tug.1": {
+  "kk": {
+   "easy": "Сымның мықты ұсталғанын тексер: сымдағы сары шеңберді бас. Қалғаны: {n}.",
+   "medium": "Сымның мықты ұсталғанын тексер: сымдағы сары шеңберді бас. Қалғаны: {n}.",
+   "hard": "Сымның мықты ұсталғанын тексер: сымдағы сары шеңберді бас. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Проверь, крепко ли держится провод: нажми на жёлтый кружок на нём. Осталось: {n}.",
+   "medium": "Проверь, крепко ли держится провод: нажми на жёлтый кружок на нём. Осталось: {n}.",
+   "hard": "Проверь, крепко ли держится провод: нажми на жёлтый кружок на нём. Осталось: {n}."
+  },
+  "en": {
+   "easy": "Check that the wire holds: press the yellow ring on it. Left: {n}.",
+   "medium": "Check that the wire holds: press the yellow ring on it. Left: {n}.",
+   "hard": "Check that the wire holds: press the yellow ring on it. Left: {n}."
+  }
+ },
+ "hint.tug.2": {
+  "kk": {
+   "easy": "Қол көрсеткен сымды бір рет бас. Бұл — сымды ақырын тарту.",
+   "medium": "Қол көрсеткен сымды бір рет бас. Бұл — сымды ақырын тарту.",
+   "hard": "Қол көрсеткен сымды бір рет бас. Бұл — сымды ақырын тарту."
+  },
+  "ru": {
+   "easy": "Нажми один раз на провод, куда показывает рука. Это значит: слегка потянуть.",
+   "medium": "Нажми один раз на провод, куда показывает рука. Это значит: слегка потянуть.",
+   "hard": "Нажми один раз на провод, куда показывает рука. Это значит: слегка потянуть."
+  },
+  "en": {
+   "easy": "Press the wire once where the hand points. That is a gentle tug.",
+   "medium": "Press the wire once where the hand points. That is a gentle tug.",
+   "hard": "Press the wire once where the hand points. That is a gentle tug."
+  }
+ },
+ "hint.tug.a": {
+  "kk": {
+   "easy": "Міне, тексеретін сым.",
+   "medium": "Міне, тексеретін сым.",
+   "hard": "Міне, тексеретін сым."
+  },
+  "ru": {
+   "easy": "Вот провод, который надо проверить.",
+   "medium": "Вот провод, который надо проверить.",
+   "hard": "Вот провод, который надо проверить."
+  },
+  "en": {
+   "easy": "This is the wire to check.",
+   "medium": "This is the wire to check.",
+   "hard": "This is the wire to check."
+  }
+ },
+ "hint.tug.b": {
+  "kk": {
+   "easy": "Оны бір рет бас: сым шықпаса, қысқыш мықты.",
+   "medium": "Оны бір рет бас: сым шықпаса, қысқыш мықты.",
+   "hard": "Оны бір рет бас: сым шықпаса, қысқыш мықты."
+  },
+  "ru": {
+   "easy": "Нажми на него один раз: если провод не вышел, зажим держит.",
+   "medium": "Нажми на него один раз: если провод не вышел, зажим держит.",
+   "hard": "Нажми на него один раз: если провод не вышел, зажим держит."
+  },
+  "en": {
+   "easy": "Press it once: if the wire stays in, the clamp holds.",
+   "medium": "Press it once: if the wire stays in, the clamp holds.",
+   "hard": "Press it once: if the wire stays in, the clamp holds."
+  }
+ },
+ "hint.twist.1": {
+  "kk": {
+   "easy": "Алдымен сым талшықтарын қолмен шиыр: «{h}» құралын алып, сары шеңберді бас. Қалғаны: {n}.",
+   "medium": "Алдымен сым талшықтарын қолмен шиыр: «{h}» құралын алып, сары шеңберді бас. Қалғаны: {n}.",
+   "hard": "Алдымен сым талшықтарын қолмен шиыр: «{h}» құралын алып, сары шеңберді бас. Қалғаны: {n}."
+  },
+  "ru": {
+   "easy": "Сначала скрути жилы рукой: возьми «{h}» и нажми на жёлтый кружок. Осталось проводов: {n}.",
+   "medium": "Сначала скрути жилы рукой: возьми «{h}» и нажми на жёлтый кружок. Осталось проводов: {n}.",
+   "hard": "Сначала скрути жилы рукой: возьми «{h}» и нажми на жёлтый кружок. Осталось проводов: {n}."
+  },
+  "en": {
+   "easy": "First twist the strands by hand: take the {h} and press the yellow ring. Wires left: {n}.",
+   "medium": "First twist the strands by hand: take the {h} and press the yellow ring. Wires left: {n}.",
+   "hard": "First twist the strands by hand: take the {h} and press the yellow ring. Wires left: {n}."
+  }
+ },
+ "hint.twist.2": {
+  "kk": {
+   "easy": "Қолмен, қол көрсеткен сым ұшын бір рет бас — талшықтар бірге шиырылады.",
+   "medium": "Қолмен, қол көрсеткен сым ұшын бір рет бас — талшықтар бірге шиырылады.",
+   "hard": "Қолмен, қол көрсеткен сым ұшын бір рет бас — талшықтар бірге шиырылады."
+  },
+  "ru": {
+   "easy": "Рукой, без паяльника, нажми один раз на конец провода под рукой — жилы скрутятся.",
+   "medium": "Рукой, без паяльника, нажми один раз на конец провода под рукой — жилы скрутятся.",
+   "hard": "Рукой, без паяльника, нажми один раз на конец провода под рукой — жилы скрутятся."
+  },
+  "en": {
+   "easy": "With the hand, not the iron, press the wire end once — the strands twist together.",
+   "medium": "With the hand, not the iron, press the wire end once — the strands twist together.",
+   "hard": "With the hand, not the iron, press the wire end once — the strands twist together."
+  }
+ },
+ "hint.twist.a": {
+  "kk": {
+   "easy": "Осы ұштан талшықтар шашырап тұр.",
+   "medium": "Осы ұштан талшықтар шашырап тұр.",
+   "hard": "Осы ұштан талшықтар шашырап тұр."
+  },
+  "ru": {
+   "easy": "На этом конце жилы растопырены.",
+   "medium": "На этом конце жилы растопырены.",
+   "hard": "На этом конце жилы растопырены."
+  },
+  "en": {
+   "easy": "At this end the strands stick out.",
+   "medium": "At this end the strands stick out.",
+   "hard": "At this end the strands stick out."
+  }
+ },
+ "hint.twist.b": {
+  "kk": {
+   "easy": "Қолмен бір рет бас — шиырылады. Сосын оны қалайылаймыз.",
+   "medium": "Қолмен бір рет бас — шиырылады. Сосын оны қалайылаймыз.",
+   "hard": "Қолмен бір рет бас — шиырылады. Сосын оны қалайылаймыз."
+  },
+  "ru": {
+   "easy": "Нажми рукой один раз — скрутятся. Потом этот конец залудим.",
+   "medium": "Нажми рукой один раз — скрутятся. Потом этот конец залудим.",
+   "hard": "Нажми рукой один раз — скрутятся. Потом этот конец залудим."
+  },
+  "en": {
+   "easy": "Press once with the hand — they twist. Then we tin this end.",
+   "medium": "Press once with the hand — they twist. Then we tin this end.",
+   "hard": "Press once with the hand — they twist. Then we tin this end."
   }
  },
  "hs.brain": {
@@ -19833,6 +22999,159 @@
    "hard": "Jumper wire"
   }
  },
+ "ui.keys": {
+  "kk": {
+   "easy": "Пернелер",
+   "medium": "Пернелер",
+   "hard": "Пернелер"
+  },
+  "ru": {
+   "easy": "Клавиши",
+   "medium": "Клавиши",
+   "hard": "Клавиши"
+  },
+  "en": {
+   "easy": "Keys",
+   "medium": "Keys",
+   "hard": "Keys"
+  }
+ },
+ "ui.keys.card": {
+  "kk": {
+   "easy": "қолдағы құралдың карточкасы",
+   "medium": "қолдағы құралдың карточкасы",
+   "hard": "қолдағы құралдың карточкасы"
+  },
+  "ru": {
+   "easy": "карточка инструмента в руке",
+   "medium": "карточка инструмента в руке",
+   "hard": "карточка инструмента в руке"
+  },
+  "en": {
+   "easy": "card of the tool in hand",
+   "medium": "card of the tool in hand",
+   "hard": "card of the tool in hand"
+  }
+ },
+ "ui.keys.esc": {
+  "kk": {
+   "easy": "терезені жабу; терезе болмаса — кідірту",
+   "medium": "терезені жабу; терезе болмаса — кідірту",
+   "hard": "терезені жабу; терезе болмаса — кідірту"
+  },
+  "ru": {
+   "easy": "закрыть окно; если окон нет — пауза",
+   "medium": "закрыть окно; если окон нет — пауза",
+   "hard": "закрыть окно; если окон нет — пауза"
+  },
+  "en": {
+   "easy": "close the window; if none is open, pause",
+   "medium": "close the window; if none is open, pause",
+   "hard": "close the window; if none is open, pause"
+  }
+ },
+ "ui.keys.flip": {
+  "kk": {
+   "easy": "аудару",
+   "medium": "аудару",
+   "hard": "аудару"
+  },
+  "ru": {
+   "easy": "перевернуть",
+   "medium": "перевернуть",
+   "hard": "перевернуть"
+  },
+  "en": {
+   "easy": "turn over",
+   "medium": "turn over",
+   "hard": "turn over"
+  }
+ },
+ "ui.keys.go": {
+  "kk": {
+   "easy": "әрі қарай немесе сары түйме",
+   "medium": "әрі қарай немесе сары түйме",
+   "hard": "әрі қарай немесе сары түйме"
+  },
+  "ru": {
+   "easy": "дальше или жёлтая кнопка",
+   "medium": "дальше или жёлтая кнопка",
+   "hard": "дальше или жёлтая кнопка"
+  },
+  "en": {
+   "easy": "go on, or the yellow button",
+   "medium": "go on, or the yellow button",
+   "hard": "go on, or the yellow button"
+  }
+ },
+ "ui.keys.help": {
+  "kk": {
+   "easy": "осы терезе",
+   "medium": "осы терезе",
+   "hard": "осы терезе"
+  },
+  "ru": {
+   "easy": "это окно",
+   "medium": "это окно",
+   "hard": "это окно"
+  },
+  "en": {
+   "easy": "this window",
+   "medium": "this window",
+   "hard": "this window"
+  }
+ },
+ "ui.keys.hint": {
+  "kk": {
+   "easy": "кеңес",
+   "medium": "кеңес",
+   "hard": "кеңес"
+  },
+  "ru": {
+   "easy": "подсказка",
+   "medium": "подсказка",
+   "hard": "подсказка"
+  },
+  "en": {
+   "easy": "hint",
+   "medium": "hint",
+   "hard": "hint"
+  }
+ },
+ "ui.keys.num": {
+  "kk": {
+   "easy": "сұрақтағы жауап; жұмыста — құрал",
+   "medium": "сұрақтағы жауап; жұмыста — құрал",
+   "hard": "сұрақтағы жауап; жұмыста — құрал"
+  },
+  "ru": {
+   "easy": "ответ на вопрос; в работе — инструмент",
+   "medium": "ответ на вопрос; в работе — инструмент",
+   "hard": "ответ на вопрос; в работе — инструмент"
+  },
+  "en": {
+   "easy": "an answer; at work, a tool",
+   "medium": "an answer; at work, a tool",
+   "hard": "an answer; at work, a tool"
+  }
+ },
+ "ui.keys.step": {
+  "kk": {
+   "easy": "алдыңғы және келесі қадам",
+   "medium": "алдыңғы және келесі қадам",
+   "hard": "алдыңғы және келесі қадам"
+  },
+  "ru": {
+   "easy": "предыдущий и следующий шаг",
+   "medium": "предыдущий и следующий шаг",
+   "hard": "предыдущий и следующий шаг"
+  },
+  "en": {
+   "easy": "previous and next step",
+   "medium": "previous and next step",
+   "hard": "previous and next step"
+  }
+ },
  "ui.know": {
   "kk": {
    "easy": "Енді сен білесің",
@@ -19850,6 +23169,57 @@
    "hard": "What you now know"
   }
  },
+ "ui.lang.en": {
+  "kk": {
+   "easy": "English",
+   "medium": "English",
+   "hard": "English"
+  },
+  "ru": {
+   "easy": "English",
+   "medium": "English",
+   "hard": "English"
+  },
+  "en": {
+   "easy": "English",
+   "medium": "English",
+   "hard": "English"
+  }
+ },
+ "ui.lang.kk": {
+  "kk": {
+   "easy": "Қазақша",
+   "medium": "Қазақша",
+   "hard": "Қазақша"
+  },
+  "ru": {
+   "easy": "Қазақша",
+   "medium": "Қазақша",
+   "hard": "Қазақша"
+  },
+  "en": {
+   "easy": "Қазақша",
+   "medium": "Қазақша",
+   "hard": "Қазақша"
+  }
+ },
+ "ui.lang.ru": {
+  "kk": {
+   "easy": "Русский",
+   "medium": "Русский",
+   "hard": "Русский"
+  },
+  "ru": {
+   "easy": "Русский",
+   "medium": "Русский",
+   "hard": "Русский"
+  },
+  "en": {
+   "easy": "Русский",
+   "medium": "Русский",
+   "hard": "Русский"
+  }
+ },
  "ui.language": {
   "kk": {
    "easy": "Тіл",
@@ -19865,6 +23235,23 @@
    "easy": "Language",
    "medium": "Language",
    "hard": "Language"
+  }
+ },
+ "ui.languages": {
+  "kk": {
+   "easy": "Тіл · Язык · Language",
+   "medium": "Тіл · Язык · Language",
+   "hard": "Тіл · Язык · Language"
+  },
+  "ru": {
+   "easy": "Тіл · Язык · Language",
+   "medium": "Тіл · Язык · Language",
+   "hard": "Тіл · Язык · Language"
+  },
+  "en": {
+   "easy": "Тіл · Язык · Language",
+   "medium": "Тіл · Язык · Language",
+   "hard": "Тіл · Язык · Language"
   }
  },
  "ui.layer.battery": {
@@ -21939,6 +25326,6 @@
    "hard": "Why is that?"
   }
  },
- "#voice-script": "d895830d7e43a3ebcde084acde84951375b295a27316757d50fc5aa073399fa6",
- "#voice-script-file": "d895830d7e43a3ebcde084acde84951375b295a27316757d50fc5aa073399fa6"
+ "#voice-script": "2b550980138dd8c9a123606a4cd354ae70183b802b94a409440c24278692696a",
+ "#voice-script-file": "2b550980138dd8c9a123606a4cd354ae70183b802b94a409440c24278692696a"
 }

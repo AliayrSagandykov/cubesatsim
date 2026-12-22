@@ -4,8 +4,9 @@
 import { STEPS, SANDBOX, FAULTS, POWER_PATH } from '../data/index.js';
 import { effectsOf } from '../actions/effects.js';
 import { t, getLang } from '../i18n.js';
-import { CONFIG } from '../config.js';
+import { CONFIG, MEANS } from '../config.js';
 import { EngineInput } from './input.js';
+import { gtimeout } from '../clock.js';
 
 const SBX_IDS = new Set(SANDBOX.map((x) => x.id));
 export class EngineSandbox extends EngineInput {
@@ -63,6 +64,7 @@ export class EngineSandbox extends EngineInput {
     if (this.inspect) this.toggleInspect(false, true);
     this.cleanupStep();
     this.sbxTask = null;
+    this.tool = 'hand';
     this.stepDone = false;
     this.sbxReplay(null);
     const W = this.world;
@@ -131,7 +133,7 @@ export class EngineSandbox extends EngineInput {
     this.audio.done();
     this.ui.toast(t('ui.stepDone'), 'good');
     this.save();
-    setTimeout(
+    gtimeout(
       () => {
         if (this.mode === 'sandbox' && this.sbxTask === id) this.sbxOverview();
       },
@@ -189,7 +191,7 @@ export class EngineSandbox extends EngineInput {
       ];
       this.say(lines.join('|'), 'concerned');
       const parts = [...new Set(faults.map((f) => f.part || FAULTS[f.fault]?.part).filter(Boolean))];
-      this._diagHl = this.fx.highlight(parts, 0xff4b4b);
+      this._diagHl = this.fx.highlight(parts, MEANS.no);
       parts.forEach((p, i) =>
         this.overlay.label('dg:' + i, { pos: () => this.world.objCenter(p), text: '!', cls: 'lbl target big' }),
       );

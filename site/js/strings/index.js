@@ -17,6 +17,7 @@ import handbook from './handbook.js';
 import safety from './safety.js';
 import sandbox from './sandbox.js';
 import inspect from './inspect.js';
+import hints from './hints.js';
 
 export const STR = {
   ...shell,
@@ -35,4 +36,5 @@ export const STR = {
   ...safety,
   ...sandbox,
   ...inspect,
+  ...hints,
 };

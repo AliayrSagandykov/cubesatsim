@@ -1,7 +1,8 @@
 // check / predict / flightquiz — understanding questions: wrong → explanation behind «Понял» → another question on the same idea.
 // Reads from the step data: ideas, recap + ch (chapter gate), safety, predict + q
 // Writes: passed ideas and gates in the save
-import { t } from '../i18n.js';
+import { t, tIn } from '../i18n.js';
+import { STEPS } from '../data/index.js';
 import { ideasFor, chapterIdeas, makeQuestion, shuffle, PREDICT, FLIGHT_QS } from '../quiz.js';
 import { Action } from './base.js';
 import { flightData } from './flight.js';
@@ -23,8 +24,8 @@ const ICONS = {
   radio: '<path d="M12 12v9M8 8a6 6 0 0 1 8 0M5 5a10 10 0 0 1 14 0"/>',
   spring: '<path d="M6 4h12M6 8h12M6 12h12M6 16h12M6 20h12"/>',
   plate: '<rect x="4" y="10" width="16" height="4" rx="1"/>',
-  green: '<circle cx="12" cy="12" r="8" fill="#3EDC81" stroke="none"/>',
-  red: '<circle cx="12" cy="12" r="8" fill="#FF4B4B" stroke="none"/>',
+  green: '<circle cx="12" cy="12" r="8" fill="var(--ok)" stroke="none"/>',
+  red: '<circle cx="12" cy="12" r="8" fill="var(--no)" stroke="none"/>',
   black: '<circle cx="12" cy="12" r="8" fill="#1b1c22" stroke="#fff"/>',
   no: '<circle cx="12" cy="12" r="9"/><path d="M6 18L18 6"/>',
   yes: '<path d="M5 12l5 5 9-10"/>',
@@ -59,18 +60,16 @@ export class Check extends Action {
     this.q = q;
     this.asked.add(q.key);
     this.order = shuffle(q.answers);
-    this.locked = true;
-    this.refresh();
+    this.wrong = null;
+    this.out = null;
+    this.show = false;
+    this.locked = false;
     if (this.k === 0 && this.d.recap && !sameQ && !this.saidIntro) {
       this.saidIntro = true;
-      this.e.sayK('coach.gate.intro', 'calm', { listen: true });
+      this.e.sayK('coach.gate.intro', 'calm');
     }
-    this.e.askK([q.key], { vars: q.vars }).then(() => {
-      if (this.q === q && !this.doneFlag && !this.dead) {
-        this.locked = false;
-        this.refresh();
-      }
-    });
+    this.e.askK([q.key], { vars: q.vars });
+    this.refresh();
   }
   text(k) {
     return t(k, this.q?.vars);
@@ -91,13 +90,16 @@ export class Check extends Action {
       this.ask();
       return true;
     }
-    this.e.wrongClick();
+    const spam = this.e.wrongClick();
     this.locked = true;
+    this.wrong = i;
     this.refresh();
     this.e.audio.thud();
     const q = this.q;
-    this.e.sayK(['coach.check.wrong', q.whyKey], 'concerned', { gate: true, listen: true }, q.vars).then(() => {
-      if (this.q === q && !this.doneFlag) this.ask(this.sameAfterMiss);
+    (spam || this.e.sayK(['coach.check.wrong', q.whyKey], 'concerned', { gate: true }, q.vars)).then(() => {
+      if (this.q !== q || this.doneFlag || this.dead) return;
+      this.e.ui.askLineClear();
+      this.ask(this.sameAfterMiss);
     });
     return true;
   }
@@ -118,8 +120,9 @@ export class Check extends Action {
     d.querySelector('.qz-q').textContent = this.text(this.q.key);
     this.order.forEach((a, i) => {
       const b = document.createElement('button');
-      b.className = 'btn qz-btn';
-      b.disabled = this.locked;
+      b.className = 'btn qz-btn' + (this.wrong === i ? ' bad' : '');
+      b.disabled = this.locked || !!this.out?.has(i);
+      if (this.show && a.ok) b.classList.add('right');
       b.innerHTML = icon(a.icon) + '<span></span>';
       b.lastChild.textContent = this.text(a.key);
       b.onclick = () => {
@@ -129,6 +132,22 @@ export class Check extends Action {
       d.querySelector('.qz-a').appendChild(b);
     });
     return d;
+  }
+  // the three hints of a question: what it is about · one wrong answer less · the simplest words, the answer marked
+  hintAsk(level) {
+    const q = this.q;
+    const idea = q.idea || (this.d.predict ? 'predict' : 'flight');
+    const from =
+      STEPS.find((s) => (idea === 'safety' ? s.id === 'intro-safety' : s.ideas?.includes(idea))) || this.step;
+    if (level === 1) return t('hint.ask.1', { i: t('hint.idea.' + idea), s: t('s.' + from.id + '.t') });
+    if (level === 2) {
+      this.out ||= new Set();
+      const i = this.order.findIndex((a, k) => !a.ok && !this.out.has(k));
+      if (i >= 0) this.out.add(i);
+      return t('hint.ask.2', { n: this.order.length - this.out.size });
+    }
+    this.show = true;
+    return t('hint.ask.3', { r: tIn(q.whyKey, 'easy', this.e.lang, q.vars).split('|').join(' ') });
   }
   checklist() {
     const N = this.queue?.length || 0;

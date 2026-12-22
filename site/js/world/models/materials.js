@@ -1,6 +1,7 @@
 // Materials, textures drawn on a canvas (labels on boards), contact shadows. No shapes of particular parts.
 // One set of materials is made once (mats()) and shared by all parts.
 // Must not know about the state of the world.
+import { MEANS } from '../../config.js';
 import * as THREE from 'three';
 
 const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
@@ -78,9 +79,9 @@ export function mats() {
     rubber: S({ color: 0x202226, roughness: 0.8 }),
     red: S({ color: 0xd8262a, roughness: 0.45 }),
     white: S({ color: 0xeef0f4, roughness: 0.5 }),
-    ghost: new THREE.MeshBasicMaterial({ color: 0xffd21a, transparent: true, opacity: 0.45, depthWrite: false }),
+    ghost: new THREE.MeshBasicMaterial({ color: MEANS.act, transparent: true, opacity: 0.45, depthWrite: false }),
     ghostEdge: new THREE.LineBasicMaterial({ color: 0xffe36a, transparent: true, opacity: 0.95 }),
-    ghostBad: new THREE.MeshBasicMaterial({ color: 0x5bcbff, transparent: true, opacity: 0.28, depthWrite: false }),
+    ghostBad: new THREE.MeshBasicMaterial({ color: MEANS.info, transparent: true, opacity: 0.28, depthWrite: false }),
   };
   return _M;
 }

@@ -135,6 +135,16 @@ export class Hotspots extends Action {
         this.e.stage.dirty = true;
       });
   }
+  hintPlan() {
+    const id = this.d.blocks.find((b) => !this.seen.has(b));
+    if (!id) return null;
+    const at = { id };
+    const steps = [
+      { k: 'hotspots.a', at },
+      { k: 'hotspots.b', at, g: 'tap' },
+    ];
+    return { key: 'hotspots', v: { x: t('hs.' + id), ...this.left() }, at, g: 'tap', steps, end: 'count' };
+  }
   checklist() {
     const N = this.d.blocks.length;
     return [

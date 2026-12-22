@@ -178,7 +178,6 @@ export const CONFIG = {
     medium: { handJoints: 1, quizIdeas: 'all', gateQs: 2, faultRounds: 1, reveal: true, ghost: true },
     hard: { handJoints: 3, quizIdeas: 'all', gateQs: 3, faultRounds: 3, reveal: false, ghost: false },
   },
-  listen: { charsPerSec: 18, min: 1.5, max: 7 },
   antiSpam: { clicks: 3, windowSec: 10 },
   // tts:false — the browser's built-in synthetic voice is switched OFF at the client's request (quality too low).
   // The coach stays text-only until real recorded clips are listed in audio/manifest.json; then they play automatically.
@@ -212,7 +211,7 @@ export const CONFIG = {
     gy: ['SDA', 'SCL', 'GND'],
     gps: ['RX', 'TX', 'GND'],
   },
-  coach: { name: { kk: 'Ұстаз', ru: 'Наставник', en: 'Coach' }, idleSec: 10, questionMin: 1.2 },
+  coach: { name: { kk: 'Ұстаз', ru: 'Наставник', en: 'Coach' }, idleSec: 10 },
   timeSkip: { realSecPerPin: 3, stepSec: 0.11 },
   telemetry: {
     pressure: '1012.6 hPa',
@@ -280,3 +279,7 @@ export const JUMPER_COLORS = {
   SDA: 0x2a7de1,
   SCL: 0x8a4fd8,
 };
+
+// What a colour means, for highlights on the 3D model; the same four in CSS: css/base.css (--act, --ok, --no, --info).
+// Colours of wires and nets are something else: they are the colours of the real wires.
+export const MEANS = { act: 0xffd21a, ok: 0x3edc81, no: 0xff4b4b, info: 0x5bcbff };

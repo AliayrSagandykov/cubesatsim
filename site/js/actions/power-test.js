@@ -70,6 +70,16 @@ export class PowerTest extends Action {
       `<p class="text" style="color:var(--muted)">${t('tp.hint')}</p>`;
     return d;
   }
+  hintPlan() {
+    const p = this.d.points[this.k];
+    if (!p) return null;
+    const at = { id: p };
+    const steps = [
+      { k: 'probe.a', at },
+      { k: 'probe.b', at, g: 'tap' },
+    ];
+    return { key: 'probe', v: { x: t('tp.p.' + p), ...this.left() }, at, g: 'tap', steps, end: 'count' };
+  }
   checklist() {
     const N = this.d.points.length;
     return [

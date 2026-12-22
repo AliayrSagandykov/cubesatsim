@@ -1,6 +1,7 @@
 // Engine, part 6: things shown on top of the model — size and labels of the target markers, highlighted parts,
 // wire labels, the glow at power-on. Must not decide what is right or wrong.
 // Where a marker stands is given by the action; drawing it is overlay.js.
+import { MEANS } from '../config.js';
 import * as THREE from 'three';
 import { t } from '../i18n.js';
 import { EngineFlow } from './flow.js';
@@ -181,7 +182,7 @@ export class EngineMarkers extends EngineFlow {
   highlightBlock(id) {
     if (this._blockHl) this._blockHl();
     const ids = (BLOCK_PARTS[id] || []).filter((x) => this.world.o3(x)?.visible);
-    this._blockHl = this.fx.highlight(ids, 0xffd21a);
+    this._blockHl = this.fx.highlight(ids, MEANS.act);
     if (ids[0]) {
       const p = this.world.objCenter(ids[0]);
       this.overlay.label('a:blk', { pos: p, text: t('blk.' + id), cls: 'lbl target big' });
@@ -211,7 +212,7 @@ export class EngineMarkers extends EngineFlow {
       tAcc = 0;
       k = (k + 1) % 3;
       this._previewUnHl?.();
-      this._previewUnHl = this.fx.highlight([boards[k]], 0xffd21a);
+      this._previewUnHl = this.fx.highlight([boards[k]], MEANS.act);
       this.overlay.label('a:pv', {
         pos: () => this.world.objCenter(boards[k]),
         text: t('n.' + boards[k]),
