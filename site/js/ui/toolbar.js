@@ -1,9 +1,10 @@
-// UI, part 6: the tools bar, the ring that fills while the learner holds, the time-skip badge.
+// UI, part 7: the tools bar, the ring that fills while the learner holds, the time-skip badge.
 // Styles: css/toolbar.css, the ring: css/stage.css.
 // Must not measure time: the action gives the values (actions/hold-solder.js).
 import { t } from '../i18n.js';
 import { UIDock } from './dock.js';
 import { $ } from './dom.js';
+import { gtimeout, gclear } from '../clock.js';
 
 export class UIToolbar extends UIDock {
   setTools(enabled, active, second) {
@@ -21,8 +22,8 @@ export class UIToolbar extends UIDock {
     if (!b) return;
     document.querySelectorAll('.tool.nudge').forEach((x) => x.classList.remove('nudge'));
     b.classList.add('nudge');
-    clearTimeout(this._nt);
-    this._nt = setTimeout(() => b.classList.remove('nudge'), 4000);
+    gclear(this._nt);
+    this._nt = gtimeout(() => b.classList.remove('nudge'), 4000);
   }
   showRing(x, y) {
     const r = $('#holdring');

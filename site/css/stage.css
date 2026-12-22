@@ -66,10 +66,10 @@
   font: 900 15px var(--body);
 }
 #holdring.green .ring-heat {
-  stroke: var(--green);
+  stroke: var(--ok);
 }
 #holdring.red .ring-heat {
-  stroke: var(--red);
+  stroke: var(--no);
 }
 @media (max-width: 760px) {
   #stage {
@@ -99,8 +99,8 @@
   border-radius: 50%;
   border: 3px solid var(--yellow);
   box-shadow:
-    0 0 0 2px rgba(10, 18, 69, 0.6),
-    inset 0 0 0 2px rgba(10, 18, 69, 0.35);
+    0 0 0 2px var(--edge),
+    inset 0 0 0 2px var(--edge);
   animation: mkpulse 1.4s ease-in-out infinite;
 }
 .mk.small::before {
@@ -115,16 +115,16 @@
   animation: none;
 }
 .mk.sel::before {
-  border-color: var(--cyan);
+  border-color: var(--info);
   background: rgba(91, 203, 255, 0.3);
   animation: none;
 }
 .mk.bad::before {
-  border-color: var(--red);
+  border-color: var(--no);
 }
 .mk.done::before {
-  border-color: var(--green);
-  background: var(--green);
+  border-color: var(--ok);
+  background: var(--ok);
   animation: none;
   left: -5px;
   top: -5px;
@@ -147,6 +147,7 @@
   background: rgba(10, 18, 80, 0.92);
   border: 1.5px solid var(--yellow);
   color: var(--yellow);
+  box-shadow: 0 0 0 1.5px var(--edge);
 }
 .mk.small span {
   left: 13px;
@@ -159,8 +160,8 @@
   color: #fff;
 }
 .mk.done span {
-  border-color: var(--green);
-  color: var(--green);
+  border-color: var(--ok);
+  color: var(--ok);
 }
 .mk.lblleft span {
   left: auto;
@@ -262,16 +263,13 @@
   font-size: 11px;
 }
 .mk.reveal::before {
-  border-color: var(--green);
+  border-color: var(--ok);
   background: rgba(62, 220, 129, 0.35);
   animation: mkpulse 1s ease-in-out infinite;
 }
 .mk.reveal span {
-  border-color: var(--green);
-  color: var(--green);
-}
-.paused #stage {
-  filter: saturate(0.6) brightness(0.8);
+  border-color: var(--ok);
+  color: var(--ok);
 }
 .mk::before {
   border-color: var(--mk, var(--yellow));
@@ -347,7 +345,7 @@
   height: 3px;
   width: calc(var(--ui) * 3.5);
   background: var(--yellow);
-  box-shadow: 0 0 0 1px rgba(10, 18, 69, 0.5);
+  box-shadow: 0 0 0 2px var(--edge);
 }
 .mk.hs.hs-r::after {
   left: calc(var(--ui) * 1.5);
@@ -360,12 +358,12 @@
   height: calc(var(--ui) * 2.2);
   left: calc(var(--ui) * -1.1);
   top: calc(var(--ui) * -1.1);
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--ok);
+  border-color: var(--ok);
   animation: none;
 }
 .mk.hs.done::after {
-  background: var(--green);
+  background: var(--ok);
 }
 .mk.hs.done span::before {
   content: '\2713\00a0';
@@ -373,7 +371,6 @@
 
 /* ---- v5: view cube ---- */
 #vcube {
-  z-index: 9;
   display: flex;
   gap: calc(var(--ui) * 0.4);
   align-items: flex-start;
@@ -457,4 +454,11 @@
 }
 .mk.nolbl span {
   display: none;
+}
+
+#stage {
+  z-index: var(--z-stage);
+}
+#vcube {
+  z-index: var(--z-hud);
 }

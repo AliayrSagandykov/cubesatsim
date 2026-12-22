@@ -1,10 +1,11 @@
 // sensors — bring-up of Board 3: the learner covers, breathes on, tilts the board and matches every read-out to its sensor.
 // Reads from the step data: nothing
 // Writes: nothing in the world (simulated values)
-import { CONFIG } from '../config.js';
+import { CONFIG, MEANS } from '../config.js';
 import { t } from '../i18n.js';
 import { shuffle } from '../quiz.js';
 import { Action } from './base.js';
+import { gtimeout, gclear } from '../clock.js';
 
 const SENS = ['bh', 'sht', 'gy', 'hmc', 'bmp', 'gps'];
 export function pressureAt(h) {
@@ -41,9 +42,9 @@ export class Sensors extends Action {
   poke(k) {
     const m = { hand: 'bh', breath: 'sht', tilt: 'gy', magnet: 'hmc', alt: 'bmp', sky: 'gps' }[k];
     if (this._hl) this._hl();
-    this._hl = this.fx.highlight([m], 0x5bcbff);
-    clearTimeout(this._hlT);
-    this._hlT = setTimeout(() => {
+    this._hl = this.fx.highlight([m], MEANS.info);
+    gclear(this._hlT);
+    this._hlT = gtimeout(() => {
       if (this._hl) {
         this._hl();
         this._hl = null;
@@ -147,6 +148,19 @@ export class Sensors extends Action {
     this.paintValues();
     return d;
   }
+  hintPlan() {
+    const r = this.rows.find((x) => !this.matched.has(x));
+    if (!r) return null;
+    const ctl = { bh: 'hand', sht: 'breath', gy: 'tilt', hmc: 'magnet', bmp: 'alt', gps: 'sky' }[r];
+    const row = { sel: `#cardBody [data-row="${r}"] .ts-who` };
+    const steps = [
+      { k: 'sensors.a', at: { sel: `#cardBody [data-c="${ctl}"]` }, g: 'tap' },
+      { k: 'sensors.b', at: row, g: 'tap' },
+      { k: 'sensors.c', at: row },
+    ];
+    const v = { v: this.vals()[r], r: t('ts.hint.' + r), q: t('ts.which'), x: this.name(r), ...this.left() };
+    return { key: 'sensors', v, at: row, g: 'tap', steps, end: 'count' };
+  }
   checklist() {
     return [
       {
@@ -158,7 +172,7 @@ export class Sensors extends Action {
   }
   dispose() {
     clearInterval(this.timer);
-    clearTimeout(this._hlT);
+    gclear(this._hlT);
     super.dispose();
   }
 }

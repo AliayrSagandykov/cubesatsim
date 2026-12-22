@@ -42,4 +42,12 @@ export class Flip extends Action {
     if (this.d.cam) this.e.cam.redirect(this.d.cam);
     this.done();
   }
+  hintPlan() {
+    const at = { id: 'f' };
+    const steps = [
+      { k: 'flip.a', at },
+      { k: 'flip.b', at: { sel: '#cardBody .btn.primary' }, g: 'tap' },
+    ];
+    return { key: 'flip', v: { b: t('ui.flip') }, at, g: 'tap', steps, end: 'one' };
+  }
 }

@@ -3,7 +3,7 @@
 // Writes: joints, flux
 import { CONFIG } from '../config.js';
 import { t } from '../i18n.js';
-import { gnow as now } from '../clock.js';
+import { gnow as now, gtimeout, isPaused } from '../clock.js';
 import { solderSets, Action } from './base.js';
 import { SC, HoldSolder } from './hold-solder.js';
 
@@ -197,6 +197,7 @@ export class Solder extends Action {
     this.e.stage.keepAlive.add(this);
     this.refresh();
     this.skipTimer = setInterval(() => {
+      if (isPaused()) return;
       if (this.skipping) {
         this.skipTick();
         this.e.stage.dirty = true;
@@ -230,7 +231,7 @@ export class Solder extends Action {
     this.skipping = null;
     this.e.audio.whirr(false);
     this.e.stage.keepAlive.delete(this);
-    setTimeout(() => this.e.ui.showSkip(false), this.e.fastText ? 0 : 900);
+    gtimeout(() => this.e.ui.showSkip(false), this.e.fastText ? 0 : 900);
     const secs = S.done * CONFIG.timeSkip.realSecPerPin;
     this.e.sayK('coach.skip.done', 'pleased', {}, { n: S.done, t: fmtClock(secs) });
     this.refresh();
@@ -259,6 +260,22 @@ export class Solder extends Action {
       d.appendChild(b);
     }
     return d.children.length ? d : null;
+  }
+  hintPlan() {
+    if (this.skipping) return { key: 'skipping', v: this.left(), only: true, at: { sel: '#ffwd .ff-count' } };
+    const k = this.list.findIndex((j) => this.st(j) !== 'good');
+    if (k < 0) return null;
+    const o = this.ctxObjects()?.[0];
+    const p = o ? this.partName(o.name) : this.prompt();
+    const at = { id: k };
+    const g = this.e.level === 'easy' ? 'tap' : 'hold';
+    const steps = [
+      { k: 'solder.a', at },
+      { k: 'solder.b', at, g },
+      { k: 'solder.c', at, g },
+    ];
+    const v = { p, s: this.sec(SC.heat + SC.fill), o: this.sec(SC.over), ...this.left() };
+    return { key: 'solder', v, tool: 'iron', at, g, steps, end: 'count' };
   }
   checklist() {
     const N = this.list.length;

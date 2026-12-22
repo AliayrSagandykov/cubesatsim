@@ -145,6 +145,40 @@ export class Melt extends Action {
     d.appendChild(b);
     return d;
   }
+  hintPlan() {
+    const b = t('n.jack');
+    if (this.phase === 'insert') {
+      const btn = { sel: '#cardBody .btn.primary' };
+      const steps = [
+        { k: 'meltin.a', at: { sel: '#cardBody .timer' } },
+        { k: 'meltin.b', at: btn, g: 'tap' },
+      ];
+      return {
+        key: 'meltin',
+        v: { b, s: this.sec(CONFIG.melt.cool) },
+        at: btn,
+        g: 'tap',
+        steps,
+        end: 'one',
+        sig: 'insert',
+      };
+    }
+    const at = { id: 'h' };
+    const steps = [
+      { k: 'melt.a', at },
+      { k: 'melt.b', at, g: 'hold' },
+    ];
+    return {
+      key: 'melt',
+      v: { b, s: this.sec(CONFIG.melt.heat) },
+      tool: 'iron',
+      at,
+      g: 'hold',
+      steps,
+      end: 'one',
+      sig: 'heat',
+    };
+  }
   checklist() {
     return [
       {

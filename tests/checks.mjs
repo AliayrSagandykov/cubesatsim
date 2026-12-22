@@ -22,14 +22,38 @@ async function v3Checks() {
   else log('  ok Next locked (bottom-right) while the check is open');
   await p.click('#btnNext', { force: true });
   await p.waitForTimeout(150);
-  const after = await E(() => ({ idx: window.__sim.state.stepIdx, text: window.__sim.coach.text }));
-  if (after.idx !== n.idx || !/Сначала/.test(after.text))
-    fail('v3: locked Next tap should keep the step and explain: ' + after.text);
-  else log('  ok locked Next tap → coach: «' + after.text + '»');
+  const after = await E(() => ({
+    idx: window.__sim.state.stepIdx,
+    beat: window.__sim.beat(),
+    inert: !!document.getElementById('btnNext').closest('[inert]'),
+  }));
+  if (after.idx !== n.idx || after.beat !== 'ask' || !after.inert)
+    fail('v7: Next must lie dimmed under the open question: ' + JSON.stringify(after));
+  else log('  ok Next lies under the scrim of the question');
+  // at work a tap on the locked Next explains what is left
+  await E(() => {
+    const S = window.__sim;
+    S.goto('solder-board3');
+    S.flushCoach();
+  });
+  await p.waitForTimeout(100);
+  await p.click('#btnNext', { force: true }); // aria-disabled while locked
+  await p.waitForTimeout(100);
+  const why = await E(() => window.__sim.coach.text);
+  if (!/Сначала/.test(why)) fail('v3: locked Next tap should explain: ' + why);
+  else log('  ok locked Next tap → coach: «' + why + '»');
   const box = await p.locator('#btnNext').boundingBox();
   if (box.x + box.width < 1280 - 40 || box.y + box.height < 800 - 40)
     fail('v3: Next is not in the bottom-right corner');
   else log(`  ok Next at ${Math.round(box.x)},${Math.round(box.y)} ${Math.round(box.width)}×${Math.round(box.height)}`);
+  await E(() => {
+    const S = window.__sim;
+    S.eng.askedQs = new Set(); // both questions of an idea were asked above: a used-up pool may repeat one
+    S.goto('solder-reg');
+    S.flushCoach();
+    while (S.action() && S.action().d.type !== 'check') S.completeAction();
+    S.flushCoach();
+  });
   const inCard = await E(() => !!document.querySelector('#cardBody #btnNext'));
   if (inCard) fail('v3: Next is still inside the card');
   // wrong answer → explanation (gate) → a different question on the same idea

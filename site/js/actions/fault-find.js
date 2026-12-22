@@ -33,7 +33,7 @@ export class FaultFind extends Action {
       this.e.audio.zap();
     }
     this.refresh();
-    this.e.sayK('ff.sym.' + this.f, 'thinking', { listen: true }, { v: this.faultV() }).then(() => {
+    this.e.sayK('ff.sym.' + this.f, 'thinking', {}, { v: this.faultV() }).then(() => {
       if (this.phase === 'wait') {
         this.phase = 'answer';
         this.refresh();
@@ -54,19 +54,18 @@ export class FaultFind extends Action {
       this.later(() => this.newRound(), 600);
       return true;
     }
-    this.e.wrongClick();
+    const spam = this.e.wrongClick();
     this.e.audio.thud();
     this.phase = 'wait';
     this.refresh();
-    this.e
-      .sayK(['ff.wrong', 'ff.sym.' + this.f], 'concerned', { gate: true, listen: true }, { v: this.faultV() })
-      .then(() => {
-        if (!this.doneFlag) {
-          this.phase = 'answer';
-          this.opts = shuffle(this.opts);
-          this.refresh();
-        }
-      });
+    (spam || this.e.sayK(['ff.wrong', 'ff.sym.' + this.f], 'concerned', { gate: true }, { v: this.faultV() })).then(
+      () => {
+        if (this.doneFlag || this.dead) return;
+        this.phase = 'answer';
+        this.opts = shuffle(this.opts);
+        this.refresh();
+      },
+    );
     return false;
   }
   answer(ok = true) {
@@ -106,6 +105,29 @@ export class FaultFind extends Action {
         d.querySelector('.qz-a').appendChild(b);
       }
     return d;
+  }
+  hintPlan() {
+    if (this.phase === 'ready') {
+      const at = { sel: '#cardBody .btn.primary' };
+      return {
+        key: 'faultrun',
+        v: { b: t('sbx.power') },
+        at,
+        g: 'tap',
+        steps: [{ k: 'faultrun.a', at, g: 'tap' }],
+        end: 'one',
+        sig: 'ready',
+      };
+    }
+    if (this.phase === 'done') return null;
+    const at = { el: () => document.querySelectorAll('#cardBody .qz-btn')[this.opts.indexOf(this.f)] };
+    const f = { v: this.faultV() };
+    const v = { s: t('ff.sym.' + this.f, f), r: t('coach.diag.' + this.f, f), x: t('ff.n.' + this.f) };
+    const steps = [
+      { k: 'fault.a', at: { sel: '#cardBody .qz-q' } },
+      { k: 'fault.b', at, g: 'tap' },
+    ];
+    return { key: 'fault', v, at, g: 'tap', steps, end: 'count', sig: 'answer' };
   }
   checklist() {
     return [

@@ -119,6 +119,23 @@ export class Toggle extends Action {
     }
     return d;
   }
+  hintPlan() {
+    const cur = this.d.items[this.k];
+    if (!cur) return null;
+    const G = this.d.guard;
+    if (G && this.w.ws.flags[G.flag] === G.is && cur.value === true) {
+      const at = { sel: '#cardBody .swbtn' };
+      const v = { b: t('n.switch') + ' · OFF' };
+      return { key: 'guard', v, at, g: 'tap', steps: [{ k: 'guard.a', at, g: 'tap' }], end: 'one', sig: 'on' };
+    }
+    const at = { id: cur.obj };
+    const steps = [
+      { k: 'toggle.a', at },
+      { k: 'toggle.b', at, g: 'tap' },
+    ];
+    const x = (this.checklist().find((i) => i.state === 'cur') || this.checklist()[0]).text;
+    return { key: 'toggle', v: { x }, at, g: 'tap', steps, end: 'one', sig: String(this.k) };
+  }
   checklist() {
     if (this.d.items.length === 1) return [{ text: this.prompt(), state: this.doneFlag ? 'done' : 'cur' }];
     return this.d.items.map((it, i) => ({

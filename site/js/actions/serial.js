@@ -4,6 +4,7 @@
 import { CONFIG } from '../config.js';
 import { t } from '../i18n.js';
 import { Action } from './base.js';
+import { gtimeout, gclear } from '../clock.js';
 
 // simulated serial monitor over USB: each part reports OK / no answer according to the jumpers really connected
 export function functionalStatus(w) {
@@ -38,10 +39,10 @@ export class Serial extends Action {
       this.lines++;
       this.e.audio.tick(0.5);
       this.paint();
-      if (this.lines < N) this.tmr = setTimeout(tick, this.e.fastText ? 0 : 220);
+      if (this.lines < N) this.tmr = gtimeout(tick, this.e.fastText ? 0 : 220);
       else this.finish();
     };
-    this.tmr = setTimeout(tick, this.e.fastText ? 0 : 200);
+    this.tmr = gtimeout(tick, this.e.fastText ? 0 : 200);
   }
   finish() {
     this.running = false;
@@ -77,6 +78,15 @@ export class Serial extends Action {
         )
         .join('') + (this.running ? '<div>_</div>' : '');
   }
+  hintPlan() {
+    const at = { sel: '#cardBody .btn.primary' };
+    const steps = [
+      { k: 'serial.a', at, g: 'tap' },
+      { k: 'serial.b', at: { sel: '#cardBody .mon' } },
+    ];
+    const v = { b: t(this.ran ? 'sm.rerun' : 'sm.run'), m: Object.keys(functionalStatus(this.w)).length };
+    return { key: 'serial', v, at, g: 'tap', steps, end: 'one' };
+  }
   widget() {
     if (this.doneFlag) return null;
     const d = document.createElement('div');
@@ -93,11 +103,11 @@ export class Serial extends Action {
     return d;
   }
   complete() {
-    clearTimeout(this.tmr);
+    gclear(this.tmr);
     super.complete();
   }
   dispose() {
-    clearTimeout(this.tmr);
+    gclear(this.tmr);
     super.dispose();
   }
 }

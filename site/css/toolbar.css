@@ -51,7 +51,7 @@
   color: var(--muted);
 }
 .tool:disabled {
-  opacity: 0.28;
+  opacity: var(--off);
   cursor: not-allowed;
 }
 .tool[aria-pressed='true'] {
@@ -62,7 +62,7 @@
   stroke: var(--yellow);
 }
 .tool.second {
-  border-color: var(--cyan);
+  border-color: var(--info);
   border-style: dashed;
 }
 .tool.nudge {
@@ -141,11 +141,11 @@
   background: rgba(255, 210, 26, 0.14);
 }
 .part.used {
-  opacity: 0.3;
+  opacity: var(--off);
 }
 .part .flip {
   font: 900 11px var(--body);
-  color: var(--cyan);
+  color: var(--info);
   letter-spacing: 0.08em;
 }
 .part .pol {
@@ -219,7 +219,6 @@
   gap: var(--gp);
   justify-content: center;
   align-items: center;
-  z-index: 8;
   flex-wrap: nowrap;
   overflow: hidden;
 }
@@ -248,7 +247,6 @@
   align-items: center;
   gap: var(--gp);
   padding: var(--gp);
-  z-index: 8;
   overflow: hidden;
   flex-wrap: nowrap;
 }
@@ -303,7 +301,7 @@
   stroke-width: 3;
 }
 #tray .tr-nav:disabled {
-  opacity: 0.3;
+  opacity: var(--off);
 }
 #tray .tr-ind {
   position: absolute;
@@ -321,4 +319,9 @@
 }
 #tray .tr-ind i.on {
   background: var(--yellow);
+}
+
+#toolbar,
+#tray {
+  z-index: var(--z-hud);
 }

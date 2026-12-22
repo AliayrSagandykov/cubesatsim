@@ -3,7 +3,7 @@
 // Writes: flag `flown`
 import { CONFIG } from '../config.js';
 import { t } from '../i18n.js';
-import { gnow as now } from '../clock.js';
+import { gnow as now, gtimeout } from '../clock.js';
 import { Action } from './base.js';
 import { pressureAt } from './sensors.js';
 
@@ -70,7 +70,7 @@ export class Flight extends Action {
     this.landed = true;
     this.e.sayK('fl.landed', 'pleased');
     this.refresh();
-    setTimeout(
+    gtimeout(
       () => {
         if (!this.doneFlag) this.done();
       },
@@ -180,6 +180,24 @@ export class Flight extends Action {
     this.e.stage.keepAlive.delete(this);
     this.w.sat.rotation.set(0, 0, 0);
     super.dispose();
+  }
+  hintPlan() {
+    const chart = { sel: '#cardBody .c-alt' };
+    if (this.t >= 0)
+      return {
+        key: 'flying',
+        v: {},
+        at: chart,
+        steps: [{ k: 'flying.a', at: { sel: '#cardBody .c-p' } }],
+        end: 'one',
+        sig: 'up',
+      };
+    const at = { sel: '#cardBody .btn.primary' };
+    const steps = [
+      { k: 'flight.a', at, g: 'tap' },
+      { k: 'flight.b', at: chart },
+    ];
+    return { key: 'flight', v: { b: t('fl.go') }, at, g: 'tap', steps, end: 'one', sig: 'down' };
   }
   checklist() {
     return [{ text: this.prompt(), state: this.doneFlag ? 'done' : 'cur' }];

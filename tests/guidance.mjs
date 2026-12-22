@@ -14,7 +14,6 @@ async function guidanceTests() {
   // every say beat with a focus frames it inside the free rect and dims the rest
   await E(() => {
     const S = window.__sim;
-    S.eng.state.heard = {};
     S.goto('solder-board2');
   });
   await p.waitForTimeout(100);

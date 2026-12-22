@@ -26,7 +26,7 @@
   font: 900 12px var(--body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--info);
   min-height: 32px;
   display: flex;
   align-items: center;
@@ -61,7 +61,7 @@
   background: linear-gradient(90deg, rgba(255, 210, 26, 0.1), transparent);
 }
 .warn.danger {
-  border-left-color: var(--red);
+  border-left-color: var(--no);
   background: linear-gradient(90deg, rgba(255, 75, 75, 0.14), transparent);
 }
 .checklist {
@@ -98,8 +98,8 @@
   color: #fff;
 }
 .checklist li.done .box {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--ok);
+  border-color: var(--ok);
 }
 .checklist li .box svg {
   width: 13px;
@@ -165,11 +165,11 @@
   place-items: center;
 }
 .ticks button[aria-pressed='true'] {
-  border-color: var(--green);
+  border-color: var(--ok);
 }
 .ticks button[aria-pressed='true'] .box {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--ok);
+  border-color: var(--ok);
 }
 .ticks button .box svg {
   width: 14px;
@@ -230,10 +230,10 @@
   color: var(--muted);
 }
 .readout .state.good {
-  color: var(--green);
+  color: var(--ok);
 }
 .readout .state.bad {
-  color: var(--red);
+  color: var(--no);
 }
 .readout .state.warnc {
   color: var(--orange);
@@ -297,7 +297,7 @@ details.talk summary {
   font: 900 12px var(--body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--info);
   list-style: none;
 }
 details.talk summary::-webkit-details-marker {
@@ -401,7 +401,7 @@ details.talk p {
   font: 600 15px var(--head);
 }
 .sumch .ok {
-  color: var(--green);
+  color: var(--ok);
   font: 900 12px var(--body);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -430,7 +430,6 @@ details.talk p {
     top: auto;
     bottom: 8px;
     max-height: 44vh;
-    z-index: 5;
   }
   #card {
     left: 0;
@@ -485,11 +484,11 @@ details.talk p {
   font: 700 17px/1.35 var(--body);
 }
 .task.done {
-  border-color: var(--green);
+  border-color: var(--ok);
   background: rgba(62, 220, 129, 0.08);
 }
 .task.done .tl2 {
-  color: var(--green);
+  color: var(--ok);
 }
 .then {
   font: 400 13px/1.4 var(--body);
@@ -510,7 +509,7 @@ details.more > summary {
   font: 900 12px var(--body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--info);
   min-height: 40px;
   display: flex;
   align-items: center;
@@ -546,7 +545,6 @@ details.more[open] > summary::before {
   max-height: calc(100% - var(--top2) - 16px);
   overflow: auto;
   padding: 18px 18px 14px;
-  z-index: 4;
 }
 #sbxPanel h2 {
   font: 600 22px var(--head);
@@ -584,7 +582,7 @@ details.more[open] > summary::before {
   border-color: rgba(62, 220, 129, 0.55);
 }
 #sbxPanel .sb-task.done .st {
-  color: var(--green);
+  color: var(--ok);
 }
 #sbxPanel .sb-task.locked {
   opacity: 0.55;
@@ -618,7 +616,7 @@ details.more[open] > summary::before {
   font: 900 12px var(--body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--info);
 }
 @media (max-width: 760px) {
   #sbxPanel {
@@ -689,7 +687,7 @@ details.more[open] > summary::before {
   border-color: var(--yellow);
 }
 .qz-btn:disabled {
-  opacity: 0.45;
+  opacity: var(--off);
 }
 .qz-btn .qi {
   width: 30px;
@@ -705,7 +703,7 @@ details.more[open] > summary::before {
   position: relative;
 }
 .task.check {
-  border-color: var(--cyan);
+  border-color: var(--info);
 }
 ul.know {
   list-style: none;
@@ -724,7 +722,7 @@ ul.know .box {
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  background: var(--green);
+  background: var(--ok);
   display: grid;
   place-items: center;
   flex: none;
@@ -776,11 +774,11 @@ ul.know .box svg {
   background: rgba(10, 18, 80, 0.5);
 }
 .ts-row.ok {
-  border-color: var(--green);
+  border-color: var(--ok);
 }
 .ts-v {
   font: 900 15px var(--mono, monospace);
-  color: var(--cyan);
+  color: var(--info);
 }
 .ts-pick {
   display: flex;
@@ -810,8 +808,8 @@ ul.know .box svg {
   margin-bottom: 12px;
 }
 .tb-slot.ok {
-  border-color: var(--green);
-  color: var(--green);
+  border-color: var(--ok);
+  color: var(--ok);
 }
 .tp {
   margin: 4px 0 12px;
@@ -841,10 +839,10 @@ ul.know .box svg {
   margin: 6px 0 10px;
 }
 .mon .ok {
-  color: var(--green);
+  color: var(--ok);
 }
 .mon .bad {
-  color: var(--red);
+  color: var(--no);
 }
 .csv {
   font:
@@ -852,7 +850,7 @@ ul.know .box svg {
     Menlo,
     Consolas,
     monospace;
-  color: var(--green);
+  color: var(--ok);
   background: #050a2a;
   border-radius: 8px;
   padding: 6px 8px;
@@ -898,7 +896,7 @@ ul.know .box svg {
 }
 .fl-gs b,
 .fl-sdw b {
-  color: var(--cyan);
+  color: var(--info);
 }
 .fl-phase {
   margin-top: 4px;
@@ -911,7 +909,6 @@ ul.know .box svg {
 
 /* panels and pop-ups */
 #actPanel {
-  z-index: 8;
   overflow: auto;
   padding: calc(var(--ui) * 0.8);
   box-sizing: border-box;
@@ -927,4 +924,32 @@ ul.know .box svg {
 }
 #actPanel .btn.small {
   min-height: var(--hit, 40px);
+}
+
+#actPanel,
+#inspectPanel,
+#sbxPanel {
+  z-index: var(--z-hud);
+}
+
+/* narrow panel (phone lying on its side): the buttons of a dial used to stand outside the screen */
+.dial {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.dial .readout {
+  flex: 1 1 104px;
+  min-width: 0;
+}
+.lcd {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+[data-vc^='phone'] .lcd {
+  font-size: 26px;
+  padding: 8px;
+}
+[data-vc^='phone'] .dial .knob ~ .nudges {
+  flex-direction: row;
 }

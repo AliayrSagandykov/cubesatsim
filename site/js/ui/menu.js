@@ -1,12 +1,13 @@
-// UI, part 3: main menu, level cards, pause, settings and the shared dialogue window.
+// UI, part 4: main menu, level cards, pause, settings and the shared dialogue window.
 // Styles: css/menu.css and css/popups.css. Texts: strings/shell.js.
 // Must not start or save a game itself: it calls the engine (engine/modes.js, engine/save.js).
-import { t } from '../i18n.js';
+import { t, getLang, LANGS } from '../i18n.js';
 import { STEPS, SANDBOX } from '../data/index.js';
+import { pauseClock, resumeClock } from '../clock.js';
 import { $, esc } from './dom.js';
-import { UIZones } from './zones.js';
+import { UILayers } from './layers.js';
 
-export class UIMenu extends UIZones {
+export class UIMenu extends UILayers {
   renderMenu() {
     const e = this.e;
     const G = e.state.guided;
@@ -21,6 +22,10 @@ export class UIMenu extends UIZones {
     const pct = Math.round((STEPS.indexOf(s) / (STEPS.length - 1)) * 100);
     const m = $('#menu');
     m.innerHTML = `<div class="m-in"><div class="m-eyebrow">WSO · CUBESAT 2U</div><div class="m-rule"></div><h1>${esc(t('ui.brand'))}</h1><p class="m-tag">${esc(t('ui.menuTag'))}</p>
+      <div class="m-langs" role="group" aria-label="${esc(t('ui.languages'))}"><span class="m-cap">${esc(t('ui.languages'))}</span><div class="m-row">${LANGS.map(
+        (l) =>
+          `<button class="m-btn m-lang${l === getLang() ? ' cur' : ''}" id="mLang-${l}" lang="${l}" aria-pressed="${l === getLang()}">${esc(t('ui.lang.' + l))}</button>`,
+      ).join('')}</div></div>
       <div class="m-btns">
         ${has ? `<button class="m-btn primary" id="mContinue">${esc(t('ui.continue'))}<span class="m-sub">${esc(t('ch.' + s.ch))} · ${esc(t('s.' + s.id + '.t'))}</span><span class="m-prog"><b style="width:${pct}%"></b></span></button>` : ''}
         <button class="m-btn${has ? '' : ' primary'}" id="mNew">${esc(t('ui.newBuild'))}</button>
@@ -36,6 +41,11 @@ export class UIMenu extends UIZones {
           fn();
         };
     };
+    for (const l of LANGS)
+      c('#mLang-' + l, () => {
+        e.setLang(l); // draws the menu again
+        $('#mLang-' + l)?.focus({ preventScroll: true });
+      });
     c('#mContinue', () => e.startGuided(false));
     const pickNew = () => this.levelPicker(t('ui.newBuild'), e.G.level, (lv) => e.startGuided(true, lv));
     c('#mNew', () => (has ? this.confirm(t('ui.newBuild'), t('ui.newQ'), t('ui.newYes'), pickNew) : pickNew()));
@@ -46,7 +56,13 @@ export class UIMenu extends UIZones {
     );
     c('#mInspect', () => e.openInspectFromMenu());
     c('#mSettings', () => this.settings());
-    setTimeout(() => m.querySelector('.m-btn')?.focus({ preventScroll: true }), 30);
+    setTimeout(
+      () =>
+        this.top === 'menu' &&
+        !m.contains(document.activeElement) &&
+        m.querySelector('.m-btn.primary')?.focus({ preventScroll: true }),
+      30,
+    );
   }
   levelPicker(title, cur, onPick) {
     const cards = ['easy', 'medium', 'hard']
@@ -77,6 +93,7 @@ export class UIMenu extends UIZones {
     $('#app').classList.toggle('paused', on);
     if (!on) {
       p.innerHTML = '';
+      this.syncLayers();
       return;
     }
     const e = this.e;
@@ -120,7 +137,7 @@ export class UIMenu extends UIZones {
     p.onclick = (ev) => {
       if (ev.target === p) e.resume();
     };
-    setTimeout(() => p.querySelector('#pResume')?.focus(), 20);
+    this.syncLayers();
   }
   modal(html, onBind) {
     const m = $('#modal');
@@ -130,13 +147,16 @@ export class UIMenu extends UIZones {
       m.classList.add('hidden');
       m.innerHTML = '';
       this.modalClose = null;
+      resumeClock('dialog');
+      this.syncLayers();
     };
     m.onclick = (ev) => {
       if (ev.target === m) close();
     };
     onBind?.(m, close);
-    m.querySelector('button, input')?.focus();
+    pauseClock('dialog'); // a dialogue opened over the game (free build: start over) stops it as well
     this.modalClose = close;
+    this.syncLayers();
     return close;
   }
   settings() {

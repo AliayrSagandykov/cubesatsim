@@ -9,7 +9,6 @@
   bottom: 16px;
   width: max(260px, min(420px, calc(50vw - 330px)));
   height: 96px;
-  z-index: 7;
   pointer-events: none;
 }
 #coach > * {
@@ -55,11 +54,11 @@
 }
 #coach[data-mood='concerned'] .c-bubble,
 #coach[data-mood='concerned'] .c-bubble::after {
-  border-color: var(--orange);
+  border-color: var(--no);
 }
 #coach[data-mood='pleased'] .c-bubble,
 #coach[data-mood='pleased'] .c-bubble::after {
-  border-color: var(--green);
+  border-color: var(--ok);
 }
 #coach .c-name {
   font: 900 10.5px var(--body);
@@ -122,7 +121,6 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  z-index: 8;
   pointer-events: none;
 }
 #ffwd .ff-badge {
@@ -173,7 +171,6 @@
     gap: 10px;
     align-items: flex-start;
     padding: 2px 14px 4px;
-    z-index: auto;
   }
   #coach.in-sheet .c-face {
     position: static;
@@ -226,32 +223,14 @@
   width: 15px;
   height: 15px;
   fill: none;
-  stroke: var(--cyan);
+  stroke: var(--info);
   stroke-width: 2.4;
   stroke-linecap: round;
-}
-#coach .c-prog {
-  height: 3px;
-  border-radius: 2px;
-  background: transparent;
-  margin-top: 6px;
-  overflow: hidden;
-}
-#coach.must .c-prog {
-  background: rgba(185, 198, 255, 0.2);
-}
-#coach .c-prog span {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--yellow);
-  transition: width 0.15s linear;
 }
 .nextbtn {
   position: absolute;
   right: 16px;
   bottom: 16px;
-  z-index: 9;
   min-width: 210px;
   height: 64px;
   padding: 0 26px;
@@ -326,7 +305,6 @@
     min-width: 150px;
     height: 56px;
     font-size: 15px;
-    z-index: 12;
   }
   /* while locked, Next shrinks to a compact lock pill so it does not cover the answers in the sheet */
   .nextbtn.locked {
@@ -359,7 +337,6 @@
 
 /* the coach: big visual-novel portrait in `say`, compact avatar + objective in `do` */
 #coach {
-  z-index: 9;
   pointer-events: auto;
   box-sizing: border-box;
   display: flex;
@@ -530,17 +507,11 @@
   text-transform: uppercase;
 }
 #coach .c-btns button:disabled {
-  opacity: 0.35;
+  opacity: var(--off);
 }
 #coach .c-btns .c-help {
   color: var(--yellow);
   font-size: calc(var(--ui) * 1);
-}
-#coach.inpop {
-  z-index: 33;
-}
-#coach.inpop .c-btns {
-  display: none;
 }
 #coach.sbx .c-back {
   display: none;
@@ -573,7 +544,6 @@
 /* pointer coach */
 #ptr {
   position: absolute;
-  z-index: 34;
   width: calc(var(--ui) * 3);
   height: calc(var(--ui) * 3);
   margin: calc(var(--ui) * -0.4) 0 0 calc(var(--ui) * -0.9);
@@ -607,7 +577,7 @@
 }
 #ptr.g-hold .ring {
   animation: phold 1.8s linear infinite;
-  border-color: var(--green);
+  border-color: var(--ok);
 }
 #ptr.g-hold svg {
   animation: ppress 1.8s ease-in-out infinite;
@@ -704,7 +674,6 @@
 /* title card */
 #titleCard {
   position: absolute;
-  z-index: 11;
   pointer-events: none;
   text-align: center;
   opacity: 0;
@@ -743,7 +712,10 @@
 #ffwd {
   top: calc(var(--ui) * 4.2) !important;
 }
-#coach.cmp .c-text,
+#coach.cmp .c-text {
+  flex: 0 1 auto;
+  overflow-y: auto; /* the buttons under a long line stay */
+}
 #coach.cmp .c-obj,
 #coach.cmp .c-foot,
 #coach.cmp .c-btns {
@@ -793,12 +765,122 @@
   min-height: var(--hit, 40px);
   padding: 2px 10px;
   border-radius: 999px;
-  border: 1.5px solid var(--cyan);
+  border: 1.5px solid var(--info);
   background: transparent;
-  color: var(--cyan);
+  color: var(--info);
   font: 800 calc(var(--ui) * 0.78)/1 var(--body);
   cursor: pointer;
 }
 #coach .c-obj-i[hidden] {
   display: none;
+}
+
+#coach {
+  z-index: var(--z-coach);
+}
+.nextbtn {
+  z-index: var(--z-hud);
+}
+#ptr {
+  z-index: var(--z-hand);
+}
+[data-beat='ask'] #ptr {
+  z-index: calc(var(--z-ask) + 1);
+}
+#ffwd,
+#titleCard {
+  z-index: var(--z-note);
+}
+#coach.free .c-btns {
+  display: none;
+}
+
+/* spotlight: ui/dock.js gives the ellipse around the subject, the look is here */
+#spot {
+  --rx: 300px;
+  --ry: 200px;
+  --cx: 50%;
+  --cy: 50%;
+  --spot-soft: 82%;
+  background: radial-gradient(
+    ellipse var(--rx) var(--ry) at var(--cx) var(--cy),
+    rgba(var(--ink), 0) 0 80%,
+    var(--spot-edge) 80.6% 81.2%,
+    var(--spot) var(--spot-soft)
+  );
+}
+[data-level='easy'] #spot {
+  --spot: rgba(var(--ink), 0.72);
+}
+[data-level='hard'] #spot {
+  --spot: rgba(var(--ink), 0.55);
+}
+[data-beat='do'] #spot,
+[data-beat='reward'] #spot {
+  --spot-edge: transparent;
+  --spot-soft: 110%;
+  --spot: rgba(var(--ink), 0.3);
+}
+[data-beat='do'][data-level='hard'] #spot,
+[data-beat='reward'][data-level='hard'] #spot {
+  --spot: rgba(var(--ink), 0.18);
+}
+/* hint, levels 2 and 3: everything but the next target steps back as in the dialogue */
+#app[data-focus='hint'] #spot {
+  --spot-edge: rgba(185, 198, 255, 0.55);
+  --spot-soft: 82%;
+  --spot: rgba(var(--ink), 0.66);
+}
+
+/* ---- v7: the Hint button shows which level comes next; the sequence of level 3 has a labelled button */
+.c-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.dots3 {
+  display: inline-flex;
+  gap: 3px;
+}
+.dots3 b {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--act);
+}
+.c-hint[data-n='1'] .dots3 b:nth-child(-n + 1),
+.c-hint[data-n='2'] .dots3 b:nth-child(-n + 2),
+.c-hint[data-n='3'] .dots3 b {
+  background: var(--act);
+}
+#coach .c-more.lbl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: var(--hit, 40px);
+  padding: 0 calc(var(--ui) * 0.7);
+  background: var(--act);
+  border-color: var(--act);
+  color: var(--navy0);
+}
+#coach .c-more.lbl.hidden {
+  display: none;
+}
+#coach .c-more.lbl::before {
+  content: attr(data-l);
+  font: 900 calc(var(--ui) * 0.8) / 1 var(--body);
+}
+#coach .c-more.lbl svg {
+  stroke: var(--navy0);
+}
+.pulse1 {
+  animation: nudge 0.8s ease-in-out 4;
+}
+
+/* a hint is what the learner asked for: larger and white */
+#coach.cmp.hinting .c-text {
+  font-size: calc(var(--ui) * 1.02);
+  color: #fff;
 }

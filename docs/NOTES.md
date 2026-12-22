@@ -19,9 +19,9 @@ what moved where).
 | `site/js/data/` | chapters, `steps/<chapter>.js`, free-build tasks and faults — data only |
 | `site/js/strings/`, `i18n.js` | every string in kk / ru / en by area; lookup (`t(key)` logs `missing i18n key` as a console error) |
 | `site/js/actions/` | one file per action type, `base.js`, `effects.js` (end states used by `applyUpTo`), `index.js` (registry) |
-| `site/js/engine/` | one class in parts: base, levels, save, talk, flow, markers, tools, input, sandbox, inspect, modes |
+| `site/js/engine/` | one class in parts: base, levels, save, talk, flow, markers, tools, input, sandbox, inspect, hints, modes |
 | `site/js/camera/` | authored directions, subject, pose, when to move, view |
-| `site/js/ui/` | one class in parts: base, zones, menu, progress, dock, toolbar, tray, panels, popups |
+| `site/js/ui/` | one class in parts: base, zones, layers, menu, progress, dock, toolbar, tray, panels, ask, popups |
 | `site/js/world/`, `world/models/` | one class in parts: base, boards, pack, frame, bench, joints, wires, state; shapes and materials |
 | `site/js/layout.js` | fluid UI scale, zone layout, free rect (pure functions) |
 | `site/js/scene.js`, `fx.js`, `overlay.js`, `viewcube.js` | renderer and lights, effects, HTML markers, view cube |
@@ -29,14 +29,14 @@ what moved where).
 | `site/js/quiz.js`, `handbook.js`, `safety_art.js`, `diagrams.js` | questions, handbook, safety rules, diagrams |
 | `site/js/main.js` | boot (loading screen, WebGL check, pack fetch, `claude.hot` snapshot), `window.__sim` debug API |
 | `site/audio/manifest.json` | recorded voice clips, `"key|lang|level"` or `"key|lang"` → file in `site/audio/` (empty = text only) |
-| `tools/` | `serve`, `build-standalone`, `check`, `snap` + `snap-diff`, `dump-strings`, `keys-audit`, `safari-check`, `export-voice-script`, `measure-audio`, `zip`; small helpers `peek`, `shot`, `allsteps`; `lib/` shared code; `lead_*.mjs` review scripts of the lead (paths of the build machine) |
-| `tests/` | 22 areas, `run.mjs`, `MAP.md` (what to run after which change) |
+| `tools/` | `serve`, `build-standalone`, `check`, `snap` + `snap-diff`, `compare-v6` (camera and labels against an older build), `dump-strings`, `keys-audit`, `safari-check`, `export-voice-script`, `measure-audio`, `zip`; small helpers `peek`, `shot`, `allsteps`; `lib/` shared code; `lead_*.mjs` review scripts of the lead (paths of the build machine) |
+| `tests/` | 27 areas, `lib.mjs` and `reach.mjs` (shared), `run.mjs`, `MAP.md` (what to run after which change) |
 
 ## Run and test
 
 ```
 npm install && npm run dev      # http://localhost:8765/site/index.html   ?lang= ?level= ?step=<id> ?debug=1
-                                # (?test=1 = paused render loop + no listen-first wait, used by tests; &listen=1 keeps the wait)
+                                # (?test=1 = paused render loop, used by tests)
 npm run check                   # after every change
 npm run test:<area>             # areas: tests/MAP.md
 npm test                        # everything
@@ -618,6 +618,62 @@ byte before and after Prettier.
 - 24 old texts that a later strings file replaced were dropped, and so was the unused method `reframe()`.
 - Baseline pictures are not in the archive (size): make them once on a new machine, see `docs/DEV_RU.md`.
 - Safari itself was not run, as before: only the static check.
+
+## v7 — the shell around the game (client, after playing the deployed version)
+
+Spec: `docs/history/CHANGES_v7.md`, log: `docs/history/V7_LOG.md`. Steps, mechanics, lesson texts and camera angles are unchanged.
+
+**What changed**
+- **Layers**: one list of windows (`ui/layers.js`), one z-order (`--z-*`), one scrim directly under the top window, everything
+  below it `inert`. The pause menu is above everything of the game. The first Escape closes help / handbook / chapters /
+  Inspect, the next one pauses. Delayed ends of actions wait during a pause (`gtimeout`).
+- **Question** = one window (`ui/ask.js`): coach and verdict, question, answers, explanation, «Понял». Focus on the button.
+- **Keys**: one map in `engine/input.js`, shown in the help window.
+- **Coach's lines** can be skipped at once by everyone; the reading-time bar and «first listening» are gone.
+- **Languages**: a row of three large buttons in the main menu.
+- **Colours**: meaning, surfaces, scrim, spotlight and «switched off» are variables in `css/base.css`; 3D highlights use `MEANS`.
+- **Hints**: three levels built from each action's data (`engine/hints.js`, `hintPlan()`, `strings/hints.js`).
+
+**What was unified for the colours**: background of the top bar (was none); scrims of question/help 0.42, settings 0.55, pause and
+handbook 0.62 → one 0.72; the stage was additionally greyed during a pause → no longer; spotlight: circle with 0.62 / 0.32 /
+0.18 → ellipse with an edge, one strength per level; switched-off controls 0.28 / 0.3 / 0.35 / 0.45 / own colours → 0.4;
+panels 0.78 and 0.86 → 0.92 and 0.93, windows 0.97; the coach's «concerned» frame orange → red; dark edge of rings and labels
+0.35–0.6 → 0.85; highlights on the model take the four meanings from one place.
+
+**Other defects of the same kinds, found by the new tests and fixed**
+1. Main menu: language pills, sound and handbook in the top bar lay under the menu and did not react.
+2. Phone: the chapter button lay under the language and the sound; chapters could hardly be opened.
+3. A long coach line pushed «Назад / Подсказка / ?» off the lower edge; on a phone it covered the list of free build.
+4. Phone on its side: the ▲ ▼ buttons of the temperature dial stood outside the screen.
+5. A line skipped very fast after re-entering a step left the screen in the dialogue layout, without tools.
+6. The opening dialogue of a step that begins with a question or a safety card lay behind that window.
+7. Easy level, «one data packet»: the first question could come without its right answer.
+8. Arrow keys on the focused temperature knob also changed the step.
+9. Actions that end with a delay ended during a pause; a joint let go during a pause was judged then.
+10. Handbook opened during play + pause: closing the pause started the clock under the open handbook.
+11. Three wrong answers in a row: two explanations with the same text one after the other; now one.
+12. Free build: the tool of the last task stayed in the hand in the list; Back / Hint / ? were shown there without a step.
+13. The «step done» message lay on the title of the next step.
+14. Free build after a guided build still showed the objective of the last guided step.
+15. Phone, Inspect: the card of a part covered the Home button of the view cube.
+
+**Framing and labels (review of v7).** The room of the task card is measured without the coach's button row and without the
+surplus of a hint: with them the camera rect shrank by up to 86 px, the model by up to 23 %, and labels that then touched a ring
+were hidden (`fitMarkers`). `tools/compare-v6.mjs` compares camera, labels, rings and ghosts with the v6 build by numbers.
+
+**Readings chosen**
+- §3 asks that Escape pauses in every state, §5 that it first closes help, handbook, chapters, Inspect. §5 was followed.
+- While paused, Space also presses the focused button (checkboxes of the pause menu need it) and arrows move its sliders.
+- Hint 2 on a part that can go in several ways shows the right one with its reason; hint 1 only says what to compare.
+- With two answers, «one wrong answer less» leaves only the right one.
+
+**Not done / limits**
+- Noticed, not touched (questions): an idea has two questions; when a step is replayed and both were asked, the follow-up after a
+  mistake may be the same question again. Same in v6.
+- Noticed, not touched (camera): on a phone, Inspect opened from the main menu starts too close; the Home button frames it. Same in v6.
+- Safari was not run (static check only); `inert` needs Safari 15.5, below that the scrim alone stops clicks.
+- Kazakh hint texts were written without a native reader; please have them read.
+- Hints are not read aloud: they contain changing values, so there is no recorded clip for them.
 
 ## Assumptions a domain expert must check (all in `site/js/config.js` unless noted)
 

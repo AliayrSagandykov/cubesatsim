@@ -52,10 +52,10 @@
   transform: translate(-50%, 0);
 }
 #toast.bad {
-  border-color: var(--red);
+  border-color: var(--no);
 }
 #toast.good {
-  border-color: var(--green);
+  border-color: var(--ok);
 }
 #toast.warn {
   border-color: var(--yellow);
@@ -66,11 +66,9 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: rgba(5, 9, 40, 0.55);
   display: grid;
   place-items: center;
   padding: 16px;
-  z-index: 40;
 }
 #modal .panel {
   width: min(440px, 100%);
@@ -112,16 +110,8 @@
     top: calc(var(--top) + 58px);
   } /* below the progress header */
 }
-#shield {
-  position: absolute;
-  z-index: 7;
-  background: rgba(5, 9, 40, 0.42);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-}
 #askPop,
 #helpPop {
-  z-index: 32;
   box-sizing: border-box;
   padding: calc(var(--ui) * 1) calc(var(--ui) * 1.1);
 }
@@ -199,28 +189,12 @@
   align-self: center;
   min-width: calc(var(--ui) * 10);
 }
-.sf-card.locked .sf-ok {
-  opacity: 0.45;
-}
 
 /* ---- v5: handbook ---- */
-#hbBack {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 60;
-  background: rgba(5, 9, 40, 0.62);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-}
-#hbBack.hidden,
 #hbPop.hidden {
   display: none;
 }
 #hbPop {
-  z-index: 61;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -390,4 +364,197 @@
 }
 #hbPop .btn {
   min-height: var(--hit, 40px);
+}
+
+/* ---- v7: the shared scrim: directly below the top window, whatever that is */
+#shield {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(var(--scrim-blur));
+  backdrop-filter: blur(var(--scrim-blur));
+  z-index: calc(var(--z-window) - 1);
+}
+[data-top='ask'] #shield {
+  top: var(--topH, 52px) !important; /* the top bar stays in reach: pause, language, handbook */
+  z-index: calc(var(--z-ask) - 1);
+}
+[data-top='pause'] #shield {
+  z-index: calc(var(--z-menu) - 1);
+}
+[data-top='modal'] #shield,
+[data-top='handbook'] #shield {
+  z-index: calc(var(--z-dialog) - 1);
+}
+#toast,
+#infoPop {
+  z-index: var(--z-note);
+}
+#askPop {
+  z-index: var(--z-ask);
+}
+#helpPop,
+#hbPop {
+  z-index: var(--z-window);
+}
+#modal,
+[data-hb='over'] #hbPop {
+  z-index: var(--z-dialog);
+}
+
+/* ---- v7: one window for a question: coach + verdict, question, answers, explanation, the yellow button */
+#askPop:focus {
+  outline: none;
+}
+#askBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--ui) * 0.7);
+  height: 100%;
+  min-height: 0;
+}
+#askPop .ak-top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ui) * 0.8);
+  flex: none;
+}
+#askPop .ak-face {
+  flex: none;
+  width: calc(var(--ui) * 3.6);
+  height: calc(var(--ui) * 3.6);
+}
+#askPop .ak-face svg {
+  width: 100%;
+  height: 100%;
+}
+#askPop .ak-say {
+  margin: 0;
+  font: 700 calc(var(--ui) * 1)/1.35 var(--body);
+  color: var(--muted);
+}
+#askPop.miss .ak-say {
+  color: #fff;
+}
+#askPop .ak-mid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 3px; /* room for the focus ring */
+}
+#askPop .ak-why {
+  margin: calc(var(--ui) * 0.7) 0 0;
+  padding: calc(var(--ui) * 0.6) calc(var(--ui) * 0.8);
+  border-left: 4px solid var(--no);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255, 75, 75, 0.12);
+  font: 400 calc(var(--ui) * 1.05)/1.45 var(--body);
+}
+#askPop .ak-foot {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+#askPop .ak-foot[hidden],
+#askPop .ak-why[hidden] {
+  display: none;
+}
+#askPop .ak-ok {
+  min-width: calc(var(--ui) * 12);
+}
+#askPop .qz-btn.bad {
+  border-color: var(--no);
+  color: #fff;
+}
+#askPop.row .qz-a {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+.sf-card .sf-x {
+  margin: 0;
+  text-align: center;
+  font: 400 calc(var(--ui) * 1.05)/1.45 var(--body);
+}
+#helpPop {
+  display: flex;
+  flex-direction: column;
+}
+#helpPop .hp-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+#helpPop .hp-top,
+#helpPop .btnrow {
+  flex: none;
+}
+
+/* windows that stop the game: the same solid surface on every scene */
+#askPop,
+#helpPop,
+#hbPop,
+#rail,
+#modal .panel,
+#pauseOv .panel {
+  background: var(--window);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+#askPop .ak-hint {
+  margin-right: auto;
+  min-height: var(--hit, 40px);
+  padding: 0 calc(var(--ui) * 0.9);
+  border-radius: 10px;
+  border: 1.5px solid var(--line2);
+  background: transparent;
+  color: #fff;
+  font: 900 calc(var(--ui) * 0.8) var(--body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#askPop [hidden] {
+  display: none;
+}
+#askPop .qz-btn.right {
+  border-color: var(--ok);
+  background: rgba(62, 220, 129, 0.16);
+}
+
+/* the key table of the help window */
+.keys dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  align-items: center;
+  margin: 6px 0 2px;
+  font: 400 calc(var(--ui) * 0.92) / 1.35 var(--body);
+}
+.keys dd {
+  margin: 0;
+}
+.keys kbd {
+  display: inline-block;
+  min-width: 1.9em;
+  padding: 2px 6px;
+  border: 1.5px solid var(--line2);
+  border-radius: 6px;
+  background: rgba(10, 18, 80, 0.5);
+  font: 900 calc(var(--ui) * 0.8) / 1.4 var(--body);
+  text-align: center;
+}
+
+/* the card of a part in Inspect stays clear of the view cube and its Home button */
+#infoPop {
+  max-height: calc(100% - var(--infoT, 64px) - 16px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  #infoPop {
+    top: var(--infoT, 64px);
+  }
 }

@@ -13,7 +13,6 @@
   justify-content: space-between;
   padding: 10px 18px 0;
   pointer-events: none;
-  z-index: 6;
 }
 .tl {
   display: flex;
@@ -81,7 +80,6 @@
   overflow: auto;
   padding: 14px 10px 12px;
   scrollbar-width: thin;
-  z-index: 26;
   display: none;
 }
 #rail.open {
@@ -147,7 +145,7 @@
   background: rgba(185, 198, 255, 0.28);
 }
 .ch .dots i.done {
-  background: var(--green);
+  background: var(--ok);
 }
 .ch .dots i.cur {
   background: var(--yellow);
@@ -176,7 +174,7 @@
   color: #fff;
 }
 .steps button:disabled {
-  opacity: 0.45;
+  opacity: var(--off);
   cursor: default;
 }
 .steps button.cur {
@@ -191,8 +189,8 @@
   border: 1.5px solid var(--muted);
 }
 .steps .done .smk {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--ok);
+  border-color: var(--ok);
 }
 .steps .cur .smk {
   background: var(--yellow);
@@ -218,7 +216,6 @@
     right: 8px;
     width: auto;
     top: var(--top);
-    z-index: 15;
     background: var(--panel2);
   }
   #rail:not(.open) {
@@ -233,7 +230,6 @@
   align-items: flex-start;
   gap: 5px;
   border: 0;
-  background: rgba(10, 18, 80, 0.55);
   border: 1.5px solid var(--line2);
   border-radius: 10px;
   padding: 6px 10px 7px;
@@ -270,7 +266,7 @@
   position: relative;
 }
 #progress .pg-bar i.done {
-  background: var(--green);
+  background: var(--ok);
 }
 #progress .pg-bar i b {
   position: absolute;
@@ -339,7 +335,6 @@
 #topbar {
   padding: calc(var(--ui) * 0.45) calc(var(--ui) * 0.8) 0;
   box-sizing: border-box;
-  z-index: 12;
   align-items: center;
 }
 #topbar .tl {
@@ -410,4 +405,59 @@
 } /* phone: satellite widget only — the chapter name was cut off by the language switch */
 [data-vc='phone'] #progress {
   padding: calc(var(--ui) * 0.25) calc(var(--ui) * 0.5);
+}
+
+#topbar {
+  z-index: var(--z-hud);
+}
+/* the main menu keeps the language, the sound and the handbook within reach */
+[data-top='menu'] #topbar {
+  z-index: calc(var(--z-menu) + 1);
+}
+[data-mode='menu'] .brand {
+  display: none;
+}
+[data-mode='menu'] .topright {
+  margin-left: auto;
+}
+#rail {
+  z-index: var(--z-window);
+}
+
+/* phone: the chapter button has its own place; it used to lie under the language and the sound */
+[data-vc='phone'] #topbar {
+  padding: calc(var(--ui) * 0.45) 6px 0;
+}
+[data-vc='phone'] #progress {
+  width: var(--hit, 44px);
+  min-width: 0;
+  margin: 0;
+  justify-content: center;
+}
+[data-vc='phone'] .topright {
+  gap: 3px;
+  right: 6px;
+}
+[data-vc='phone'] .langs {
+  padding: 0;
+}
+@media (max-width: 385px) {
+  [data-mode='guided'] #btnSound {
+    display: none; /* no room: the sound is in the pause menu */
+  }
+}
+
+/* the bar has its own surface on every scene */
+#topbar {
+  background: var(--bar);
+  border-bottom: 1.5px solid var(--line2);
+  align-items: center;
+  padding-bottom: calc(var(--ui) * 0.2);
+}
+[data-mode='menu'] #topbar {
+  background: none;
+  border-color: transparent;
+}
+#progress {
+  background: none;
 }

@@ -308,6 +308,36 @@ export class Place extends Action {
       else this.showFootprints();
     }
   }
+  hintPlan() {
+    const i = this.sel ?? this.d.items.findIndex((_, k) => !this.placed.has(k));
+    const it = this.d.items[i];
+    if (!it) return null;
+    const v = { x: this.partName(it.part), ...this.left() };
+    if (it.options?.length > 1) {
+      const k = it.options.findIndex((o) => o.ok);
+      const at = { id: 'g' + k };
+      Object.assign(v, {
+        o: t(it.options[k].label),
+        r: it.q
+          ? t('coach.r.' + it.q)
+              .split('|')
+              .join(' ')
+          : '',
+      });
+      const steps = [
+        { k: 'placeq.a', at: { tile: i } },
+        { k: 'placeq.b', at },
+        { k: 'placeq.c', at, g: 'tap' },
+      ];
+      return { key: 'placeq', v, at, g: 'tap', steps: v.r ? steps : [steps[0], steps[2]], end: 'count' };
+    }
+    const to = { id: this.d.byLabel ? 'fp' + i : 'g0' };
+    const steps = [
+      { k: 'place.a', at: { tile: i }, g: 'tap' },
+      { k: 'place.b', at: to, g: 'tap' },
+    ];
+    return { key: 'place', v, at: { tile: i, to }, g: 'drag', steps, end: 'count' };
+  }
   checklist() {
     const N = this.d.items.length;
     return [
@@ -319,12 +349,13 @@ export class Place extends Action {
     ];
   }
   hint() {
+    const first = !this.hinted;
     this.hinted = true;
     if (this.sel == null) {
       this.e.ui.nudgeTray();
       const i = this.d.items.findIndex((_, k) => !this.placed.has(k));
       if (i >= 0) this.select(i);
-    } else if (!this.locked) this.showOptions(this.sel);
+    } else if (first && !this.locked && !this.d.items[this.sel].options) this.showOptions(this.sel); // hard: a clear outline
     return super.hint();
   }
   dispose() {

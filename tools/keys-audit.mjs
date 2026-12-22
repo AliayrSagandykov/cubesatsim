@@ -96,6 +96,18 @@ for (const k of ['structure', 'power', 'brain', 'radio', 'sensors']) {
   need.add('blk.' + k + '.s');
 }
 for (const lv of ['easy', 'medium', 'hard']) for (const suf of ['', '.g', '.d']) need.add('lvl.' + lv + suf);
+// v7: the language row, the key table and every line a hint plan can ask for
+for (const l of ['kk', 'ru', 'en']) need.add('ui.lang.' + l);
+for (const k of ['esc', 'go', 'num', 'hint', 'help', 'card', 'step', 'flip']) need.add('ui.keys.' + k);
+for (const id of [...Object.keys(IDEAS), 'flight', 'predict']) need.add('hint.idea.' + id);
+for (const f of listFiles(path.join(root, 'actions'), ['.js'])) {
+  const src = fs.readFileSync(f, 'utf8');
+  for (const m of src.matchAll(/\bk: '([a-z]+\.[a-d0-9])'/g)) need.add('hint.' + m[1]);
+  for (const m of src.matchAll(/\{\s*key: '([a-z]+)'/g))
+    for (const n of m[1] === 'skipping' ? [''] : ['.1', '.2']) need.add('hint.' + m[1] + n);
+}
+for (const k of ['tap', 'plug', 'tug', 'align', 'find', 'twist', 'tin'])
+  for (const n of ['1', '2', 'a', 'b']) need.add(`hint.${k}.${n}`);
 const miss = [...need].filter((k) => !(k in STR)).sort();
 const bad = Object.entries(STR)
   .filter(([k, v]) => !Array.isArray(v) || v.length !== 3 || v.some((x) => typeof x !== 'string' || !x))

@@ -1,4 +1,4 @@
-// UI, part 7: the tray with parts — tiles, pages, dragging a part out, turning it over.
+// UI, part 8: the tray with parts — tiles, pages, dragging a part out, turning it over.
 // Styles: css/toolbar.css.
 // Must not know whether a part fits: it only reports the drop to the action (actions/place.js).
 import { t } from '../i18n.js';
@@ -84,7 +84,7 @@ export class UITray extends UIToolbar {
             this._dragging = true;
             ghost = h('div', 'part', b.innerHTML);
             ghost.style.cssText =
-              'position:fixed;pointer-events:none;z-index:40;opacity:.9;transform:translate(-50%,-50%)';
+              'position:fixed;pointer-events:none;z-index:var(--z-drag);opacity:.9;transform:translate(-50%,-50%)';
             document.body.appendChild(ghost);
           }
           if (ghost) {
@@ -98,6 +98,7 @@ export class UITray extends UIToolbar {
           window.removeEventListener('pointermove', mv);
           window.removeEventListener('pointerup', up);
           window.removeEventListener('pointercancel', up);
+          if (this.top || !b.isConnected) return ghost?.remove(); // a window opened (or the step changed) during the drag
           if (ghost) {
             ghost.remove();
             const r = $('#gl').getBoundingClientRect();
@@ -123,6 +124,15 @@ export class UITray extends UIToolbar {
     }
     this.layout();
     this.applyTrayPage();
+  }
+  // the tile of a part; turns the tray to its page
+  trayTile(i) {
+    const b = document.querySelectorAll('#tray .part')[i];
+    if (b?.hidden) {
+      this.trayPage = Math.floor(i / Math.max(1, this.L?.tray?.perPage || 1));
+      this.applyTrayPage();
+    }
+    return b || null;
   }
   applyTrayPage() {
     const tr = $('#tray');

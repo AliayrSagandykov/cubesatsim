@@ -18,11 +18,13 @@
 //     active, the step pose otherwise.
 // Files: cameras.js (all numbers and authored directions) → base.js (state) → subject.js (what) → pose.js (where) →
 // index.js (when); view.js is the other half: view offset, flights and orbit limits of the three.js camera.
+import { MEANS } from '../config.js';
 import * as THREE from 'three';
 import { STEPS } from '../data/index.js';
 import { FIXED, CAM_FILL, CAM_ACT, CAM_DETAIL } from './cameras.js';
 import { visBox } from './subject.js';
 import { CameraPose } from './pose.js';
+import { gtimeout, gclear } from '../clock.js';
 
 const ASK_TYPES = new Set(['check', 'predict', 'flightquiz', 'safety']); // questions keep the pose of the action before them
 
@@ -34,7 +36,7 @@ export class CameraDirector extends CameraPose {
     this.actionBox = null;
     this.detailBox = null;
     this.camKey = null;
-    clearTimeout(this._detailT);
+    gclear(this._detailT);
   }
   // entering step `s` (its actions `defs`, the first `action` of them already done): take the authored direction
   stepEnter(s, defs, action) {
@@ -178,11 +180,11 @@ export class CameraDirector extends CameraPose {
     this.detailBox = box;
     this.focusBox = box;
     this.camApply(pose, 0.8);
-    clearTimeout(this._detailT);
-    if (holdS > 0) this._detailT = setTimeout(() => this.camBack(), holdS * 1000);
+    gclear(this._detailT);
+    if (holdS > 0) this._detailT = gtimeout(() => this.camBack(), holdS * 1000);
   }
   camBack() {
-    clearTimeout(this._detailT);
+    gclear(this._detailT);
     if (!this.detailBox || this.stage.userMoved || this.stage.dragging) return;
     this.detailBox = null;
     if (this.basePose) {
@@ -198,8 +200,8 @@ export class CameraDirector extends CameraPose {
     const box = visBox(o, new THREE.Box3());
     if (box.isEmpty()) return;
     this.camDetail(box, 2.4);
-    const off = this.fx.highlight([id], 0x5bcbff);
-    setTimeout(off, 2200);
+    const off = this.fx.highlight([id], MEANS.info);
+    gtimeout(off, 2200);
   }
 
   // ---- Home and the view cube
@@ -232,7 +234,7 @@ export class CameraDirector extends CameraPose {
     st.fit = fit0;
     this.detailBox = null;
     this.focusBox = box;
-    clearTimeout(this._detailT); // always the whole box, never zoomed (Home goes back to the action pose with its zoom)
+    gclear(this._detailT); // always the whole box, never zoomed (Home goes back to the action pose with its zoom)
     this.camApply(pose, this.test ? 0 : 0.8);
     this.stage.userMoved = true;
     this.camKey = 'view';

@@ -45,6 +45,14 @@ export class Strip extends Action {
     if (this.doneSet.size === this.d.wires.length) this.later(() => this.done(), 400);
     return true;
   }
+  hintPlan() {
+    const at = { id: this.d.wires.findIndex((_, k) => !this.doneSet.has(k)) };
+    const steps = [
+      { k: 'strip.a', at },
+      { k: 'strip.b', at, g: 'tap' },
+    ];
+    return { key: 'strip', v: this.left(), tool: 'stripper', at, g: 'tap', steps, end: 'count' };
+  }
   checklist() {
     const N = this.d.wires.length;
     return [

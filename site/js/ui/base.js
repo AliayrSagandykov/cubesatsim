@@ -51,7 +51,8 @@ export class UIBase {
     $('#card').classList.add('gone');
     $('#stage').insertBefore(h('div', null), $('#labels')).id = 'spot';
     add('<div id="shield" class="hidden"></div>');
-    add('<section id="askPop" class="panel hidden" role="dialog" aria-modal="true"><div id="askBody"></div></section>');
+    add('<section id="askPop" class="panel hidden" role="dialog" aria-modal="true"></section>');
+    this.buildAsk();
     add('<section id="helpPop" class="panel hidden" role="dialog" aria-modal="true"></section>');
     add(
       '<div id="titleCard" class="hidden" aria-hidden="true"><div class="tc-e"></div><div class="tc-rule"></div><div class="tc-t"></div></div>',
@@ -75,7 +76,6 @@ export class UIBase {
       this.e.audio.click();
       this.helpPop(true);
     };
-    $('#shield').onclick = () => this.helpPop(false);
     window.addEventListener('resize', () => this.layout(true));
     window.visualViewport?.addEventListener('resize', () => this.layout(true));
     // v5 handbook: top-bar book button, "?" pop-up, pause menu, tools step, pill link, tool long-press / right-click / "i"
@@ -94,6 +94,7 @@ export class UIBase {
     };
     window.addEventListener('resize', () => this.hb.place());
     this.vc = new ViewCube(this.e);
+    this.watchFocus();
     const tb = $('#toolbar');
     tb.innerHTML = '';
     TOOLS.forEach((id, i) => {
@@ -141,7 +142,8 @@ export class UIBase {
   applyLang() {
     const cb = this.e.coach.el;
     cb.querySelector('.c-back').textContent = t('ui.back');
-    cb.querySelector('.c-hint').textContent = t('ui.hint');
+    document.querySelectorAll('.c-hint span').forEach((x) => (x.textContent = t('ui.hint')));
+    this.hintDots();
     cb.querySelector('.c-help').setAttribute('aria-label', t('ui.more'));
     document.querySelectorAll('[data-i]').forEach((el) => {
       el.textContent = t(el.dataset.i);
@@ -179,8 +181,9 @@ export class UIBase {
       $('#titleCard').className = 'hidden';
       this.hidePointer?.();
     }
-    if (!g) $('#rail').classList.remove('open');
+    if (!g) this.toggleDrawer(false);
     this.e.coach.show(!m);
     this.layout(true);
+    this.syncLayers();
   }
 }

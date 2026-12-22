@@ -1,5 +1,5 @@
 // Engine, part 1: the fields every other part uses (stage, world, UI, audio, coach, camera, state) and small helpers for
-// numbers and reading time. Must not contain game rules.
+// numbers. Must not contain game rules.
 // Everything here is set once in the constructor; the other parts only add methods.
 import * as THREE from 'three';
 import { setLevelSource } from '../actions/hold-solder.js';
@@ -53,7 +53,6 @@ export class EngineBase {
       fluxSaid: false,
       introSaid: false,
       guided: newGuided(),
-      heard: {},
       sandbox: { done: [], faults: {}, started: false, introSaid: false, level: 'medium' },
     };
   }
@@ -72,11 +71,6 @@ export class EngineBase {
   }
   fmtInt(n) {
     return String(Math.round(n));
-  }
-  listenTime(text) {
-    if (this.test && !this.listenTest) return 0;
-    const L = CONFIG.listen;
-    return Math.max(L.min, Math.min(L.max, String(text || '').length / L.charsPerSec));
   }
   edgeCache(geo) {
     this._edges ||= new WeakMap();

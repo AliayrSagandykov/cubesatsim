@@ -43,6 +43,7 @@ export class UIZones extends UIBase {
       document.documentElement.style.setProperty('--ui', L.u + 'px');
       app.dataset.vc = L.cls;
       app.dataset.beat = beat;
+      app.dataset.level = e.level;
       const sv = (k, v) => app.style.setProperty(k, Math.round(v) + 'px');
       const hitMin = st.touch ? 44 : 40;
       sv('--ts', Math.max(hitMin, L.u * 3.2));
@@ -53,6 +54,7 @@ export class UIZones extends UIBase {
       const coach = e.coach.el;
       coach.classList.toggle('vn', st.beat === 'say');
       coach.classList.toggle('cmp', st.beat !== 'say');
+      coach.classList.toggle('free', sbx); // the list of free build: no step, so no Back / Hint / ?
       coach.dataset.level = e.level;
       if (L.portrait) {
         coach.style.setProperty('--pw', L.portrait.w + 'px');
@@ -62,8 +64,14 @@ export class UIZones extends UIBase {
       if (e.mode === 'menu') coach.style.display = 'none';
       // measure the coach / panel content at the given widths, then lay out again with the real heights
       const bub = coach.querySelector('.c-bubble');
-      st.dialogH = bub ? bub.scrollHeight + 4 : 0;
-      if (bub && st.beat === 'say') st.dialogH = Math.max(st.dialogH, this.dialogReserve(bub));
+      if (st.beat !== 'say') coach.style.height = 'auto'; // the natural height, not the one of the last line
+      // The camera gets what the coach leaves free, so he is measured without the things that come and go: the buttons under
+      // his text («Понятно», «А зачем?», ▸ — when a step begins, those of the dialogue still stand in the task card) and the
+      // part of a hint that is longer than the texts of the work. The air above the box is part of the framing (as in v6).
+      const foot = coach.querySelector('.c-foot');
+      foot.style.display = 'none';
+      st.dialogH = bub ? bub.scrollHeight + 4 + 9 : 0;
+      if (bub && st.beat === 'say') st.dialogH = Math.max(st.dialogH, this.dialogReserve(bub) + 9);
       st.coachH = coach.scrollHeight;
       {
         const h0 = panelEl.style.height;
@@ -72,32 +80,49 @@ export class UIZones extends UIBase {
         panelEl.style.height = h0;
       }
       if (st.beat !== 'say') {
+        const hint = coach.classList.contains('hinting');
+        coach.classList.remove('hinting'); // its larger letters are not a reason to move the camera either
+        const reserve = this.compactReserve(bub, L);
+        const longer = hint && reserve ? Math.max(0, bub.querySelector('.c-text').offsetHeight - this._crT) : 0;
+        const air = 6 + L.u * 0.3;
         st.coachH =
-          Math.max(bub.scrollHeight, coach.querySelector('.c-face')?.offsetHeight || 0, this.compactReserve(bub, L)) +
-          4;
+          4 +
+          Math.max(
+            coach.querySelector('.c-face')?.offsetHeight || 0,
+            Math.max(bub.scrollHeight - longer, reserve) + air,
+          );
+        coach.classList.toggle('hinting', hint);
       }
+      foot.style.display = '';
+      // phone: a panel stands directly above the coach, so his line needs its room there (elsewhere it grows over the model)
+      const stacked = st.beat !== 'say' && (st.panel || sbx) && vw < 700 && vh > vw;
+      const beside = st.beat !== 'say' && L.cls === 'phone-land'; // in the column left of the model: costs no picture
+      if (stacked || beside) st.coachH = Math.max(st.coachH, this.lineReserve(bub));
       // heights only grow within a step and beat kind, so the camera does not jump from line to line
       const hk = `${e.stepIdx}|${e.mode}|${st.beat}|${vw}x${vh}`;
       if (this._hk !== hk) {
         this._hk = hk;
         this._hm = {};
       }
+      if (beat === 'ask' && this._hm.coachH) st.coachH = 0; // under a question window he keeps the room he had
       for (const k of ['dialogH', 'coachH']) st[k] = this._hm[k] = Math.max(this._hm[k] || 0, st[k] || 0); // the panel follows its content (it changes per action)
       L = computeLayout(vw, vh, st);
       this.L = L;
       const Z = L.zones;
       place(coach, Z.coach || null);
       if (e.mode === 'menu' || !Z.coach) coach.style.display = 'none';
-      // v5b: the zone keeps its reserved height (camera rect), the task card is drawn at its content height, bottom-anchored
-      if (Z.coach && st.beat !== 'say' && !coach.classList.contains('inpop')) {
-        const bubEl = coach.querySelector('.c-bubble');
+      // the zone keeps its reserved height (camera rect); the task card itself is as tall as its text and stands on the
+      // lower edge of the zone, so a long line grows upwards over the model and never pushes its buttons off the screen
+      if (Z.coach && st.beat !== 'say') {
+        const land = L.cls === 'phone-land'; // here the coach hangs above the tray: no room to grow, the text scrolls
+        const low = Z.coach.y + Z.coach.h;
         coach.style.height = 'auto';
-        const hh = Math.min(
-          Z.coach.h,
-          Math.max(coach.querySelector('.c-face')?.offsetHeight || 0, bubEl ? bubEl.scrollHeight : coach.offsetHeight),
-        );
-        coach.style.top = Math.round(Z.coach.y + Z.coach.h - hh) + 'px';
-        coach.style.height = Math.round(hh) + 'px';
+        if (!land) {
+          coach.style.top = 'auto';
+          coach.style.bottom = vh - low + 'px';
+        }
+        const top = stacked && Z.panel ? Z.panel.y + Z.panel.h : Z.top.h;
+        coach.style.maxHeight = Math.round(land ? Z.coach.h : Math.min(low - top - L.pad / 2, vh * 0.6)) + 'px';
       }
       place($('#toolbar'), e.mode === 'menu' ? null : Z.tools || null);
       place($('#tray'), this.trayN && Z.tray ? Z.tray : null);
@@ -129,59 +154,25 @@ export class UIZones extends UIBase {
         }
         if (!vis) vc.el.classList.add('hidden');
       }
-      // pop-ups live inside the free rect (they may only cover the stage)
       const F = L.free;
-      const askOn = beat === 'ask' && !!$('#askBody').firstChild;
-      const pop = (el, on, wFrac, coachTop) => {
-        if (!on) {
-          el.classList.add('hidden');
-          el.style.display = 'none';
-          return null;
-        }
-        el.classList.remove('hidden');
-        el.style.display = '';
-        const w = Math.min(F.w, Math.max(L.u * 22, F.w * wFrac), L.u * 42);
-        el.style.width = w + 'px';
-        el.style.height = 'auto';
-        el.style.maxHeight = 'none';
-        const ch = coachTop ? coachTop.h + L.pad : 0;
-        const hh = Math.min(F.h - ch, el.scrollHeight);
-        const x = F.x + (F.w - w) / 2;
-        const y = F.y + Math.max(0, (F.h - hh - ch) / 2) + ch;
-        Object.assign(el.style, {
-          position: 'absolute',
-          left: x + 'px',
-          top: y + 'px',
-          height: hh + 'px',
-          overflow: 'auto',
-          transform: 'none',
-        });
-        return rect(x, y, w, hh);
-      };
+      const askOn = beat === 'ask' && !!$('#askQ').firstChild;
+      // pop-ups may use the whole window below the top bar: the shared scrim covers the rest of the game meanwhile
+      const A = rect(L.pad, Z.top.h + L.pad, vw - 2 * L.pad, vh - Z.top.h - 2 * L.pad);
+      const ask = $('#askPop'),
+        help = $('#helpPop');
+      ask.classList.toggle('hidden', !askOn);
       if (askOn) {
-        // the coach moves into the pop-up header (bust + his line), the question below
-        const w = Math.min(F.w, Math.max(L.u * 22, F.w * 0.6), L.u * 42);
-        coach.style.width = w + 'px';
-        coach.style.height = 'auto';
-        const chh = Math.min(F.h * 0.4, coach.scrollHeight);
-        const cz = rect(F.x + (F.w - w) / 2, F.y, w, chh);
-        const r = pop($('#askPop'), true, 0.6, cz);
-        const top = Math.max(F.y, r.y - chh - L.pad / 2);
-        place(coach, rect(cz.x, top, w, chh));
-        coach.classList.add('inpop');
-        Z.coach = rect(cz.x, top, w, chh);
-        Z.ask = r;
-      } else {
-        pop($('#askPop'), false);
-        coach.classList.remove('inpop');
+        Z.ask = this.fitPop(ask, A, L.u);
+        // the coach speaks inside the pop-up; his own bubble (still measured for the camera) is away
+        coach.style.display = 'none';
+        delete Z.coach;
       }
-      const helpOn = !$('#helpPop').classList.contains('hidden') && e.mode !== 'menu';
-      if (helpOn) {
-        Z.help = pop($('#helpPop'), true, 0.7);
-        $('#helpPop').style.zIndex = 31;
-      } else pop($('#helpPop'), false);
-      place($('#shield'), helpOn || askOn ? rect(0, Z.top.h, vw, vh - Z.top.h) : null);
-      $('#shield').classList.toggle('hidden', !(helpOn || askOn));
+      if (e.mode === 'menu') help.classList.add('hidden');
+      if (!help.classList.contains('hidden')) Z.help = this.fitPop(help, A, L.u);
+      $('#shield').style.top = '0px';
+      app.style.setProperty('--topH', Z.top.h + 'px');
+      app.style.setProperty('--infoT', (Z.cube ? Z.cube.y + Z.cube.h : Z.top.h) + L.pad + 'px'); // the part card of Inspect
+      this.syncLayers();
       // free rect → camera; the spotlight follows the focus
       // v5: the camera's rect is the part of the stage that stays free in BOTH the dialogue (say) and the work (do)
       // layout of this step, so advancing the dialogue never shifts or re-zooms the picture
@@ -220,7 +211,8 @@ export class UIZones extends UIBase {
       const f0 = e.stage.free,
         k0 = e.stage.fit;
       const same = (a, b) => a && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h;
-      const changed = !same(f0, FF) || !same(k0, CF);
+      // under a question the picture stays as it is (it is dimmed); only a new window size is taken over
+      const changed = (!same(f0, FF) || !same(k0, CF)) && (!askOn || force || !f0 || this._lastVP !== `${vw}x${vh}`);
       if (changed) e.stage.setFree(FF, CF, !!f0 && !force && !e._inGoto && this._lastVP === `${vw}x${vh}`);
       this._lastVP = `${vw}x${vh}`;
       if ((force || changed) && !e._inGoto) e.cam.onFreeChange(force);
@@ -238,6 +230,10 @@ export class UIZones extends UIBase {
         this._panelPass = false;
       }
     }
+  }
+  // the coach asks about the part in hand: another text, the heights start anew
+  newHeights() {
+    this._hk = null;
   }
   // v5: height of the dialogue box for the longest line of this step's opening, measured at the current width
   dialogReserve(bub) {
@@ -287,7 +283,20 @@ export class UIZones extends UIBase {
     const v = Math.max(0, bub.scrollHeight - te.scrollHeight + mh + skipH);
     this._crK = key;
     this._crV = v;
+    this._crT = mh;
     return v;
+  }
+  // height of the compact coach with the line he is saying now
+  lineReserve(bub) {
+    const te = bub.querySelector('.c-text');
+    const cur = this.e.coach.cur;
+    const full = cur?.full;
+    if (!te || !te.clientWidth || !full || cur.gate === 'tap') return 0; // his dialogue is not said in the task card
+    const was = te.textContent;
+    te.textContent = full;
+    const h = bub.scrollHeight;
+    te.textContent = was;
+    return h + 4;
   }
   // measured layout (tests): zones, free rect, focus rect, overlaps, clipping
   layoutReport() {
@@ -324,21 +333,15 @@ export class UIZones extends UIBase {
       for (let j = i + 1; j < ks.length; j++) {
         const a = ks[i],
           b = ks[j];
+        if (['ask', 'help'].includes(b)) continue; // windows lie above the game, see layers.js
         if (inter(out.zones[a], out.zones[b])) out.problems.push(`overlap ${a} × ${b}`);
       }
     for (const [k, r] of Object.entries(out.zones))
       if (r.x < -1 || r.y < -1 || r.x + r.w > vw + 1 || r.y + r.h > vh + 1) out.problems.push(`${k} outside viewport`);
     const F = out.free;
     for (const k of ['ask', 'help'])
-      if (
-        out.zones[k] &&
-        F &&
-        (out.zones[k].x < F.x - 1 ||
-          out.zones[k].y < F.y - 1 ||
-          out.zones[k].x + out.zones[k].w > F.x + F.w + 1 ||
-          out.zones[k].y + out.zones[k].h > F.y + F.h + 1)
-      )
-        out.problems.push(`${k} pop-up leaves the stage`);
+      if (out.zones[k] && out.zones[k].y < out.zones.top.y + this.L.zones.top.h - 1)
+        out.problems.push(`${k} pop-up over the top bar`);
     // text clipping in buttons / dialogue
     for (const el of document.querySelectorAll(
       '#coach .c-text, #coach .c-obj-t, #coach button, #btnNext, #tray .part:not([hidden]), #askPop button, .topright button, #actPanel button',

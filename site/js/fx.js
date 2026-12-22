@@ -1,6 +1,7 @@
 // Effects: tweens, smoke, sparks, flashes, wire glow / power flow, LoRa ripples. All finishable instantly (stage.finishAll).
 // Called by the actions and the engine; draws into the scene it is given.
 // Must not change the state of the world or decide when something happens.
+import { MEANS } from './config.js';
 import * as THREE from 'three';
 import { canvasTex } from './world/models/index.js';
 
@@ -198,7 +199,7 @@ export class FX {
     });
   }
   // glow a wire from start to end (trace / hint)
-  traceWire(w, color = 0xffd21a, dur = 0.8) {
+  traceWire(w, color = MEANS.act, dur = 0.8) {
     if (!w.mesh) return Promise.resolve();
     if (!w.glow) {
       w.glow = new THREE.Mesh(
@@ -257,7 +258,7 @@ export class FX {
     const rings = [];
     for (let i = 0; i < 3; i++) {
       const m = new THREE.MeshBasicMaterial({
-        color: 0x5bcbff,
+        color: MEANS.info,
         transparent: true,
         opacity: 0.6,
         side: THREE.DoubleSide,
@@ -287,7 +288,7 @@ export class FX {
     this.stage.keepAlive.delete('ripple');
   }
   // highlight objects (emissive pulse) — returns a disposer
-  highlight(ids, color = 0xffd21a) {
+  highlight(ids, color = MEANS.act) {
     const mats = [];
     for (const id of ids) {
       const o = this.world.o3(id);

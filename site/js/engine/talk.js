@@ -38,15 +38,16 @@ export class EngineTalk extends EngineSave {
       ];
       (this.G.replied ||= []).push(s.id);
     }
-    if (keys.length) this.sayK(keys, 'calm', { listen: true, gate: 'tap', pose: 'point', replies });
+    if (keys.length) this.sayK(keys, 'calm', { gate: 'tap', pose: 'point', replies });
     else if (action > 0 && action < this.defs.length) this.say(this.defPrompt(s, this.defs[action]), 'calm'); // resuming: say where we are
   }
-  // anti-spam: 3 wrong clicks within 10 s → calm stop, the explanation again (cannot be skipped)
+  // anti-spam: 3 wrong clicks within 10 s → calm stop, the explanation again, closed with «Понял»
   wrongClick() {
     const now = gnow();
     const A = CONFIG.antiSpam;
     this.wrongTimes = this.wrongTimes.filter((x) => now - x < A.windowSec);
     this.wrongTimes.push(now);
+    this.wrongRow = (this.wrongRow || 0) + 1; // twice in a row: the hand shows the Hint button (ui/dock.js)
     if (this.wrongTimes.length < A.clicks) return false;
     this.wrongTimes = [];
     this.spamCount = (this.spamCount || 0) + 1;
@@ -54,8 +55,7 @@ export class EngineTalk extends EngineSave {
     const s = STEPS[this.stepIdx];
     const k = a?.explainKey?.() || 'coach.step.' + s.id;
     this.coach.flush();
-    this.sayK(['coach.spam', ...(has(k) ? [k] : [])], 'concerned', { gate: true, listen: true, force: true });
-    return true;
+    return this.sayK(['coach.spam', ...(has(k) ? [k] : [])], 'concerned', { gate: true }); // resolves with «Понял»
   }
   // say translated keys (one bubble per key; "a|b" values become several bubbles)
   sayK(keys, mood = 'calm', opts = {}, vars) {
@@ -74,9 +74,7 @@ export class EngineTalk extends EngineSave {
       replies: opts.replies,
       pose: opts.pose,
       queue: !!opts.queue,
-      listen: !!opts.listen,
-      force: !!opts.force,
-      minTime: opts.minTime,
+      quiet: !!opts.quiet,
     });
   }
   // v5: every dialogue line this step can show in its opening (the dialogue box is sized for the longest one)
@@ -105,9 +103,10 @@ export class EngineTalk extends EngineSave {
         if (has(k)) out.push(t(k));
     return out;
   }
-  // a question: must be heard before the options unlock
+  // a question: it stands in its pop-up, the coach only reads it aloud (when he has a voice)
   askK(keys, opts = {}) {
-    return this.sayK(keys, 'thinking', { queue: true, listen: true, minTime: CONFIG.coach.questionMin }, opts.vars);
+    if (!ASK_TYPES.has(this.actions?.[this.actionIdx]?.d.type)) this.ui.newHeights();
+    return this.sayK(keys, 'thinking', { queue: true, quiet: true }, opts.vars);
   }
   get nextLocked() {
     return this.mode === 'guided' && (!this.stepDone || this.coach.blocking);
@@ -140,12 +139,11 @@ export class EngineTalk extends EngineSave {
       mood,
       gate: !!opts.gate,
       queue: !!opts.queue,
-      listen: !!opts.listen,
     });
   }
   ask(text) {
     this.lastActivity = gnow();
-    return this.coach.say([text], { mood: 'thinking', queue: true, minTime: CONFIG.coach.questionMin });
+    return this.coach.say([text], { mood: 'thinking', queue: true });
   }
   mistake(key, vars, opts = {}) {
     const s = STEPS[this.stepIdx];
@@ -154,8 +152,9 @@ export class EngineTalk extends EngineSave {
       this.save();
     }
     this.audio.thud();
-    if (this.wrongClick()) return Promise.resolve();
-    return this.sayK(key, 'concerned', { gate: !!opts.gate, listen: true }, vars);
+    const spam = this.wrongClick();
+    if (spam) return spam;
+    return this.sayK(key, 'concerned', { gate: !!opts.gate }, vars);
   }
   // v4 idle escalation: ~5 s → pointer demo at the target; ~12 s → the coach leans in with a hint + camera nudge
   idleCheck() {
@@ -171,11 +170,16 @@ export class EngineTalk extends EngineSave {
     const demoAt = this.level === 'hard' ? 12 : 5;
     if (idle >= demoAt && this.idleStage < 1) {
       this.idleStage = 1;
-      this.ui.pointerDemo(this.callToAction(), 'idle');
+      const l = this.plan();
+      if (l) this.ui.pointAt(this.hintLine(l, 2).at, this.hintLine(l, 2).g, 'idle');
     }
     if (idle >= 12 && this.idleStage < 2) {
       this.idleStage = 2;
-      this.coach.say([this.idleText(a)], { mood: 'thinking', pose: 'lean' });
+      const p = this.plan(); // the first level of the hint, without using up a press of the button
+      if (!p) return;
+      const l = this.hintLine(p, 1);
+      this.coach.say([l.text], { mood: 'thinking', pose: 'lean' });
+      if (l.tool) this.ui.nudgeTool(l.tool);
       this.cam.camEnsureTargets(0.8);
     }
   }
@@ -233,33 +237,15 @@ export class EngineTalk extends EngineSave {
     const p0 = pt(its[0]);
     return { kind: 'target', gesture: g, x: p0.x, y: p0.y };
   }
-  idleText(a) {
-    const need = a.d.tool || TOOL_OF[a.d.type];
-    if (need && this.tool !== need && a.d.type !== 'adjust') {
-      this.ui.nudgeTool(need);
-      return t('coach.idle.tool', { x: t('tool.' + need) });
-    }
-    if (['dial', 'adjust', 'ticks', 'diagram', 'flip'].includes(a.d.type)) return t('coach.idle.card');
-    if ((a.d.type === 'place' && a.sel == null) || (a.d.type === 'insertCell' && a.sel == null))
-      return t('coach.idle.tray');
-    return t('coach.idle.look');
-  }
-  hint() {
-    const a = this.actions[this.actionIdx];
-    if (!a) return;
-    this.lastActivity = gnow();
-    this.coach.say([this.idleText(a)], { mood: 'thinking', pose: 'lean' });
-    this.ui.pointerDemo(this.callToAction(), 'hint');
-    a.hint();
-    this.cam.camEnsureTargets(0.8);
-  }
   get beat() {
     if (this.mode !== 'guided' && !(this.mode === 'sandbox' && this.sbxTask)) return this.mode;
     if (this.inspect) return 'inspect';
     const c = this.coach.cur;
     const a = this.actions[this.actionIdx];
+    const line = c && !c.resolved && c.gate;
+    if (line === 'tap') return 'say'; // the opening dialogue comes before a question
     if (a && !a.doneFlag && ASK_TYPES.has(a.d.type)) return 'ask';
-    if (c && !c.resolved && (c.gate || (c.must && !c.listened))) return 'say';
+    if (line) return 'say';
     if (this.stepDone) return 'reward';
     return 'do';
   }

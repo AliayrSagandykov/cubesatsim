@@ -2,7 +2,7 @@
 // while it is open the game clock and the coach are paused, and closing it returns to exactly the same state.
 // The card texts are strings/handbook.js; the pictures are drawn here. Must not change progress.
 import { t, has } from './i18n.js';
-import { pauseClock, resumeClock, isPaused } from './clock.js';
+import { pauseClock, resumeClock } from './clock.js';
 import { safetyRules, safetySVG } from './safety_art.js';
 
 export const HB_TOOLS = ['iron', 'solder', 'flux', 'stripper', 'cutters', 'driver', 'mm', 'hand'];
@@ -34,11 +34,9 @@ export class Handbook {
     const app = document.getElementById('app');
     app.insertAdjacentHTML(
       'beforeend',
-      '<div id="hbBack" class="hidden"></div><section id="hbPop" class="panel hidden" role="dialog" aria-modal="true"></section>',
+      '<section id="hbPop" class="panel hidden" role="dialog" aria-modal="true"></section>',
     );
     this.el = document.getElementById('hbPop');
-    this.back = document.getElementById('hbBack');
-    this.back.addEventListener('click', () => this.close());
     for (const ev of ['pointerdown', 'pointerup', 'click', 'wheel'])
       this.el.addEventListener(ev, (x) => x.stopPropagation());
   }
@@ -50,17 +48,17 @@ export class Handbook {
     const e = this.e;
     if (!this.open) {
       this.open = true;
-      this.ownClock = !isPaused();
-      if (this.ownClock) pauseClock();
+      pauseClock('handbook');
       e.coach.pause?.();
-      this.focusBack = document.activeElement;
     }
+    // opened from the pause menu or the main menu it lies above them, opened during play below them
+    document.getElementById('app').dataset.hb = e.paused || e.mode === 'menu' ? 'over' : 'play';
     this.tab = tab;
     this.id = id;
     this.render();
     this.el.classList.remove('hidden');
-    this.back.classList.remove('hidden');
     this.place();
+    e.ui.syncLayers();
     this.el.querySelector('.hb-x')?.focus({ preventScroll: true });
   }
   close() {
@@ -68,18 +66,10 @@ export class Handbook {
     const e = this.e;
     this.open = false;
     this.el.classList.add('hidden');
-    this.back.classList.add('hidden');
     this.el.innerHTML = '';
-    if (this.ownClock) resumeClock();
+    resumeClock('handbook');
     if (!e.paused) e.coach.resume?.();
-    e.lastActivity = Math.max(e.lastActivity || 0, 0);
-    try {
-      this.focusBack?.focus?.({ preventScroll: true });
-    } catch (x) {
-      /* */
-    }
-    this.onClose?.();
-    this.onClose = null;
+    e.ui.syncLayers();
     e.stage.dirty = true;
   }
   // layout: centred card on desktop/tablet, full screen on phones; scales with --ui

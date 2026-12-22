@@ -29,6 +29,15 @@ export class Ticks extends Action {
     });
     return ul;
   }
+  hintPlan() {
+    const i = this.d.items.findIndex((k) => !this.ticked.has(k));
+    const at = { sel: `#cardBody .ticks li:nth-child(${i + 1}) button` };
+    const steps = [
+      { k: 'ticks.a', at },
+      { k: 'ticks.b', at, g: 'tap' },
+    ];
+    return { key: 'ticks', v: { x: t('tk.' + this.d.items[i]), ...this.left() }, at, g: 'tap', steps, end: 'count' };
+  }
   checklist() {
     return [
       {

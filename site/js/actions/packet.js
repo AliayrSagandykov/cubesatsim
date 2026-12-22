@@ -27,7 +27,12 @@ export class Packet extends Action {
     this.k = this.easy ? 1 : 0;
     this.opts = this.makeOpts();
   }
+  // three answers, the right one always among them
   makeOpts() {
+    const o = this.anyOpts();
+    return o.includes(this.right()) ? o : shuffle([this.right(), ...o.slice(1)]);
+  }
+  anyOpts() {
     return this.easy
       ? shuffle(['esp', 'lora', 'ground', 'sd'].filter((n, i, a) => a.indexOf(n) === i))
           .slice(0, 3)
@@ -82,7 +87,7 @@ export class Packet extends Action {
     const line = (a, b, on, lab) => {
       const [x1, y1] = NODES[a],
         [x2, y2] = NODES[b];
-      return `<line x1="${x1 + 40}" y1="${y1 + 14}" x2="${x2 + 40}" y2="${y2 + 14}" stroke="${on ? '#FFD21A' : 'rgba(185,198,255,.35)'}" stroke-width="${on ? 4 : 2}" stroke-dasharray="${on ? '0' : '5 5'}"/>${lab && !this.easy ? `<text x="${(x1 + x2) / 2 + 40}" y="${(y1 + y2) / 2 + 10}" fill="#FFD21A" font-size="11" font-weight="900" text-anchor="middle">${lab}</text>` : ''}`;
+      return `<line x1="${x1 + 40}" y1="${y1 + 14}" x2="${x2 + 40}" y2="${y2 + 14}" stroke="${on ? 'var(--act)' : 'rgba(185,198,255,.35)'}" stroke-width="${on ? 4 : 2}" stroke-dasharray="${on ? '0' : '5 5'}"/>${lab && !this.easy ? `<text x="${(x1 + x2) / 2 + 40}" y="${(y1 + y2) / 2 + 10}" fill="var(--act)" font-size="11" font-weight="900" text-anchor="middle">${lab}</text>` : ''}`;
     };
     let svg = '<svg viewBox="0 0 380 250" role="img">';
     if (this.easy) {
@@ -98,7 +103,7 @@ export class Packet extends Action {
       if (this.easy && n === 'gps') continue;
       const act =
         !this.finished && (this.easy ? n === cur : HOPS[this.k] && (n === HOPS[this.k].from || n === HOPS[this.k].to));
-      svg += `<g><rect x="${x}" y="${y}" width="80" height="28" rx="7" fill="rgba(36,80,232,.3)" stroke="${act ? '#FFD21A' : '#fff'}" stroke-width="${act ? 3 : 1.5}"/><text x="${x + 40}" y="${y + 18}" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">${t('tr.n.' + n)}</text></g>`;
+      svg += `<g><rect x="${x}" y="${y}" width="80" height="28" rx="7" fill="rgba(36,80,232,.3)" stroke="${act ? 'var(--act)' : '#fff'}" stroke-width="${act ? 3 : 1.5}"/><text x="${x + 40}" y="${y + 18}" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">${t('tr.n.' + n)}</text></g>`;
     }
     svg += '</svg>';
     d.innerHTML = `<div class="diagram">${svg}</div><p class="qz-q"></p><div class="qz-a"></div>${this.finished ? `<div class="csv">${t('tr.csv')}</div>` : ''}`;
@@ -118,6 +123,20 @@ export class Packet extends Action {
         d.querySelector('.qz-a').appendChild(b);
       }
     return d;
+  }
+  hintPlan() {
+    if (this.finished) return null;
+    const x = this.right();
+    const at = { el: () => document.querySelectorAll('#cardBody .qz-btn')[this.opts.indexOf(x)] };
+    const H = HOPS[this.k];
+    const [f, g] = this.easy ? [EASY_PATH[this.k - 1], x] : [H.from, H.to];
+    const r = t(this.easy ? 'tr.easy.why' : 'tr.why.' + x);
+    const v = { f: t('tr.n.' + f), g: t('tr.n.' + g), x: this.easy ? t('tr.n.' + x) : x, r, ...this.left() };
+    const steps = [
+      { k: 'packet.a', at: { sel: '#cardBody .diagram' } },
+      { k: 'packet.b', at, g: 'tap' },
+    ];
+    return { key: 'packet', v, at, g: 'tap', steps, end: 'count' };
   }
   checklist() {
     const N = this.total();
