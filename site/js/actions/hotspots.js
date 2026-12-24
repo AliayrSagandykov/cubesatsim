@@ -82,7 +82,7 @@ export class Hotspots extends Action {
       this.openBox = this.e.cam.stepSubject();
       return;
     }
-    this.fx.tween(dur, (e) => apply(from + (to - from) * e));
+    this.fx.tween(dur, (e) => !this.dead && apply(from + (to - from) * e));
     // the subject grows while it opens: refit the base pose once, gently, to the opened size
     apply(to);
     this.openBox = this.e.cam.stepSubject();
@@ -130,6 +130,7 @@ export class Hotspots extends Action {
       W.setExplode(0);
     } else
       this.fx.tween(dur, (e) => {
+        if (this.dead) return; // the learner has left for the menu: that satellite stays closed
         this.k = from * (1 - e);
         W.setExplode(this.k * 1.6);
         this.e.stage.dirty = true;

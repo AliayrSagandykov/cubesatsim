@@ -1,4 +1,6 @@
-// v5 coach artwork — one original character drawn on a fixed grid (viewBox 0 0 260 300), flat WSO style.
+// The mentor: one original character drawn on a fixed grid (viewBox 0 0 260 300). The same drawing as in the CanSat
+// simulator; added here on the same grid: the poses pointLeft and lean, the expression surprised.
+import { wsoIn } from './logo.js';
 // Face grid (head 82 wide, 96 tall): top of head y=64, chin y=160, eye line y=112 (= vertical middle of the face),
 // nose 118–132, mouth centre y=143 (lower third, 17 units above the chin), ears y=104–130, neck below the jaw.
 // Every state is a pre-drawn shape switched by attributes (display / d) inside the SVG's own coordinates:
@@ -7,8 +9,8 @@
 const SKIN = '#e9b68c',
   SKIN2 = '#d9a079',
   HAIR = '#2a1f1b',
-  NAVY = '#13257a',
-  NAVY2 = '#0c1a5c',
+  NAVY = '#0B49A6',
+  NAVY2 = '#073679',
   LINE = '#7a3b2e';
 
 // mouth shapes for each expression: closed / half / open
@@ -33,12 +35,18 @@ const MOUTH = {
     h: 'M111 143 Q121 145 130 140 Q122 151 111 143 Z',
     o: 'M112 142 Q121 144 129 139 Q127 153 120 153 Q113 153 112 142 Z',
   },
+  surprised: {
+    c: 'M114 143 Q120 137 126 143 Q126 150 120 150 Q114 150 114 143 Z',
+    h: 'M113 142 Q120 135 127 142 Q127 151 120 151 Q113 151 113 142 Z',
+    o: 'M112 142 Q120 133 128 142 Q128 154 120 154 Q112 154 112 142 Z',
+  },
 };
 const BROWS = {
   calm: ['M96 100 Q104 96 112 99', 'M128 99 Q136 96 144 100'],
   pleased: ['M96 98 Q104 93 112 97', 'M128 97 Q136 93 144 98'],
   concerned: ['M96 99 Q104 99 112 95', 'M128 95 Q136 99 144 99'],
   thinking: ['M96 101 Q104 99 112 101', 'M128 97 Q136 93 144 97'],
+  surprised: ['M96 95 Q104 89 112 94', 'M128 94 Q136 89 144 95'],
 };
 export const MOODS = Object.keys(MOUTH);
 
@@ -55,6 +63,14 @@ const ARMS = {
     SLEEVE('M78 202 L70 252 L72 312') +
     SLEEVE('M162 202 L196 232 L226 210') +
     `<g class="hand"><circle cx="230" cy="207" r="10" fill="${SKIN}"/><path d="M234 203 L252 190" stroke="${SKIN}" stroke-width="6" stroke-linecap="round"/></g>`,
+  pointLeft:
+    SLEEVE('M78 202 L52 244 L56 206') +
+    SLEEVE('M162 202 L170 252 L168 312') +
+    `<g class="hand"><circle cx="56" cy="197" r="10" fill="${SKIN}"/><path d="M51 193 L36 184" stroke="${SKIN}" stroke-width="6" stroke-linecap="round"/></g>`,
+  lean:
+    SLEEVE('M78 202 L64 252 L102 280') +
+    SLEEVE('M162 202 L176 252 L138 280') +
+    `<g class="hand"><ellipse cx="107" cy="281" rx="11" ry="9" fill="${SKIN}"/><ellipse cx="133" cy="281" rx="11" ry="9" fill="${SKIN}"/></g>`,
   pleased:
     SLEEVE('M78 202 L70 252 L72 312') +
     SLEEVE('M162 202 L190 250 L198 216') +
@@ -89,7 +105,7 @@ export function coachSVG(view = '0 0 260 300', cls = 'body') {
     <path class="neck" d="M108 138 h24 v58 a12 9 0 0 1 -24 0 z" fill="${SKIN2}"/>
     <path d="M100 194 L120 222 L140 194" fill="none" stroke="#FFD21A" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M120 222 V312" stroke="${NAVY2}" stroke-width="2"/>
-    <rect x="140" y="232" width="26" height="10" rx="2.5" fill="#B9C6FF"/>
+    ${wsoIn(153, 238, 27)}
   </g>
   <g class="arms">${arms}</g>
   </g>
@@ -121,4 +137,6 @@ export function setFace(svg, { mood = 'calm', pose = 'explain', mouth = 'c', bli
   svg.querySelector('.eyes-open').setAttribute('display', blink ? 'none' : 'inline');
   svg.querySelector('.eyes-closed').setAttribute('display', blink ? 'inline' : 'none');
 }
+// the bust of the dialogue: the same crop as in the CanSat simulator (230 × 252)
+export const BUST_VIEW = '30 48 230 252';
 export const AVATAR_VIEW = '66 52 108 108';

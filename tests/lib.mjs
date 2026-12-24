@@ -87,7 +87,7 @@ export async function open(lang, vp = { width: 1280, height: 800 }, extra = '') 
     if (!/^(https?:\/\/localhost(:\d+)?\/|file:|data:|blob:)/.test(u)) external.push(u);
   });
   const sep = BASE.includes('?') ? '&' : '?';
-  await page.goto(`${BASE}${sep}test=1&lang=${lang}${extra}`);
+  await page.goto(`${BASE}${sep}test=1&lang=${lang}${extra}`, { timeout: 90000 }); // beside the matrix the machine is busy
   await page.waitForFunction('window.__sim && window.__sim.steps', null, { timeout: 90000 });
   await page.waitForFunction(() => !document.getElementById('loading'), null, { timeout: 5000 }).catch(() => {});
   return { ctx, page, errors, external };

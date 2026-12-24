@@ -37,6 +37,7 @@ export class UIZones extends UIBase {
         panelWide: !!$('#cardBody .ts, #cardBody .fl, #cardBody .tr'),
         sbx,
         inspect: e.inspect,
+        hint: !!e.sbxTask,
         touch: matchMedia('(pointer: coarse)').matches,
       };
       let L = computeLayout(vw, vh, st);
@@ -47,7 +48,7 @@ export class UIZones extends UIBase {
       const sv = (k, v) => app.style.setProperty(k, Math.round(v) + 'px');
       const hitMin = st.touch ? 44 : 40;
       sv('--ts', Math.max(hitMin, L.u * 3.2));
-      sv('--tw', Math.max(66, L.u * 6.6));
+      sv('--tw', L.tray.tileW || 70);
       sv('--th', Math.max(hitMin + 8, L.u * 4));
       sv('--hit', hitMin);
       sv('--gp', Math.max(4, L.u * 0.4));
@@ -56,10 +57,12 @@ export class UIZones extends UIBase {
       coach.classList.toggle('cmp', st.beat !== 'say');
       coach.classList.toggle('free', sbx); // the list of free build: no step, so no Back / Hint / ?
       coach.dataset.level = e.level;
-      if (L.portrait) {
+      const bust = () => {
+        if (!L.portrait) return;
         coach.style.setProperty('--pw', L.portrait.w + 'px');
         coach.style.setProperty('--ph', L.portrait.h + 'px');
-      }
+      };
+      bust();
       place(coach, L.zones.coach || null);
       if (e.mode === 'menu') coach.style.display = 'none';
       // measure the coach / panel content at the given widths, then lay out again with the real heights
@@ -70,8 +73,11 @@ export class UIZones extends UIBase {
       // part of a hint that is longer than the texts of the work. The air above the box is part of the framing (as in v6).
       const foot = coach.querySelector('.c-foot');
       foot.style.display = 'none';
-      st.dialogH = bub ? bub.scrollHeight + 4 + 9 : 0;
-      if (bub && st.beat === 'say') st.dialogH = Math.max(st.dialogH, this.dialogReserve(bub) + 9);
+      if (st.beat === 'say') {
+        coach.style.setProperty('--dh', '0px');
+        const btns = this.footReserve(bub); // the reply buttons come when the line is typed: their room is there from the start
+        st.dialogH = Math.max(bub.scrollHeight, this.dialogReserve(bub)) + btns + 4;
+      } else st.dialogH = 0;
       st.coachH = coach.scrollHeight;
       {
         const h0 = panelEl.style.height;
@@ -83,7 +89,10 @@ export class UIZones extends UIBase {
         const hint = coach.classList.contains('hinting');
         coach.classList.remove('hinting'); // its larger letters are not a reason to move the camera either
         const reserve = this.compactReserve(bub, L);
-        const longer = hint && reserve ? Math.max(0, bub.querySelector('.c-text').offsetHeight - this._crT) : 0;
+        const longer =
+          (hint || L.cls === 'phone') && reserve
+            ? Math.max(0, bub.querySelector('.c-text').offsetHeight - this._crT)
+            : 0;
         const air = 6 + L.u * 0.3;
         st.coachH =
           4 +
@@ -109,6 +118,9 @@ export class UIZones extends UIBase {
       L = computeLayout(vw, vh, st);
       this.L = L;
       const Z = L.zones;
+      bust(); // on a phone the bust gets smaller when the box needs more lines
+      if (L.dialogH) coach.style.setProperty('--dh', L.dialogH + 'px');
+      if (L.dialogH) coach.style.setProperty('--db', (L.dialogB || 0) + 'px');
       place(coach, Z.coach || null);
       if (e.mode === 'menu' || !Z.coach) coach.style.display = 'none';
       // the zone keeps its reserved height (camera rect); the task card itself is as tall as its text and stands on the
@@ -127,6 +139,7 @@ export class UIZones extends UIBase {
       place($('#toolbar'), e.mode === 'menu' ? null : Z.tools || null);
       place($('#tray'), this.trayN && Z.tray ? Z.tray : null);
       place($('#btnNext'), e.mode === 'guided' && Z.next ? Z.next : null);
+      place($('#btnHint'), Z.hint || null);
       place(panelEl, st.panel && Z.panel ? Z.panel : null);
       panelEl.classList.toggle('hidden', !(st.panel && Z.panel));
       // the panel was measured while hidden or at another width: measure it as drawn and lay out once more
@@ -139,6 +152,8 @@ export class UIZones extends UIBase {
       }
       place($('#sbxPanel'), sbx && Z.panel ? Z.panel : null);
       place($('#inspectPanel'), e.inspect && Z.panel ? Z.panel : null);
+      for (const id of ['#sbxPanel', '#inspectPanel'])
+        if (Z.panel) Object.assign($(id).style, { height: 'auto', maxHeight: Z.panel.h + 'px' }); // as tall as the content
       place($('#topbar'), Z.top);
       // view cube: its zone; hidden under pop-ups (ask / help / handbook)
       const vc = this.vc;
@@ -154,6 +169,7 @@ export class UIZones extends UIBase {
         }
         if (!vis) vc.el.classList.add('hidden');
       }
+      if (e.mode === 'menu') L.free = this.menuFree();
       const F = L.free;
       const askOn = beat === 'ask' && !!$('#askQ').firstChild;
       // pop-ups may use the whole window below the top bar: the shared scrim covers the rest of the game meanwhile
@@ -216,6 +232,10 @@ export class UIZones extends UIBase {
       if (changed) e.stage.setFree(FF, CF, !!f0 && !force && !e._inGoto && this._lastVP === `${vw}x${vh}`);
       this._lastVP = `${vw}x${vh}`;
       if ((force || changed) && !e._inGoto) e.cam.onFreeChange(force);
+      if (e.mode === 'menu' && $('#menu .m-in')) {
+        e.cam.menuPose();
+        this.menuTags();
+      }
       this.applyTrayPage();
       this.spot();
     } finally {
@@ -234,6 +254,23 @@ export class UIZones extends UIBase {
   // the coach asks about the part in hand: another text, the heights start anew
   newHeights() {
     this._hk = null;
+  }
+  // height of the row of buttons this line will end with: the replies of a dialogue or «Понял»; they wrap on a phone
+  footReserve(bub) {
+    const m = this.e.coach.cur;
+    const te = bub.querySelector('.c-text');
+    if (!m || !te?.clientWidth || !(m.gate === true || m.replies || bub.querySelector('.c-reply'))) return 0;
+    if (!m.replies && m.gate !== true) return this._ftV || 0; // the buttons stand there already
+    const row = document.createElement('div');
+    row.className = 'c-foot';
+    row.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${te.clientWidth}px;margin:0`;
+    row.innerHTML = m.replies
+      ? `<span class="c-replies">${m.replies.map((r) => `<button class="btn small c-reply">${r.label}</button>`).join('')}</span>`
+      : '<button class="btn small">·</button>';
+    bub.appendChild(row);
+    const h = row.offsetHeight;
+    row.remove();
+    return (this._ftV = h);
   }
   // v5: height of the dialogue box for the longest line of this step's opening, measured at the current width
   dialogReserve(bub) {
@@ -266,7 +303,7 @@ export class UIZones extends UIBase {
     if (!te || !te.clientWidth || !coachCmp(e)) return 0;
     const key = `${e.stepIdx}|${getLang()}|${e.level}|${te.clientWidth}|${getComputedStyle(te).fontSize}`;
     if (this._crK === key) return this._crV;
-    const texts = e.stepDoTexts();
+    const texts = e.stepDoTexts(L.cls === 'phone');
     let mh = 0;
     const pr = te.cloneNode(false);
     pr.removeAttribute('id');
@@ -316,10 +353,12 @@ export class UIZones extends UIBase {
     };
     const els = {
       top: $('#topbar'),
-      coach: e.coach.el,
+      coach: e.beat === 'say' ? $('#coach .c-bubble') : e.coach.el,
+      mentor: e.beat === 'say' ? $('#coach .c-body') : null, // beside Hint and Next on an upright tablet
       tools: $('#toolbar'),
       tray: $('#tray'),
       next: $('#btnNext'),
+      hint: $('#btnHint'),
       panel: $('#actPanel'),
       sbx: $('#sbxPanel'),
       inspect: $('#inspectPanel'),
@@ -344,7 +383,7 @@ export class UIZones extends UIBase {
         out.problems.push(`${k} pop-up over the top bar`);
     // text clipping in buttons / dialogue
     for (const el of document.querySelectorAll(
-      '#coach .c-text, #coach .c-obj-t, #coach button, #btnNext, #tray .part:not([hidden]), #askPop button, .topright button, #actPanel button',
+      '#coach .c-text, #coach .c-obj-t, #coach button, #btnNext, #btnHint, #tray .part:not([hidden]), #askPop button, .topright button, #actPanel button',
     )) {
       if (!vis(el)) continue;
       if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)

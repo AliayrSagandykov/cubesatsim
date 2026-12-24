@@ -152,7 +152,7 @@ export class UIPanels extends UITray {
     e.coach.setObjInfo(null);
     const S = e.state.sandbox;
     const done = new Set(S.done);
-    let html = `<div class="eyebrow">${esc(t('sbx.title'))}</div><div class="eyebrow-rule"></div><h2>${esc(t('sbx.left'))}</h2>
+    let html = `<div class="eyebrow">${esc(t('sbx.title'))}</div><h2>${esc(t('sbx.left'))}</h2>
       <div class="sb-actions"><button class="btn primary" id="sbPower">${esc(t('sbx.power'))}</button><button class="btn ghost small" id="sbAsk">${esc(t('sbx.ask'))}</button></div>`;
     for (const cat of SANDBOX_CATS) {
       html += `<div class="sb-cat">${esc(t('sbx.cat.' + cat))}</div>`;
@@ -186,7 +186,6 @@ export class UIPanels extends UITray {
   }
   inspectCard(body) {
     body.appendChild(h('div', 'eyebrow', esc(t('ui.inspect'))));
-    body.appendChild(h('div', 'eyebrow-rule'));
     body.appendChild(h('h2', 'title', 'CubeSat 2U'));
     body.appendChild(h('p', 'text', esc(t('ui.clickPart'))));
     const b = h('button', 'btn primary', esc(this.e.inspectFromMenu ? t('ui.toMenu') : t('ui.exitInspect')));
@@ -202,7 +201,7 @@ export class UIPanels extends UITray {
     p.innerHTML = `<h3>${esc(t('ui.inspect'))}</h3>
       <div class="sub">${esc(t('ui.explode'))}</div><input type="range" min="0" max="100" value="${Math.round(e.world.explode * 100)}" id="exp" aria-label="${esc(t('ui.explode'))}">
       <div class="sub">${esc(t('ui.layers'))}</div>${L.map((l) => `<label><input type="checkbox" data-layer="${l}" ${e.world.layerHidden.has(l) ? '' : 'checked'}>${esc(t('ui.layer.' + l))}</label>`).join('')}
-      <div class="sub">${esc(t('ui.nets'))}</div><div class="netbtns"><button data-net="" aria-pressed="${!e.world.netFocus}">${esc(t('ui.netAll'))}</button>${NET_FILTERS.map((n) => `<button data-net="${n.id}" style="color:${n.color};border-color:${n.color}" aria-pressed="${e.world.netFocus?.id === n.id}">${n.id === '12V' ? '12 V' : n.id === '5V' ? '5 V' : n.id === '3V3' ? (getLang() === 'en' ? '3.3 V' : '3,3 V') : n.id}</button>`).join('')}</div>`;
+      <div class="sub">${esc(t('ui.nets'))}</div><div class="netbtns"><button data-net="" aria-pressed="${!e.world.netFocus}">${esc(t('ui.netAll'))}</button>${NET_FILTERS.map((n) => `<button data-net="${n.id}" style="--nc:${n.color}" aria-pressed="${e.world.netFocus?.id === n.id}"><i></i>${n.id === '12V' ? '12 V' : n.id === '5V' ? '5 V' : n.id === '3V3' ? (getLang() === 'en' ? '3.3 V' : '3,3 V') : n.id}</button>`).join('')}</div>`;
     p.querySelector('#exp').oninput = (ev) => e.setExplode(ev.target.value / 100);
     p.querySelectorAll('[data-layer]').forEach((c) => (c.onchange = () => e.setLayer(c.dataset.layer, c.checked)));
     p.querySelectorAll('[data-net]').forEach((b) => (b.onclick = () => e.setNet(b.dataset.net)));

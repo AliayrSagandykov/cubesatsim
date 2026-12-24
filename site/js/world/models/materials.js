@@ -99,8 +99,8 @@ export function canvasTex(w, h, draw, opts = {}) {
   }
   return t;
 }
-const FONT = (w, px) => `${w} ${px}px Lato, "URW Gothic", sans-serif`;
-export function txt(g, s, x, y, px, color = '#fff', align = 'center', weight = 900, rot = 0) {
+const FONT = (w, px) => `${w} ${px}px Inter, sans-serif`;
+export function txt(g, s, x, y, px, color = '#fff', align = 'center', weight = 800, rot = 0) {
   g.save();
   g.translate(x, y);
   if (rot) g.rotate(rot);
@@ -156,7 +156,7 @@ export function siliconeMat() {
       c.arc(860, 760, 20 + k * 12, Math.PI * 1.1, Math.PI * 1.6);
       c.stroke();
     }
-    c.font = '700 26px Lato, sans-serif';
+    c.font = '700 26px Inter, sans-serif';
     c.fillStyle = 'rgba(255,255,255,.35)';
     c.fillText('SOLDERING MAT · 500 °C', 70, 980);
   });

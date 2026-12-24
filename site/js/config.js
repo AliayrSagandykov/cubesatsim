@@ -282,4 +282,4 @@ export const JUMPER_COLORS = {
 
 // What a colour means, for highlights on the 3D model; the same four in CSS: css/base.css (--act, --ok, --no, --info).
 // Colours of wires and nets are something else: they are the colours of the real wires.
-export const MEANS = { act: 0xffd21a, ok: 0x3edc81, no: 0xff4b4b, info: 0x5bcbff };
+export const MEANS = { act: 0xffd21a, ok: 0x3edc81, no: 0xff4b4b, info: 0x7fd0ff };

@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import * as MD from './world/models/index.js';
 import { StageView } from './camera/view.js';
 
+const MAT_DARK = 0x5e7480; // the colour the mat is multiplied with in the dark theme
+
 export class Stage extends StageView {
   constructor(canvas) {
     super();
@@ -81,7 +83,8 @@ export class Stage extends StageView {
     this.scene.environmentIntensity = 0.75;
   }
   lights() {
-    this.scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x24305e, 1.1));
+    this.sky = new THREE.HemisphereLight(0xdfe6ff, 0x24305e, 1.1);
+    this.scene.add(this.sky);
     const key = new THREE.DirectionalLight(0xffffff, 2.3);
     key.position.set(160, 300, 220);
     this.scene.add(key);
@@ -89,14 +92,35 @@ export class Stage extends StageView {
     rim.position.set(-220, 160, -260);
     this.scene.add(rim);
     const fill = new THREE.DirectionalLight(0xffffff, 0.5);
+    this.fill = fill;
+    this.rim = rim;
     fill.position.set(-200, 80, 180);
     this.scene.add(fill);
+    // dark theme only: from the camera, so that black panels seen from their unlit side have a surface
+    this.head = new THREE.DirectionalLight(0xc4d6ff, 0);
+    this.camera.add(this.head);
+    this.scene.add(this.camera);
   }
+  // dark theme: the mat is toned down so that it does not glare; the page behind the transparent canvas is css/base.css
+  setTheme(dark) {
+    this.dark = dark;
+    this.mat.material.color.set(dark ? MAT_DARK : 0xffffff);
+    this.setEnv(this.envKind);
+  }
+  // 'bench': the work mat. Everything else ('studio') stands free on the page background: no floor, only a soft shadow;
+  // 'air': the satellite of the main menu, without even that (its shadow is css/menu.css)
   setEnv(kind) {
     this.envKind = kind;
     this.mat.visible = kind === 'bench';
     this.shadow.visible = kind === 'bench';
     this.studioShadow.visible = kind === 'studio';
+    // black frame on the dark page: more light from the side and from behind, so that its edges stay visible
+    const lift = this.dark && kind !== 'bench';
+    this.fill.intensity = lift ? 1.4 : 0.5;
+    this.rim.intensity = lift ? 3 : 1.4;
+    this.head.intensity = lift ? 1.6 : 0;
+    this.sky.intensity = lift ? 1.7 : 1.1;
+    this.scene.environmentIntensity = lift ? 1.15 : 0.75;
     this.dirty = true;
   }
   addAnim(fn) {

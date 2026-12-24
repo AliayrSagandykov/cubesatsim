@@ -5,7 +5,8 @@ import { t, getLang } from '../i18n.js';
 import { TOOLS } from '../data/index.js';
 import { Handbook } from '../handbook.js';
 import { ViewCube } from '../viewcube.js';
-import { $, h, ICON } from './dom.js';
+import { wsoLogo } from '../logo.js';
+import { $, h, ICON, MENU_ICON } from './dom.js';
 
 export class UIBase {
   constructor(eng) {
@@ -13,13 +14,7 @@ export class UIBase {
     this.toastT = null;
   }
   build() {
-    document.querySelectorAll('.langs button').forEach(
-      (b) =>
-        (b.onclick = () => {
-          this.e.audio.click();
-          this.e.setLang(b.dataset.lang);
-        }),
-    );
+    $('#brandLogo').outerHTML = wsoLogo();
     $('#btnInspect').onclick = () => {
       this.e.audio.click();
       this.e.toggleInspect();
@@ -46,19 +41,14 @@ export class UIBase {
       app.insertAdjacentHTML('beforeend', html);
       return app.lastElementChild;
     };
-    const panel = add('<aside id="actPanel" class="panel hidden" aria-live="polite"></aside>');
-    panel.appendChild($('#cardBody'));
-    $('#card').classList.add('gone');
     $('#stage').insertBefore(h('div', null), $('#labels')).id = 'spot';
     add('<div id="shield" class="hidden"></div>');
     add('<section id="askPop" class="panel hidden" role="dialog" aria-modal="true"></section>');
     this.buildAsk();
     add('<section id="helpPop" class="panel hidden" role="dialog" aria-modal="true"></section>');
+    add('<div id="titleCard" class="hidden" aria-hidden="true"><div class="tc-e"></div><div class="tc-t"></div></div>');
     add(
-      '<div id="titleCard" class="hidden" aria-hidden="true"><div class="tc-e"></div><div class="tc-rule"></div><div class="tc-t"></div></div>',
-    );
-    add(
-      '<div id="ptr" class="hidden" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 4c2 0 3 1.5 3 3.5V19l1.5-.5V12c0-2 3-2 3 0v6.5l1.4-.3V14c0-2 3-2 3 0v5l1.2-.2V17c0-2 3-2 3 0v9c0 6-4 11-10 11h-1c-4 0-6-2-8-5l-5-8c-1-2 1.5-3.5 3-2l3 3.5V7.5C11 5.5 12 4 14 4z" fill="#fff" stroke="#0a1245" stroke-width="2" stroke-linejoin="round"/></svg><i class="ring"></i></div>',
+      '<div id="ptr" class="hidden" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 4c2 0 3 1.5 3 3.5V19l1.5-.5V12c0-2 3-2 3 0v6.5l1.4-.3V14c0-2 3-2 3 0v5l1.2-.2V17c0-2 3-2 3 0v9c0 6-4 11-10 11h-1c-4 0-6-2-8-5l-5-8c-1-2 1.5-3.5 3-2l3 3.5V7.5C11 5.5 12 4 14 4z" fill="#fff" stroke="#04225C" stroke-width="2" stroke-linejoin="round"/></svg><i class="ring"></i></div>',
     );
     const cb = this.e.coach.el;
     cb.querySelector('.c-back').onclick = (ev) => {
@@ -66,8 +56,7 @@ export class UIBase {
       this.e.audio.click();
       this.e.back();
     };
-    cb.querySelector('.c-hint').onclick = (ev) => {
-      ev.stopPropagation();
+    $('#btnHint').onclick = () => {
       this.e.audio.click();
       this.e.hint();
     };
@@ -80,11 +69,7 @@ export class UIBase {
     window.visualViewport?.addEventListener('resize', () => this.layout(true));
     // v5 handbook: top-bar book button, "?" pop-up, pause menu, tools step, pill link, tool long-press / right-click / "i"
     this.hb = new Handbook(this.e, ICON);
-    const book = h(
-      'button',
-      'iconbtn',
-      '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 10.5h6"/></svg>',
-    );
+    const book = h('button', 'iconbtn', `<svg viewBox="0 0 24 24">${MENU_ICON.book}</svg>`);
     book.id = 'btnBook';
     book.dataset.ia = 'hb.open';
     $('#btnInspect').before(book);
@@ -141,7 +126,10 @@ export class UIBase {
   }
   applyLang() {
     const cb = this.e.coach.el;
-    cb.querySelector('.c-back').textContent = t('ui.back');
+    cb.querySelector('.c-back').setAttribute('aria-label', t('ui.back'));
+    cb.querySelector('.c-back').title = t('ui.back');
+    cb.querySelector('.c-help').title = t('ui.more');
+    cb.querySelector('.c-skip').textContent = t('ui.skipLine');
     document.querySelectorAll('.c-hint span').forEach((x) => (x.textContent = t('ui.hint')));
     this.hintDots();
     cb.querySelector('.c-help').setAttribute('aria-label', t('ui.more'));
@@ -150,10 +138,8 @@ export class UIBase {
     });
     document.querySelectorAll('[data-ia]').forEach((el) => {
       el.setAttribute('aria-label', t(el.dataset.ia));
+      el.title = t(el.dataset.ia);
     });
-    document
-      .querySelectorAll('.langs button')
-      .forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === getLang() ? 'true' : 'false'));
     document.querySelectorAll('.tool').forEach((b) => {
       const n = b.dataset.tool === 'solder' ? t('tool.solderTip') : t('tool.' + b.dataset.tool);
       b.querySelector('.tooltip').textContent = n;
@@ -170,11 +156,10 @@ export class UIBase {
       sb = mode === 'sandbox',
       m = mode === 'menu';
     $('#progress').classList.toggle('hidden', !g);
-    $('#card').classList.add('hidden');
-    $('#dock').classList.toggle('hidden', m);
     $('#btnPause').classList.toggle('hidden', m);
     this.updateNext(true);
     $('#btnInspect').classList.toggle('hidden', m);
+    $('#btnBook').classList.toggle('hidden', m); // in the main menu it is a tile
     $('#sbxPanel').classList.toggle('hidden', !(sb && !this.e.sbxTask));
     $('#menu').classList.toggle('hidden', !m);
     if (m) {

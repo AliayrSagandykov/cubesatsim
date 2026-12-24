@@ -20,7 +20,6 @@ export class EngineInspect extends EngineSandbox {
       this.overlay.clear();
       this.ui.setTray(null);
       this.coach.show(false);
-      document.getElementById('card').classList.remove('hidden');
       document.getElementById('sbxPanel').classList.add('hidden');
       W.setFocus(this.mode === 'sandbox' ? null : ['sat']);
       this.stage.setEnv('studio');
@@ -28,6 +27,7 @@ export class EngineInspect extends EngineSandbox {
       W.updateVisibility();
       W.rebuildWires();
       this.cam.fixed('inspect', 0.9);
+      if (innerWidth < 700 || innerHeight < 480) this.cam.recentre(); // a phone: fitted, as the Home button does
     } else {
       W.setExplode(0);
       W.setNetFocus(null);

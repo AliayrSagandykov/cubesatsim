@@ -65,7 +65,7 @@ export function breakout(cfg, { withHeader = true, compsDown = false, flipText =
       c.save();
       c.translate(px, (rowZ + d / 2 + 1.7) * s);
       c.rotate(flipText ? Math.PI / 2 : -Math.PI / 2 + Math.PI);
-      c.font = `700 ${fs}px Lato, sans-serif`;
+      c.font = `700 ${fs}px Inter, sans-serif`;
       c.fillStyle = '#fff';
       c.textAlign = flipText ? 'right' : 'left';
       c.textBaseline = 'middle';

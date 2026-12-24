@@ -31,7 +31,7 @@ export class Dial extends Action {
     const el = document.createElement('div');
     this.el = el;
     el.innerHTML = `<div class="dial"><svg class="knob" viewBox="0 0 88 88" role="slider" tabindex="0" aria-label="${t('tool.iron')}" aria-valuemin="${this.d.lo}" aria-valuemax="${this.d.hi}">
-      <circle cx="44" cy="44" r="40" fill="#14206e" stroke="#fff" stroke-width="2"/>
+      <circle cx="44" cy="44" r="40" fill="#0b49a6" stroke="#fff" stroke-width="2"/>
       <path d="M ${44 + 34 * Math.cos(((-225 + ((this.d.min - this.d.lo) / (this.d.hi - this.d.lo)) * 270) * Math.PI) / 180)} ${44 + 34 * Math.sin(((-225 + ((this.d.min - this.d.lo) / (this.d.hi - this.d.lo)) * 270) * Math.PI) / 180)} A 34 34 0 0 1 ${44 + 34 * Math.cos(((-225 + ((this.d.max - this.d.lo) / (this.d.hi - this.d.lo)) * 270) * Math.PI) / 180)} ${44 + 34 * Math.sin(((-225 + ((this.d.max - this.d.lo) / (this.d.hi - this.d.lo)) * 270) * Math.PI) / 180)}" stroke="var(--ok)" stroke-width="6" fill="none"/>
       <g class="ind"><line x1="44" y1="44" x2="44" y2="12" stroke="var(--act)" stroke-width="5" stroke-linecap="round"/></g><circle cx="44" cy="44" r="8" fill="var(--act)"/></svg>
       <div class="readout"><div class="lcd"></div><div class="state"></div></div>

@@ -14,7 +14,7 @@ what moved where).
 |---|---|
 | `site/index.html` | entry; import map `three → ./vendor/three.module.min.js`; title + `claude:search` meta; order of the CSS files |
 | `site/css/` | base, stage, topbar, toolbar, panels, popups, menu, coach (order fixed in index.html) |
-| `site/fonts/*.woff2` | URW Gothic Demi/Book, Lato Regular/Bold/Black — subset (Basic Latin, Latin‑1, Cyrillic incl. Kazakh, arrows, °, ±, ≈, Ω, −, ×, ·) |
+| `site/fonts/Inter.woff2` | Inter, variable 400–800, the file of the CanSat simulator (Latin, Cyrillic incl. Kazakh, arrows; no «✕» — close buttons are drawn), licence beside it |
 | `site/js/config.js` | all geometry/electrical facts, timings, levels and every assumption (see below), net colours, jumper colours |
 | `site/js/data/` | chapters, `steps/<chapter>.js`, free-build tasks and faults — data only |
 | `site/js/strings/`, `i18n.js` | every string in kk / ru / en by area; lookup (`t(key)` logs `missing i18n key` as a console error) |
@@ -25,11 +25,12 @@ what moved where).
 | `site/js/world/`, `world/models/` | one class in parts: base, boards, pack, frame, bench, joints, wires, state; shapes and materials |
 | `site/js/layout.js` | fluid UI scale, zone layout, free rect (pure functions) |
 | `site/js/scene.js`, `fx.js`, `overlay.js`, `viewcube.js` | renderer and lights, effects, HTML markers, view cube |
+| `site/js/logo.js` | WSO lockup, same file as in CanSat |
 | `site/js/coach.js`, `coach_art.js`, `voice.js`, `audio.js`, `clock.js` | coach, his drawing, recorded voice, sounds and music, game clock |
 | `site/js/quiz.js`, `handbook.js`, `safety_art.js`, `diagrams.js` | questions, handbook, safety rules, diagrams |
 | `site/js/main.js` | boot (loading screen, WebGL check, pack fetch, `claude.hot` snapshot), `window.__sim` debug API |
 | `site/audio/manifest.json` | recorded voice clips, `"key|lang|level"` or `"key|lang"` → file in `site/audio/` (empty = text only) |
-| `tools/` | `serve`, `build-standalone`, `check`, `snap` + `snap-diff`, `compare-v6` (camera and labels against an older build), `dump-strings`, `keys-audit`, `safari-check`, `export-voice-script`, `measure-audio`, `zip`; small helpers `peek`, `shot`, `allsteps`; `lib/` shared code; `lead_*.mjs` review scripts of the lead (paths of the build machine) |
+| `tools/` | `serve`, `build-standalone`, `check`, `snap` + `snap-diff`, `compare-v6` (camera and labels against an older build), `design-sheet` (CanSat and CubeSat side by side), `dump-strings`, `keys-audit`, `safari-check`, `export-voice-script`, `measure-audio`, `zip`; small helpers `peek`, `shot`, `allsteps`; `lib/` shared code; `lead_*.mjs` review scripts of the lead (paths of the build machine) |
 | `tests/` | 27 areas, `lib.mjs` and `reach.mjs` (shared), `run.mjs`, `MAP.md` (what to run after which change) |
 
 ## Run and test
@@ -674,6 +675,33 @@ were hidden (`fitMarkers`). `tools/compare-v6.mjs` compares camera, labels, ring
 - Safari was not run (static check only); `inert` needs Safari 15.5, below that the scrim alone stops clicks.
 - Kazakh hint texts were written without a native reader; please have them read.
 - Hints are not read aloud: they contain changing values, so there is no recorded clip for them.
+
+## v8 — the unified design (23 Dec)
+
+Spec: `docs/history/CHANGES_v8.md`, log: `docs/history/V8_LOG.md`. CubeSat takes the look of the client's CanSat simulator. Lesson texts,
+steps, questions, hints, keys, layers, camera rules and saves are those of v7.
+
+**What changed**
+- One token set for both simulators (`css/base.css`), Inter, the sky-to-royal gradient with arcs, sentence case. Yellow = the next
+  action; selected = white (in v7 yellow).
+- White header with the WSO lockup and the chapter chip; languages moved to the menu, the settings and the pause menu.
+- Mentor redrawn as CanSat's figure; new in the same style: `pointLeft`, `lean`, `surprised`.
+- Dialogue block with Hint above Next at the right in every beat; at work a task card with a small avatar.
+- The dark studio is gone: those scenes stand on the page. The work mat stays.
+- Dark theme (settings), saved with the other settings.
+
+**Where CanSat had no answer** (decided here): see the log, last section.
+
+**Found on the way and fixed**
+- The main menu opened during the mission briefing framed the satellite while it was still open: small and off its labels.
+- The menu took over the zoom limits of the step that was left.
+
+**New strings to proofread** (kk above all): `menu.s.new`, `menu.s.free`, `menu.s.inspect`, `menu.s.book`, `menu.s.settings`, `ui.theme`, `theme.light`, `theme.dark`,
+`ui.skipLine`, `ui.keys.line`, `hs.structure.s`, `hs.power.s`. Only the case changed: `ui.coach.full`, `ui.coach.brief`, `ui.skipBadge`, `vc.*`.
+
+**Limits**
+- Safari was not run (static check only).
+- On a phone, the opening of «Куда идут шины» cuts a pin label at the right edge of the screen. Same in v7.
 
 ## Assumptions a domain expert must check (all in `site/js/config.js` unless noted)
 

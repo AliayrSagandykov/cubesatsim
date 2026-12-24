@@ -5,7 +5,7 @@
 import { t } from '../i18n.js';
 import { STEPS } from '../data/index.js';
 import { DIAGRAMS, TALK_TITLES } from '../diagrams.js';
-import { $, h, esc, CHECK } from './dom.js';
+import { $, h, esc, CHECK, CROSS } from './dom.js';
 import { UIAsk } from './ask.js';
 import { gtimeout, gclear, pauseClock, resumeClock } from '../clock.js';
 
@@ -36,11 +36,7 @@ export class UI extends UIAsk {
     p.innerHTML = '';
     const top = h('div', 'hp-top');
     top.innerHTML = `<div class="eyebrow">${esc(e.mode === 'sandbox' ? t('sbx.title') : t('ch.' + s.ch))}</div><h2 class="title">${esc(t('s.' + s.id + '.t'))}</h2>`;
-    const x = h(
-      'button',
-      'iconbtn hp-x',
-      '<svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    );
+    const x = h('button', 'iconbtn hp-x', CROSS);
     x.setAttribute('aria-label', t('ui.close'));
     x.onclick = () => this.helpPop(false);
     top.appendChild(x);
@@ -141,7 +137,7 @@ export class UI extends UIAsk {
   infoPop(title, lines, from, to) {
     const p = $('#infoPop');
     p.className = 'panel';
-    p.innerHTML = `<button class="iconbtn x" aria-label="${esc(t('ui.close'))}"><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h4>${esc(title)}</h4>${from ? `<div class="ft">${esc(from)} → ${esc(to)}</div>` : ''}${lines.map((l) => `<p>${esc(l)}</p>`).join('')}`;
+    p.innerHTML = `<button class="iconbtn x" aria-label="${esc(t('ui.close'))}">${CROSS}</button><h4>${esc(title)}</h4>${from ? `<div class="ft">${esc(from)} → ${esc(to)}</div>` : ''}${lines.map((l) => `<p>${esc(l)}</p>`).join('')}`;
     p.querySelector('.x').onclick = () => this.hidePop();
   }
   hidePop() {

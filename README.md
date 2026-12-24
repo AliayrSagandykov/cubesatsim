@@ -93,12 +93,14 @@ Everything the website uses is in `site/`. Each file starts with a short comment
 | Soldering and heating times, screwing, melting | `site/js/config.js`: `solder`, `screw`, `melt` |
 | Voltages, soldering-iron temperature | `site/js/config.js`: `volt`, `iron` |
 | How the difficulty levels differ | `site/js/config.js`: `levels`. To show a step only on some levels, give the step a `levels` field. |
-| **UI colours and fonts** | `site/css/base.css`, the variables in `:root`. Colours that carry a meaning: `--act` (yellow, act here), `--ok` (green), `--no` (red), `--info` (cyan); also `--scrim`, `--spot`, `--off`. The same meanings on the 3D model: `MEANS` in `site/js/config.js`. |
+| **UI colours and fonts** | `site/css/base.css`, the variables in `:root`. Colours that carry a meaning: `--act` (yellow, act here), `--ok` (green), `--no` (red), `--info` (cyan), `--sel` (white, selected); also `--scrim`, `--spot`, `--off`. The look is shared with the CanSat simulator, so change both. The same meanings on the 3D model: `MEANS` in `site/js/config.js`. |
+| **Dark theme** | the `body[data-theme='dark']` block in `site/css/base.css`; the mat and the lights in `site/js/scene.js` (`setTheme`, `setEnv`) |
+| WSO logo | `site/js/logo.js` |
 | Which window sits on top of which | the order is set by the `--z-*` variables in `site/css/base.css`; the list of windows and how each one closes is in `site/js/ui/layers.js`. Don't write `z-index` numbers anywhere else. |
 | The question window | `site/js/ui/ask.js`, styles in `site/css/popups.css` |
 | Keyboard keys | `site/js/engine/input.js`, function `onKey`; the table the learner sees is `KEYS` in `site/js/ui/popups.js` |
 | Hint texts | `site/js/strings/hints.js`; which hint appears when comes from each action's `hintPlan()` method and `site/js/engine/hints.js` |
-| Language buttons in the main menu | `site/js/ui/menu.js`, styles in `site/css/menu.css` |
+| Main menu: buttons, languages, labels on the satellite | `site/js/ui/menu.js`, styles in `site/css/menu.css` |
 | Look of one part of the UI | `site/css/`: `topbar`, `toolbar`, `panels`, `popups`, `menu`, `coach`, `stage` |
 | Layout on different screen sizes | `site/js/layout.js` (the calculation), `site/js/ui/zones.js` (applying it) |
 | Colours and materials of 3D parts | `site/js/world/models/materials.js` |
@@ -112,7 +114,7 @@ Everything the website uses is in `site/`. Each file starts with a short comment
 | When the coach talks | `site/js/engine/talk.js`; the speech bubble in `site/js/coach.js` |
 | Sounds and music | `site/js/audio.js` |
 | Recorded voice-over | put the clips in `site/audio/` and list them in `site/audio/manifest.json`. The lines to record are in `dist/voice-script.csv`. |
-| Page title, top-bar language buttons, loading screen | `site/index.html` |
+| Page title, header, loading screen | `site/index.html` |
 
 ### Recipes
 

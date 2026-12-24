@@ -1,20 +1,17 @@
-/* The 3D view and what is drawn on it: target markers, hold ring, view cube, flashes.
-   Order of the files: index.html. */
-
-/* ---------- 3D stage */
+/* The 3D view and what is drawn on it: hold ring, target markers with labels, view cube. Order: index.html.
+   Which markers and labels are shown, and the size of a crowded ring: js/engine/markers.js. */
 #stage {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
+  z-index: var(--z-stage);
   touch-action: none;
 }
 #gl {
   position: absolute;
   top: 0;
-  right: 0;
-  bottom: 0;
   left: 0;
   width: 100%;
   height: 100%;
@@ -31,6 +28,34 @@
   pointer-events: none;
   overflow: hidden;
 }
+#stage::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+#stage.flash-bad::after {
+  background: radial-gradient(circle at 50% 50%, rgba(var(--noC), 0) 30%, rgba(var(--noC), 0.45));
+  animation: flash 0.6s ease-out;
+}
+#stage.flash-good::after {
+  background: radial-gradient(circle at 50% 50%, rgba(var(--okC), 0) 30%, rgba(var(--okC), 0.35));
+  animation: flash 0.6s ease-out;
+}
+@keyframes flash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- the ring that fills while the learner holds */
 #holdring {
   position: absolute;
   left: 0;
@@ -39,13 +64,13 @@
   transform: translate(-50%, -50%);
 }
 #holdring .ring-bg {
-  fill: rgba(10, 18, 80, 0.55);
-  stroke: rgba(255, 255, 255, 0.35);
+  fill: rgba(var(--sink), 0.55);
+  stroke: var(--line);
   stroke-width: 7;
 }
 #holdring .ring-heat {
   fill: none;
-  stroke: var(--yellow);
+  stroke: var(--act);
   stroke-width: 7;
   stroke-linecap: round;
   stroke-dasharray: 0 100;
@@ -54,7 +79,7 @@
 }
 #holdring .ring-solder {
   fill: none;
-  stroke: #e8edf5;
+  stroke: var(--solder);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-dasharray: 0 100;
@@ -62,8 +87,8 @@
   transform-origin: 48px 48px;
 }
 #holdring .ring-txt {
-  fill: #fff;
-  font: 900 15px var(--body);
+  fill: var(--white);
+  font: 700 15px var(--body);
 }
 #holdring.green .ring-heat {
   stroke: var(--ok);
@@ -71,15 +96,8 @@
 #holdring.red .ring-heat {
   stroke: var(--no);
 }
-@media (max-width: 760px) {
-  #stage {
-    bottom: auto;
-    height: var(--stageH);
-    transition: height 0.25s;
-  }
-}
 
-/* ---------- overlay markers */
+/* ---------- markers: a ring (::before) and a label (span) */
 .mk {
   position: absolute;
   left: 0;
@@ -91,32 +109,31 @@
 .mk::before {
   content: '';
   position: absolute;
-  left: -14px;
-  top: -14px;
-  width: 28px;
-  height: 28px;
-  box-sizing: border-box;
+  width: calc(var(--ui) * 2);
+  height: calc(var(--ui) * 2);
+  left: calc(var(--ui) * -1);
+  top: calc(var(--ui) * -1);
   border-radius: 50%;
-  border: 3px solid var(--yellow);
+  border: 3px solid var(--mk, var(--act));
   box-shadow:
     0 0 0 2px var(--edge),
     inset 0 0 0 2px var(--edge);
   animation: mkpulse 1.4s ease-in-out infinite;
 }
 .mk.small::before {
-  left: -9px;
-  top: -9px;
-  width: 18px;
-  height: 18px;
+  width: calc(var(--ui) * 1.3);
+  height: calc(var(--ui) * 1.3);
+  left: calc(var(--ui) * -0.65);
+  top: calc(var(--ui) * -0.65);
   border-width: 2.5px;
 }
 .mk.dim::before {
-  border-color: rgba(185, 198, 255, 0.75);
+  border-color: var(--mk, var(--muted));
   animation: none;
 }
 .mk.sel::before {
-  border-color: var(--info);
-  background: rgba(91, 203, 255, 0.3);
+  border-color: var(--white);
+  background: var(--line2);
   animation: none;
 }
 .mk.bad::before {
@@ -132,44 +149,59 @@
   height: 10px;
   border-width: 2px;
 }
+.mk.reveal::before {
+  border-color: var(--ok);
+  background: rgba(var(--okC), 0.35);
+  animation: mkpulse 1s ease-in-out infinite;
+}
 .mk.blink::before {
   animation: mkblink 0.22s 6;
+}
+@supports (background: color-mix(in srgb, red 50%, blue)) {
+  .mk[style*='--mk']::before {
+    background: color-mix(in srgb, var(--mk) 35%, transparent);
+  }
+}
+/* markers wait while the tool is not in hand (one call to action) */
+#labels.wait .mk::before {
+  animation: none;
+  opacity: 0.35;
 }
 .mk span {
   position: absolute;
   left: 18px;
   top: -12px;
   white-space: nowrap;
-  font: 900 12px/1 var(--body);
-  letter-spacing: 0.02em;
+  font: 700 calc(var(--ui) * 0.82) / 1 var(--body);
   padding: 5px 8px;
   border-radius: 8px;
-  background: rgba(10, 18, 80, 0.92);
-  border: 1.5px solid var(--yellow);
-  color: var(--yellow);
+  background: var(--panel2);
+  border: 1.5px solid var(--act);
+  color: var(--white);
   box-shadow: 0 0 0 1.5px var(--edge);
 }
 .mk.small span {
   left: 13px;
   top: -10px;
-  font-size: 11px;
+  font-size: calc(var(--ui) * 0.75);
   padding: 3px 6px;
 }
-.mk.dim span {
+.mk.dim span,
+.mk.lbl span {
   border-color: var(--line2);
-  color: #fff;
 }
-.mk.done span {
+.mk.done span,
+.mk.reveal span {
   border-color: var(--ok);
-  color: var(--ok);
 }
 .mk.lblleft span {
   left: auto;
   right: 13px;
 }
 .mk.pin span {
-  font-size: 10px;
-  padding: 2px 5px;
+  font-size: 9.5px;
+  letter-spacing: -0.02em;
+  padding: 2px 4px;
   top: -9px;
 }
 .mk.lbl::before {
@@ -179,62 +211,13 @@
   left: 0;
   top: 0;
   transform: translate(-50%, -150%);
-  color: #fff;
-  border-color: var(--line2);
 }
 .mk.lbl.target span {
-  color: var(--yellow);
-  border-color: var(--yellow);
+  border-color: var(--act);
 }
 .mk.lbl.big span {
-  font-size: 13px;
+  font-size: calc(var(--px) * 13);
   padding: 7px 10px;
-}
-@keyframes mkpulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.22);
-    opacity: 0.7;
-  }
-}
-@keyframes mkblink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.1;
-  }
-}
-#stage::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  pointer-events: none;
-  opacity: 0;
-}
-#stage.flash-bad::after {
-  background: radial-gradient(circle at 50% 50%, rgba(255, 75, 75, 0) 30%, rgba(255, 75, 75, 0.45));
-  animation: flash 0.6s ease-out;
-}
-#stage.flash-good::after {
-  background: radial-gradient(circle at 50% 50%, rgba(62, 220, 129, 0) 30%, rgba(62, 220, 129, 0.35));
-  animation: flash 0.6s ease-out;
-}
-@keyframes flash {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
 }
 .mk.vert span {
   writing-mode: vertical-rl;
@@ -262,72 +245,49 @@
   line-height: 1.2;
   font-size: 11px;
 }
-.mk.reveal::before {
-  border-color: var(--ok);
-  background: rgba(62, 220, 129, 0.35);
-  animation: mkpulse 1s ease-in-out infinite;
+.mk[style*='--ringd']::before {
+  width: var(--ringd);
+  height: var(--ringd);
+  left: calc(var(--ringd) / -2);
+  top: calc(var(--ringd) / -2);
+  border-width: 2px;
 }
-.mk.reveal span {
-  border-color: var(--ok);
-  color: var(--ok);
+.mk.nolbl span {
+  display: none;
 }
-.mk::before {
-  border-color: var(--mk, var(--yellow));
-}
-.mk.dim::before {
-  border-color: var(--mk, rgba(185, 198, 255, 0.75));
-}
-@supports (background: color-mix(in srgb, red 50%, blue)) {
-  .mk[style*='--mk']::before {
-    background: color-mix(in srgb, var(--mk) 35%, transparent);
+@keyframes mkpulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.7;
   }
 }
-#stage {
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  height: auto !important;
-  top: 0 !important;
-  bottom: 0 !important;
+@keyframes mkblink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.1;
+  }
 }
 
-/* markers wait while the tool is not in hand (one call to action) */
-#labels.wait .mk::before {
-  animation: none;
-  opacity: 0.35;
-}
-.mk::before {
-  width: calc(var(--ui) * 2);
-  height: calc(var(--ui) * 2);
-  left: calc(var(--ui) * -1);
-  top: calc(var(--ui) * -1);
-}
-.mk.small::before {
-  width: calc(var(--ui) * 1.3);
-  height: calc(var(--ui) * 1.3);
-  left: calc(var(--ui) * -0.65);
-  top: calc(var(--ui) * -0.65);
-}
-.mk span {
-  font-size: calc(var(--ui) * 0.82);
-}
-.mk.small span {
-  font-size: calc(var(--ui) * 0.75);
-}
-
-/* ---- v5: mission-briefing hotspots on the model (large ring, leader line, label on the outer side) ---- */
+/* mission briefing: large ring, leader line, large label */
 .mk.hs::before {
   width: calc(var(--ui) * 3);
   height: calc(var(--ui) * 3);
   left: calc(var(--ui) * -1.5);
   top: calc(var(--ui) * -1.5);
   border-width: 4px;
-  background: rgba(255, 210, 26, 0.18);
+  background: rgba(var(--actC), 0.18);
 }
 .mk.hs span {
   top: calc(var(--ui) * -1);
-  font: 900 calc(var(--ui) * 1)/1 var(--body);
+  font: 700 calc(var(--ui) * 1) / 1 var(--body);
   padding: calc(var(--ui) * 0.5) calc(var(--ui) * 0.75);
   border-width: 2px;
 }
@@ -344,7 +304,7 @@
   top: -1px;
   height: 3px;
   width: calc(var(--ui) * 3.5);
-  background: var(--yellow);
+  background: var(--act);
   box-shadow: 0 0 0 2px var(--edge);
 }
 .mk.hs.hs-r::after {
@@ -365,16 +325,26 @@
 .mk.hs.done::after {
   background: var(--ok);
 }
-.mk.hs.done span::before {
-  content: '\2713\00a0';
+.mk.hs.hs-up span {
+  left: 0;
+  right: auto;
+  top: auto;
+  bottom: calc(var(--ui) * 1.9);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.mk.hs.hs-up::after {
+  display: none;
 }
 
-/* ---- v5: view cube ---- */
+/* ---------- view cube */
 #vcube {
+  position: absolute;
+  z-index: var(--z-hud);
   display: flex;
-  gap: calc(var(--ui) * 0.4);
-  align-items: flex-start;
   flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: calc(var(--ui) * 0.4);
   pointer-events: none;
 }
 #vcube.below {
@@ -395,70 +365,39 @@
   font-family: var(--body);
 }
 #vcube .vc-r {
-  fill: rgba(29, 47, 138, 0.92);
-  stroke: rgba(185, 198, 255, 0.55);
+  fill: var(--panel2);
+  stroke: var(--line2);
   stroke-width: 0.025;
   cursor: pointer;
 }
-#vcube .vc-face .vc-face {
-  fill: rgba(29, 47, 138, 0.92);
-}
 #vcube .vc-r.vc-face {
-  fill: rgba(36, 58, 160, 0.95);
+  fill: var(--panel);
 }
 #vcube .vc-r:hover {
-  fill: rgba(255, 210, 26, 0.85);
+  fill: var(--white);
+}
+#vcube .vc-r:hover ~ text {
+  fill: var(--selT);
 }
 #vcube text {
-  fill: #fff;
-  font-weight: 900;
+  fill: var(--white);
+  font-weight: 700;
   pointer-events: none;
-  letter-spacing: 0.02em;
 }
 #vcube .vc-triad text {
   paint-order: stroke;
-  stroke: #0a1245;
+  stroke: var(--navy0);
   stroke-width: 0.06;
 }
 #vcube .vc-home {
   pointer-events: auto;
-  flex: none;
+  background: var(--panel2);
+  border: 1.5px solid var(--line2);
 }
-#vcube .vc-home svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 2;
-  stroke-linejoin: round;
+#vcube .vc-home:hover {
+  background: var(--panel);
+  border-color: var(--sel);
 }
-.mk.hs.hs-up span {
-  left: 0;
-  right: auto;
-  top: auto;
-  bottom: calc(var(--ui) * 1.9);
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-.mk.hs.hs-up::after {
+.mk span:empty {
   display: none;
-}
-
-/* v5b: ring size from the nearest neighbour (set per marker by the engine), labels that would pile up hidden */
-.mk[style*='--ringd']::before {
-  width: var(--ringd);
-  height: var(--ringd);
-  left: calc(var(--ringd) / -2);
-  top: calc(var(--ringd) / -2);
-  border-width: 2px;
-}
-.mk.nolbl span {
-  display: none;
-}
-
-#stage {
-  z-index: var(--z-stage);
-}
-#vcube {
-  z-index: var(--z-hud);
 }

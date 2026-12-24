@@ -49,7 +49,7 @@ export class WorldPack extends WorldBoards {
     lm.add(screw);
     this.potScrew = screw;
     const lmTex = MD.canvasTex(512, 256, (c, W, H) => {
-      c.font = '900 30px Lato, sans-serif';
+      c.font = '800 30px Inter, sans-serif';
       c.fillStyle = '#fff';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
@@ -57,7 +57,7 @@ export class WorldPack extends WorldBoards {
       c.fillText('IN−', 46, 196);
       c.fillText('OUT+', W - 56, 60);
       c.fillText('OUT−', W - 56, 196);
-      c.font = '900 26px Lato, sans-serif';
+      c.font = '800 26px Inter, sans-serif';
       c.fillText('LM2596S DC-DC', W / 2, 232);
     });
     const lmDecal = new THREE.Mesh(
@@ -107,7 +107,7 @@ export class WorldPack extends WorldBoards {
       taps.add(t);
     }
     const tapTex = MD.canvasTex(512, 64, (c, W, H) => {
-      c.font = '900 30px Lato, sans-serif';
+      c.font = '800 30px Inter, sans-serif';
       c.fillStyle = '#fff';
       c.textAlign = 'center';
       c.textBaseline = 'middle';

@@ -87,10 +87,12 @@ export class EngineTalk extends EngineSave {
     return out;
   }
   // v5: texts the compact coach may show by itself during this step's work (prompts + the automatic lines)
-  stepDoTexts() {
+  // `brief`: only the task itself; the rare lines (a tool in the hand for the first time, flux) may lie over the model
+  stepDoTexts(brief) {
     const s = STEPS[this.stepIdx];
     if (!s) return [];
     const out = (this.defs || []).filter((a) => a.type !== 'info').map((a) => this.defPrompt(s, a));
+    if (brief) return out;
     const solder = (this.defs || []).some((a) => a.type === 'solder');
     const tools = new Set(
       (this.defs || [])

@@ -5,7 +5,7 @@ import { t } from './i18n.js';
 import { gnow, isPaused } from './clock.js';
 import { CONFIG } from './config.js';
 import { getLang } from './i18n.js';
-import { coachSVG, setFace, AVATAR_VIEW } from './coach_art.js';
+import { MOODS, coachSVG, setFace, AVATAR_VIEW, BUST_VIEW } from './coach_art.js';
 
 const POSE_OF = {
   calm: 'explain',
@@ -13,7 +13,8 @@ const POSE_OF = {
   concerned: 'concerned',
   thinking: 'thinking',
   point: 'point',
-  lean: 'thinking',
+  pointLeft: 'pointLeft',
+  lean: 'lean',
   neutral: 'neutral',
   explain: 'explain',
 };
@@ -29,15 +30,9 @@ export class Coach {
     const root = document.createElement('div');
     root.id = 'coach';
     root.className = 'hidden empty';
-    root.innerHTML = `<div class="c-body"></div><div class="c-face" role="img"></div><div class="c-bubble" role="status" aria-live="polite"><div class="c-obj" hidden><span class="c-obj-t"></span><button class="c-obj-i" hidden></button><span class="c-obj-n"></span></div><button class="c-objact btn primary" hidden></button><div class="c-name"></div><button class="c-replay" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><p class="c-text"></p><div class="c-foot"><span class="c-replies"></span><button class="c-ok btn primary small hidden"></button><button class="c-more hidden"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>`;
+    root.innerHTML = `<div class="c-body"></div><div class="c-face" role="img"></div><div class="c-bubble" role="status" aria-live="polite"><div class="c-obj" hidden><span class="c-obj-t"></span><button class="c-obj-i" hidden></button><span class="c-obj-n"></span><span class="c-btns"><button class="c-back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="c-help">?</button></span></div><button class="c-objact btn primary" hidden></button><div class="c-name"></div><button class="c-skip" type="button"></button><button class="c-replay" hidden><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button><p class="c-text"></p><div class="c-foot"><span class="c-replies"></span><button class="c-ok btn primary small hidden"></button><button class="c-more hidden"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>`;
     root.querySelector('.c-face').innerHTML = coachSVG(AVATAR_VIEW, 'face').replace('xMidYMax', 'xMidYMid');
-    root.querySelector('.c-body').innerHTML = coachSVG();
-    root
-      .querySelector('.c-bubble')
-      .insertAdjacentHTML(
-        'beforeend',
-        '<div class="c-btns"><button class="c-back"></button><button class="c-hint"><span></span><i class="dots3"><b></b><b></b><b></b></i></button><button class="c-help">?</button></div>',
-      );
+    root.querySelector('.c-body').innerHTML = '<div class="m-glow"></div>' + coachSVG(BUST_VIEW, 'm-svg');
     document.getElementById('app').appendChild(root);
     this.el = root;
     this.face = root.querySelector('.c-face svg');
@@ -47,6 +42,12 @@ export class Coach {
     this.okBtn = root.querySelector('.c-ok');
     this.moreBtn = root.querySelector('.c-more');
     this.replayBtn = root.querySelector('.c-replay');
+    this.skipBtn = root.querySelector('.c-skip'); // finishes the line, as a tap on the bubble does
+    this.skipBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      this.e.audio.click();
+      if (this.cur && this.cur.typed < this.cur.full.length) this.tap();
+    });
     root.querySelector('.c-bubble').addEventListener('click', (ev) => {
       if (ev.target.closest('.c-ok') || ev.target.closest('.c-replay')) return;
       this.tap();
@@ -76,7 +77,7 @@ export class Coach {
     const p = POSE_OF[pose] || pose || POSE_OF[m] || 'explain';
     this.el.dataset.mood = m;
     this.el.dataset.pose = p;
-    this.fs.mood = { calm: 'calm', pleased: 'pleased', concerned: 'concerned', thinking: 'thinking' }[m] || 'calm';
+    this.fs.mood = MOODS.includes(m) ? m : 'calm';
     this.fs.pose = p;
     this.drawFace();
   }
@@ -183,6 +184,7 @@ export class Coach {
     this.el.querySelector('.c-replies').innerHTML = '';
     this.el.querySelector('.c-name').textContent = CONFIG.coach.name[getLang()] || t('coach.name');
     this.okBtn.textContent = t('coach.ok');
+    this.skipBtn.textContent = t('ui.skipLine');
     this.el.classList.toggle('hinting', msg.pose === 'lean');
     this.startBubble();
     this.e.ui?.askSync?.();
@@ -335,7 +337,7 @@ export class Coach {
     if (!m.replies || box.childElementCount) return;
     for (const r of m.replies) {
       const b = document.createElement('button');
-      b.className = 'btn small c-reply';
+      b.className = 'btn small c-reply' + (box.childElementCount ? '' : ' first'); // the first one goes on
       b.textContent = r.label;
       b.onclick = (ev) => {
         ev.stopPropagation();

@@ -12,9 +12,9 @@ export class UIAsk extends UIPanels {
   buildAsk() {
     const p = $('#askPop');
     p.tabIndex = -1;
-    p.innerHTML = `<div id="askBody"><div class="ak-top"><div class="ak-face" role="img"></div><p class="ak-say" aria-live="polite"></p></div>
+    p.innerHTML = `<div id="askBody"><div class="ak-top"><div class="ak-face" role="img"></div><p class="ak-say" aria-live="polite"></p><button class="c-hint ak-hint"><span></span><i class="dots3"><b></b><b></b><b></b></i></button></div>
       <div class="ak-mid"><div id="askQ"></div><p class="ak-why" aria-live="polite" hidden></p></div>
-      <div class="ak-foot"><button class="c-hint ak-hint"><span></span><i class="dots3"><b></b><b></b><b></b></i></button><button class="btn primary ak-ok"></button></div></div>`;
+      <div class="ak-foot"><button class="btn primary ak-ok"></button></div></div>`;
     const f = p.querySelector('.ak-face');
     f.innerHTML = coachSVG(AVATAR_VIEW, 'face').replace('xMidYMax', 'xMidYMid');
     this.e.coach.faces.push(f.querySelector('svg'));

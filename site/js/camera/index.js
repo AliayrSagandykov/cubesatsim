@@ -26,6 +26,14 @@ import { visBox } from './subject.js';
 import { CameraPose } from './pose.js';
 import { gtimeout, gclear } from '../clock.js';
 
+// what the main menu names: subsystem, part, side of the label
+const MENU_PARTS = [
+  ['structure', 'plate_top', -1],
+  ['sensors', 'board3', 1],
+  ['radio', 'board2', -1],
+  ['brain', 'board1', 1],
+  ['power', 'pack', -1],
+];
 const ASK_TYPES = new Set(['check', 'predict', 'flightquiz', 'safety']); // questions keep the pose of the action before them
 
 export class CameraDirector extends CameraPose {
@@ -76,6 +84,26 @@ export class CameraDirector extends CameraPose {
   // a place that is not a step: menu, Inspect, free-build overview, power-on
   fixed(name, dur) {
     this.stage.fly(FIXED[name], dur);
+  }
+  // main menu: the floating satellite fitted into the free part of the screen, and where its parts are on the screen
+  menuPose() {
+    const box = visBox(this.world.sat, new THREE.Box3());
+    if (box.isEmpty()) return;
+    const f = FIXED.menu;
+    // the zoom limits of the step that was left do not apply here
+    this.stage.controls.minDistance = 1;
+    this.stage.controls.maxDistance = 1e5;
+    this.stage.fly(this.camFit(box, this.camDirOf(f), 0.92), 0);
+    this.stage.dirty = true;
+  }
+  menuParts() {
+    // (empty while the menu is being entered: the satellite of the game has not made room for the finished one yet)
+    return MENU_PARTS.flatMap(([id, part, side]) => {
+      const b = visBox(this.world.o3(part), new THREE.Box3());
+      if (b.isEmpty()) return [];
+      const r = this.projBox(b, false);
+      return { id, side, x0: r.x0, x1: r.x1, y: (r.y0 + r.y1) / 2 };
+    });
   }
   // a new action takes its own authored direction if it has one
   // v5b: every action with targets gets its own working pose: the action's working subject (its targets plus a

@@ -15,7 +15,10 @@ async function pointerTests() {
   };
   const waitOptions = async () => {
     for (let i = 0; i < 80; i++) {
-      if ((await markers(p, 'a:g')).length) return true;
+      if ((await markers(p, 'a:g')).length) {
+        await p.waitForTimeout(150); // v8: with the options the dialogue turns into the task card and the view is fitted to them
+        return true;
+      }
       await p.evaluate(() => window.__sim.tapCoach());
       await p.waitForTimeout(100);
     }

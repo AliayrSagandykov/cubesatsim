@@ -22,33 +22,33 @@ async function shellTests() {
   if (m.mode !== 'menu' || m.cont) fail('shell: fresh load should show the menu without «Продолжить»');
   else log('  ok menu without save:', m.btns.join(' | '));
   if (pictures) await p.screenshot({ path: `${OUT}/v2_menu_nosave.jpg`, type: 'jpeg', quality: 75 });
-  // v7: the language in the main menu — the large row and the pills of the top bar, with a real mouse; remembered
+  // v7: the language in the main menu, with a real mouse; remembered (v8: a row of plain links, no pills in the header)
   for (const [sel, want] of [
     ['#mLang-kk', 'kk'],
     ['#mLang-en', 'en'],
-    ['.langs [data-lang="ru"]', 'ru'],
+    ['#mLang-ru', 'ru'],
     ['#mLang-kk', 'kk'],
   ]) {
     const b = await p.locator(sel).boundingBox();
     await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
     const r = await p.evaluate(() => ({
       lang: window.__sim.state.lang,
-      cur: document.querySelector('.m-lang.cur')?.lang,
+      cur: document.querySelector('.m-lang [aria-pressed="true"]')?.lang,
       title: document.querySelector('#menu h1').textContent,
-      h: [...document.querySelectorAll('.m-lang, #mFree')].map((x) => Math.round(x.getBoundingClientRect().height)),
-      top: new Set([...document.querySelectorAll('.m-lang')].map((x) => Math.round(x.getBoundingClientRect().top)))
-        .size,
+      h: [...document.querySelectorAll('.m-lang button')].map((x) => Math.round(x.getBoundingClientRect().height)),
+      top: new Set(
+        [...document.querySelectorAll('.m-lang button')].map((x) => Math.round(x.getBoundingClientRect().top)),
+      ).size,
     }));
     if (r.lang !== want || r.cur !== want) fail(`menu language: ${sel} → ${JSON.stringify(r)}`);
-    if (r.top !== 1 || new Set(r.h).size !== 1)
-      fail('menu language: not one row of the height of the menu buttons: ' + r.h);
+    if (r.top !== 1 || Math.min(...r.h) < 43.5) fail('menu language: not one row of links at least 44 px high: ' + r.h);
   }
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem(window.__sim.config.storageKey)).lang);
   if (saved !== 'kk') fail('menu language is not remembered: ' + saved);
   await p.goto(BASE);
   await p.waitForFunction('window.__sim');
   if ((await p.evaluate(() => window.__sim.state.lang)) !== 'kk') fail('menu language is lost after a reload');
-  else log('  ok languages in the menu: large row and top bar, remembered after a reload');
+  else log('  ok languages in the menu, remembered after a reload');
   await p.click('#mLang-ru');
   // static checks: coach keys in 3 languages, module pin counts
   const keys = await p.evaluate(() => window.__sim.keysWithPrefix('coach.'));

@@ -38,6 +38,8 @@ export default {
     "This is your satellite. CubeSats are built from 10×10×10 cm cubes, and ours uses two: 100×100×194 mm.|It will go up on a balloon, measure pressure, temperature, humidity, light, the magnetic field, motion and position, write it all to microSD and send it to the ground over LoRa.|The satellite has opened up so you can see its five parts. Tap each yellow ring and I'll tell you what that part does.",
   ],
   'hs.structure': ['Қаңқа', 'Каркас', 'Frame'],
+  'hs.structure.s': ['тақталар, біліктер, панельдер', 'плиты, стержни, панели', 'plates, rods, panels'],
+  'hs.power.s': ['аккумуляторлар, BMS, DC-DC', 'аккумуляторы, BMS, DC-DC', 'cells, BMS, DC-DC'],
   'hs.power': ['Қуат', 'Питание', 'Power'],
   'hs.brain': ['Board 1 · борттық компьютер', 'Board 1 · бортовой компьютер', 'Board 1 · flight computer'],
   'hs.radio': ['Board 2 · радио және жад', 'Board 2 · радио и память', 'Board 2 · radio and memory'],

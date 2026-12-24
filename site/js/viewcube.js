@@ -17,7 +17,7 @@ const FACES = [
 const AX = [
   { k: 'X', d: [1, 0, 0], c: '#FF4B4B' },
   { k: 'Y', d: [0, 0, -1], c: '#3EDC81' },
-  { k: 'Z', d: [0, 1, 0], c: '#5BCBFF' },
+  { k: 'Z', d: [0, 1, 0], c: '#7FD0FF' },
 ];
 const B = 0.26; // width of the edge / corner bands on each face (fraction of the half-size 1)
 const V = (a) => new THREE.Vector3(...a);
@@ -156,7 +156,7 @@ export class ViewCube {
       const p = P(V(A.d));
       const x2 = o[0] + p[0] * 0.5,
         y2 = o[1] + p[1] * 0.5;
-      return `<line x1="${o[0].toFixed(3)}" y1="${o[1].toFixed(3)}" x2="${x2.toFixed(3)}" y2="${y2.toFixed(3)}" stroke="${A.c}" stroke-width="0.09" stroke-linecap="round"/><text x="${(o[0] + p[0] * 0.72).toFixed(3)}" y="${(o[1] + p[1] * 0.72).toFixed(3)}" fill="${A.c}" font-size="0.28" font-weight="900" text-anchor="middle" dominant-baseline="central">${A.k}</text>`;
+      return `<line x1="${o[0].toFixed(3)}" y1="${o[1].toFixed(3)}" x2="${x2.toFixed(3)}" y2="${y2.toFixed(3)}" stroke="${A.c}" stroke-width="0.09" stroke-linecap="round"/><text x="${(o[0] + p[0] * 0.72).toFixed(3)}" y="${(o[1] + p[1] * 0.72).toFixed(3)}" fill="${A.c}" font-size="0.28" font-weight="700" text-anchor="middle" dominant-baseline="central">${A.k}</text>`;
     });
     this.svg.innerHTML = out.join('') + `<g class="vc-triad" pointer-events="none">${tri.join('')}</g>`;
     this.svg.setAttribute('aria-label', t('vc.label'));
