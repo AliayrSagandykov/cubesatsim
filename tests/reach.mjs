@@ -59,7 +59,9 @@ export async function installReach(page) {
     const wayForward = () => {
       const S = window.__sim;
       if (
-        buttons().some((b) => !b.closest('#topbar, #vcube') && !b.matches('.c-back, .c-help, .c-hint, .nextbtn.locked'))
+        buttons().some(
+          (b) => !b.closest('#topbar, #vcube') && !b.matches('.c-back, .c-help, #btnHint, .nextbtn.locked'),
+        )
       )
         return true;
       if (S.state.stepDone) return false;

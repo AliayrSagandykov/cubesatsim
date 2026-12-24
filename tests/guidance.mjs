@@ -127,7 +127,7 @@ async function guidanceTests() {
   await p.waitForTimeout(6800);
   await E(() => window.__sim.eng.idleCheck());
   const pose = await E(() => ({ pose: document.getElementById('coach').dataset.pose, t: window.__sim.coach.text }));
-  if (pose.pose !== 'thinking') fail('guidance: no hint after 12 s idle ' + JSON.stringify(pose));
+  if (pose.pose !== 'lean') fail('guidance: no hint after 12 s idle ' + JSON.stringify(pose));
   else log('  ok 12 s idle → the coach leans in: «' + pose.t.slice(0, 60) + '»');
   // a wrong click → coach reaction
   await E(() => {

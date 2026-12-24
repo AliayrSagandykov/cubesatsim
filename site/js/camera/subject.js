@@ -112,11 +112,22 @@ export class CameraSubject extends CameraBase {
     if (!a) return [];
     const pts = [];
     for (const i of this.overlay.items.values())
-      if (i.id.startsWith(a.prefix) && !i.isLabel && !/\blbl\b/.test(i.el.className) && i.pick !== false && i.pos) {
+      // (_clHide: hidden for the moment because it lay on another ring — in the small picture of the dialogue — still a target)
+      if (
+        i.id.startsWith(a.prefix) &&
+        !i.isLabel &&
+        !/\blbl\b/.test(i.el.className) &&
+        (i.pick !== false || i._clHide) &&
+        i.pos
+      ) {
         const p = typeof i.pos === 'function' ? i.pos() : i.pos;
         if (p) pts.push(p.clone ? p.clone() : p);
       }
     return pts;
+  }
+  targetsStacked() {
+    const a = this.actions[this.actionIdx];
+    return !!a && [...this.overlay.items.values()].some((i) => i._clHide && i.id.startsWith(a.prefix));
   }
   targetsBox() {
     const a = this.actions[this.actionIdx];

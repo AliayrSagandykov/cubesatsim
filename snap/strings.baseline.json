@@ -9264,6 +9264,23 @@
    "hard": "Power"
   }
  },
+ "hs.power.s": {
+  "kk": {
+   "easy": "аккумуляторлар, BMS, DC-DC",
+   "medium": "аккумуляторлар, BMS, DC-DC",
+   "hard": "аккумуляторлар, BMS, DC-DC"
+  },
+  "ru": {
+   "easy": "аккумуляторы, BMS, DC-DC",
+   "medium": "аккумуляторы, BMS, DC-DC",
+   "hard": "аккумуляторы, BMS, DC-DC"
+  },
+  "en": {
+   "easy": "cells, BMS, DC-DC",
+   "medium": "cells, BMS, DC-DC",
+   "hard": "cells, BMS, DC-DC"
+  }
+ },
  "hs.radio": {
   "kk": {
    "easy": "Board 2 · радио және жад",
@@ -9313,6 +9330,23 @@
    "easy": "Frame",
    "medium": "Frame",
    "hard": "Frame"
+  }
+ },
+ "hs.structure.s": {
+  "kk": {
+   "easy": "тақталар, біліктер, панельдер",
+   "medium": "тақталар, біліктер, панельдер",
+   "hard": "тақталар, біліктер, панельдер"
+  },
+  "ru": {
+   "easy": "плиты, стержни, панели",
+   "medium": "плиты, стержни, панели",
+   "hard": "плиты, стержни, панели"
+  },
+  "en": {
+   "easy": "plates, rods, panels",
+   "medium": "plates, rods, panels",
+   "hard": "plates, rods, panels"
   }
  },
  "lvl.easy": {
@@ -10083,6 +10117,91 @@
    "easy": "Labels don't match: {a} → {b}. Pin to pin, by matching labels.",
    "medium": "Labels don't match: {a} → {b}. Pin to pin, by matching labels.",
    "hard": "Labels don't match: {a} → {b}. Pin to pin, by matching labels."
+  }
+ },
+ "menu.s.book": {
+  "kk": {
+   "easy": "Құралдар мен бөлшектер",
+   "medium": "Құралдар мен бөлшектер",
+   "hard": "Құралдар мен бөлшектер"
+  },
+  "ru": {
+   "easy": "Инструменты и детали",
+   "medium": "Инструменты и детали",
+   "hard": "Инструменты и детали"
+  },
+  "en": {
+   "easy": "Tools and parts",
+   "medium": "Tools and parts",
+   "hard": "Tools and parts"
+  }
+ },
+ "menu.s.free": {
+  "kk": {
+   "easy": "Өз ретіңмен жина",
+   "medium": "Өз ретіңмен жина",
+   "hard": "Өз ретіңмен жина"
+  },
+  "ru": {
+   "easy": "Собирай в своём порядке",
+   "medium": "Собирай в своём порядке",
+   "hard": "Собирай в своём порядке"
+  },
+  "en": {
+   "easy": "Build in your own order",
+   "medium": "Build in your own order",
+   "hard": "Build in your own order"
+  }
+ },
+ "menu.s.inspect": {
+  "kk": {
+   "easy": "Әр бөлшек пен сым",
+   "medium": "Әр бөлшек пен сым",
+   "hard": "Әр бөлшек пен сым"
+  },
+  "ru": {
+   "easy": "Каждая деталь и провод",
+   "medium": "Каждая деталь и провод",
+   "hard": "Каждая деталь и провод"
+  },
+  "en": {
+   "easy": "Every part and wire",
+   "medium": "Every part and wire",
+   "hard": "Every part and wire"
+  }
+ },
+ "menu.s.new": {
+  "kk": {
+   "easy": "Ұстазбен бірге: алғашқы дәнекерден ұшуға дейін",
+   "medium": "Ұстазбен бірге: алғашқы дәнекерден ұшуға дейін",
+   "hard": "Ұстазбен бірге: алғашқы дәнекерден ұшуға дейін"
+  },
+  "ru": {
+   "easy": "С наставником: от первой пайки до полёта",
+   "medium": "С наставником: от первой пайки до полёта",
+   "hard": "С наставником: от первой пайки до полёта"
+  },
+  "en": {
+   "easy": "With the coach: from the first joint to the flight",
+   "medium": "With the coach: from the first joint to the flight",
+   "hard": "With the coach: from the first joint to the flight"
+  }
+ },
+ "menu.s.settings": {
+  "kk": {
+   "easy": "Деңгей, тақырып, дыбыс",
+   "medium": "Деңгей, тақырып, дыбыс",
+   "hard": "Деңгей, тақырып, дыбыс"
+  },
+  "ru": {
+   "easy": "Уровень, тема, звук",
+   "medium": "Уровень, тема, звук",
+   "hard": "Уровень, тема, звук"
+  },
+  "en": {
+   "easy": "Level, theme, sound",
+   "medium": "Level, theme, sound",
+   "hard": "Level, theme, sound"
   }
  },
  "n.ant": {
@@ -21198,6 +21317,40 @@
    "hard": "Not there. Board 2 is microSD and LoRa on SPI — the 10-pin header. Board 3 is the I2C sensors and the GPS on UART — the 7-pin header. The cells' 12 V never goes to these headers."
   }
  },
+ "theme.dark": {
+  "kk": {
+   "easy": "Қараңғы",
+   "medium": "Қараңғы",
+   "hard": "Қараңғы"
+  },
+  "ru": {
+   "easy": "Тёмная",
+   "medium": "Тёмная",
+   "hard": "Тёмная"
+  },
+  "en": {
+   "easy": "Dark",
+   "medium": "Dark",
+   "hard": "Dark"
+  }
+ },
+ "theme.light": {
+  "kk": {
+   "easy": "Ашық",
+   "medium": "Ашық",
+   "hard": "Ашық"
+  },
+  "ru": {
+   "easy": "Светлая",
+   "medium": "Светлая",
+   "hard": "Светлая"
+  },
+  "en": {
+   "easy": "Light",
+   "medium": "Light",
+   "hard": "Light"
+  }
+ },
  "tk.c1": {
   "kk": {
    "easy": "DC-DC бапталған: тілше жасыл аймақта болды",
@@ -22508,36 +22661,36 @@
  },
  "ui.coach.brief": {
   "kk": {
-   "easy": "қысқа",
-   "medium": "қысқа",
-   "hard": "қысқа"
+   "easy": "Қысқа",
+   "medium": "Қысқа",
+   "hard": "Қысқа"
   },
   "ru": {
-   "easy": "кратко",
-   "medium": "кратко",
-   "hard": "кратко"
+   "easy": "Кратко",
+   "medium": "Кратко",
+   "hard": "Кратко"
   },
   "en": {
-   "easy": "brief",
-   "medium": "brief",
-   "hard": "brief"
+   "easy": "Brief",
+   "medium": "Brief",
+   "hard": "Brief"
   }
  },
  "ui.coach.full": {
   "kk": {
-   "easy": "толық",
-   "medium": "толық",
-   "hard": "толық"
+   "easy": "Толық",
+   "medium": "Толық",
+   "hard": "Толық"
   },
   "ru": {
-   "easy": "подробно",
-   "medium": "подробно",
-   "hard": "подробно"
+   "easy": "Подробно",
+   "medium": "Подробно",
+   "hard": "Подробно"
   },
   "en": {
-   "easy": "detailed",
-   "medium": "detailed",
-   "hard": "detailed"
+   "easy": "Detailed",
+   "medium": "Detailed",
+   "hard": "Detailed"
   }
  },
  "ui.coachMode": {
@@ -23116,6 +23269,23 @@
    "easy": "hint",
    "medium": "hint",
    "hard": "hint"
+  }
+ },
+ "ui.keys.line": {
+  "kk": {
+   "easy": "Esc — үзіліс · Enter немесе бос орын — әрі қарай · H — кеңес · 1–3 — жауап",
+   "medium": "Esc — үзіліс · Enter немесе бос орын — әрі қарай · H — кеңес · 1–3 — жауап",
+   "hard": "Esc — үзіліс · Enter немесе бос орын — әрі қарай · H — кеңес · 1–3 — жауап"
+  },
+  "ru": {
+   "easy": "Esc — пауза · Enter или пробел — дальше · H — подсказка · 1–3 — ответ",
+   "medium": "Esc — пауза · Enter или пробел — дальше · H — подсказка · 1–3 — ответ",
+   "hard": "Esc — пауза · Enter или пробел — дальше · H — подсказка · 1–3 — ответ"
+  },
+  "en": {
+   "easy": "Esc — pause · Enter or Space — go on · H — hint · 1–3 — answer",
+   "medium": "Esc — pause · Enter or Space — go on · H — hint · 1–3 — answer",
+   "hard": "Esc — pause · Enter or Space — go on · H — hint · 1–3 — answer"
   }
  },
  "ui.keys.num": {
@@ -24293,19 +24463,36 @@
  },
  "ui.skipBadge": {
   "kk": {
-   "easy": "АЙНАЛДЫРУ",
-   "medium": "АЙНАЛДЫРУ",
-   "hard": "АЙНАЛДЫРУ"
+   "easy": "Айналдыру",
+   "medium": "Айналдыру",
+   "hard": "Айналдыру"
   },
   "ru": {
-   "easy": "ПЕРЕМОТКА",
-   "medium": "ПЕРЕМОТКА",
-   "hard": "ПЕРЕМОТКА"
+   "easy": "Перемотка",
+   "medium": "Перемотка",
+   "hard": "Перемотка"
   },
   "en": {
-   "easy": "FAST-FORWARD",
-   "medium": "FAST-FORWARD",
-   "hard": "FAST-FORWARD"
+   "easy": "Fast-forward",
+   "medium": "Fast-forward",
+   "hard": "Fast-forward"
+  }
+ },
+ "ui.skipLine": {
+  "kk": {
+   "easy": "Өткізіп жіберу",
+   "medium": "Өткізіп жіберу",
+   "hard": "Өткізіп жіберу"
+  },
+  "ru": {
+   "easy": "Пропустить",
+   "medium": "Пропустить",
+   "hard": "Пропустить"
+  },
+  "en": {
+   "easy": "Skip",
+   "medium": "Skip",
+   "hard": "Skip"
   }
  },
  "ui.sound": {
@@ -24697,6 +24884,23 @@
    "easy": "That is the {x}",
    "medium": "That is the {x}",
    "hard": "That is the {x}"
+  }
+ },
+ "ui.theme": {
+  "kk": {
+   "easy": "Тақырып",
+   "medium": "Тақырып",
+   "hard": "Тақырып"
+  },
+  "ru": {
+   "easy": "Тема",
+   "medium": "Тема",
+   "hard": "Тема"
+  },
+  "en": {
+   "easy": "Theme",
+   "medium": "Theme",
+   "hard": "Theme"
   }
  },
  "ui.then": {
@@ -25141,53 +25345,53 @@
  },
  "vc.back": {
   "kk": {
-   "easy": "АРТЫ",
-   "medium": "АРТЫ",
-   "hard": "АРТЫ"
+   "easy": "Арты",
+   "medium": "Арты",
+   "hard": "Арты"
   },
   "ru": {
-   "easy": "СЗАДИ",
-   "medium": "СЗАДИ",
-   "hard": "СЗАДИ"
+   "easy": "Сзади",
+   "medium": "Сзади",
+   "hard": "Сзади"
   },
   "en": {
-   "easy": "BACK",
-   "medium": "BACK",
-   "hard": "BACK"
+   "easy": "Back",
+   "medium": "Back",
+   "hard": "Back"
   }
  },
  "vc.bottom": {
   "kk": {
-   "easy": "АСТЫ",
-   "medium": "АСТЫ",
-   "hard": "АСТЫ"
+   "easy": "Асты",
+   "medium": "Асты",
+   "hard": "Асты"
   },
   "ru": {
-   "easy": "НИЗ",
-   "medium": "НИЗ",
-   "hard": "НИЗ"
+   "easy": "Низ",
+   "medium": "Низ",
+   "hard": "Низ"
   },
   "en": {
-   "easy": "BOTTOM",
-   "medium": "BOTTOM",
-   "hard": "BOTTOM"
+   "easy": "Bottom",
+   "medium": "Bottom",
+   "hard": "Bottom"
   }
  },
  "vc.front": {
   "kk": {
-   "easy": "АЛДЫ",
-   "medium": "АЛДЫ",
-   "hard": "АЛДЫ"
+   "easy": "Алды",
+   "medium": "Алды",
+   "hard": "Алды"
   },
   "ru": {
-   "easy": "СПЕРЕДИ",
-   "medium": "СПЕРЕДИ",
-   "hard": "СПЕРЕДИ"
+   "easy": "Спереди",
+   "medium": "Спереди",
+   "hard": "Спереди"
   },
   "en": {
-   "easy": "FRONT",
-   "medium": "FRONT",
-   "hard": "FRONT"
+   "easy": "Front",
+   "medium": "Front",
+   "hard": "Front"
   }
  },
  "vc.home": {
@@ -25226,53 +25430,53 @@
  },
  "vc.left": {
   "kk": {
-   "easy": "СОЛ",
-   "medium": "СОЛ",
-   "hard": "СОЛ"
+   "easy": "Сол",
+   "medium": "Сол",
+   "hard": "Сол"
   },
   "ru": {
-   "easy": "СЛЕВА",
-   "medium": "СЛЕВА",
-   "hard": "СЛЕВА"
+   "easy": "Слева",
+   "medium": "Слева",
+   "hard": "Слева"
   },
   "en": {
-   "easy": "LEFT",
-   "medium": "LEFT",
-   "hard": "LEFT"
+   "easy": "Left",
+   "medium": "Left",
+   "hard": "Left"
   }
  },
  "vc.right": {
   "kk": {
-   "easy": "ОҢ",
-   "medium": "ОҢ",
-   "hard": "ОҢ"
+   "easy": "Оң",
+   "medium": "Оң",
+   "hard": "Оң"
   },
   "ru": {
-   "easy": "СПРАВА",
-   "medium": "СПРАВА",
-   "hard": "СПРАВА"
+   "easy": "Справа",
+   "medium": "Справа",
+   "hard": "Справа"
   },
   "en": {
-   "easy": "RIGHT",
-   "medium": "RIGHT",
-   "hard": "RIGHT"
+   "easy": "Right",
+   "medium": "Right",
+   "hard": "Right"
   }
  },
  "vc.top": {
   "kk": {
-   "easy": "ҮСТІ",
-   "medium": "ҮСТІ",
-   "hard": "ҮСТІ"
+   "easy": "Үсті",
+   "medium": "Үсті",
+   "hard": "Үсті"
   },
   "ru": {
-   "easy": "ВЕРХ",
-   "medium": "ВЕРХ",
-   "hard": "ВЕРХ"
+   "easy": "Верх",
+   "medium": "Верх",
+   "hard": "Верх"
   },
   "en": {
-   "easy": "TOP",
-   "medium": "TOP",
-   "hard": "TOP"
+   "easy": "Top",
+   "medium": "Top",
+   "hard": "Top"
   }
  },
  "vn.again": {

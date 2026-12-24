@@ -50,7 +50,7 @@ async function run(lang, level, vp) {
         action: S.state.actionIdx,
         progress: JSON.stringify(S.action()?.checklist?.()),
         level: S.eng.hintLevel,
-        dots: +(document.querySelector(ask ? '#askPop .ak-hint' : '#coach .c-hint').dataset.n || 0),
+        dots: +(document.querySelector(ask ? '#askPop .ak-hint' : '#btnHint').dataset.n || 0),
         nudged: !!document.querySelector('.tool.nudge'),
         focus: document.getElementById('app').dataset.focus || '',
       };
@@ -87,14 +87,14 @@ async function run(lang, level, vp) {
       actions++;
       const got = [];
       for (let n = 1; n <= 3; n++) {
-        await p.evaluate((ask) => document.querySelector(ask ? '#askPop .ak-hint' : '#coach .c-hint').click(), a.ask);
+        await p.evaluate((ask) => document.querySelector(ask ? '#askPop .ak-hint' : '#btnHint').click(), a.ask);
         await p.waitForTimeout(25);
         const r = await read();
         got.push(r.text);
         if (!r.text || RAW.test(r.text)) bad(`level ${n}: text «${r.text.slice(0, 90)}»`);
         if (OLD.test(r.text)) bad(`level ${n}: an old general line`);
         if (r.level !== n) bad(`press ${n} gives level ${r.level}`);
-        if (r.dots !== Math.min(3, n + 1)) bad(`after press ${n} the button shows ${r.dots}`);
+        if (r.dots !== Math.min(3, n)) bad(`after press ${n} the button shows ${r.dots}`);
         if (r.done || r.action !== a.i || r.progress !== a.progress)
           bad(`level ${n} changed the action: ${a.progress} → ${r.progress}`);
         if (n > 1 && r.cover) bad(`level ${n}: the target lies under #${r.cover}`);
@@ -181,7 +181,7 @@ async function help() {
     await wait(60);
     return { one, two, idle: S.coach.text || S.eng.coach.cur.full, level: S.eng.hintLevel || 0 };
   });
-  if (/hint/.test(r.one) || !/c-hint/.test(r.two))
+  if (/hint/.test(r.one) || !/btnHint/.test(r.two))
     fail('the hand must show the Hint button after the second mistake, not the first: ' + JSON.stringify(r));
   if (!/лотке/.test(r.idle) || r.level) fail('the reminder after 12 s: ' + JSON.stringify(r));
   await ctx.close();

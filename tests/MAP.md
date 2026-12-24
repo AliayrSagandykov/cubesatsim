@@ -19,6 +19,7 @@ The full set (`npm test`) is for the end of a round, not for every edit.
 | `site/js/engine/sandbox.js` / `inspect.js` | `sandbox` / `inspect` |
 | `site/js/camera/` | `camera`, `actions`, `cube`, `chapter1` |
 | `site/js/scene.js`, `viewcube.js`, `overlay.js` | `camera`, `actions`, `cube`, `pointer` |
+| a colour token or the dark theme in `css/base.css` | `matrix` (contrast, both themes), then look: `npm run snap`, `node tools/snap.mjs --theme=dark --out=dark` |
 | `site/js/layout.js`, `site/css/` | `matrix`, `layers`, `quiz`, `mobile`, `camera`, `actions`, `guidance`, `safari` |
 | `site/js/ui/`, `site/index.html` | `shell`, `guidance`, `matrix`, `mobile`, `handbook`, `chapter1` |
 | `site/js/coach.js`, `coach_art.js` | `lines`, `coach`, `guidance`, `voice`, `checks` |
@@ -30,6 +31,7 @@ The full set (`npm test`) is for the end of a round, not for every edit.
 
 Areas: walk (all steps × 3 languages), mobile, pointer (real mouse on every kind of action), inspect, shell (menu, pause,
 continue), sandbox (free build), levels, checks (questions, gates, bring-up tests, flight), voice, audio, matrix
-(22 window sizes), guidance, camera, actions (framing of every action), cube, skip (time-skip), chapter1 (mouse / touch
+(22 window sizes in the light theme, 6 in the dark one; overlaps, clipping, framing, text contrast ≥ 4.5 : 1 —
+`contrast.mjs`; `--theme=dark`, `--vps=390x844`), guidance, camera, actions (framing of every action), cube, skip (time-skip), chapter1 (mouse / touch
 walk of the first chapter), layers (every window over every state, pause, monkey), quiz (every question at five sizes), keys (state × key
 table), lines (the coach can be skipped at once), hints (three levels on every action), handbook, saves (old saves, no WebGL2), coach (drawing), screens, safari (static).

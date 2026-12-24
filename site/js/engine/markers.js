@@ -48,7 +48,9 @@ export class EngineMarkers extends EngineFlow {
         const A = its[x],
           B = its[y];
         if (A._clHide || B._clHide || A.done || B.done || !B.pick) continue;
-        if (Math.hypot(A.sx - B.sx, A.sy - B.sy) < 8) {
+        // (pin tags on a phone a little earlier: a ring that lies on a tag would hide the tags of the whole row)
+        const pins = this.ui.L?.cls === 'phone' && /\bpin\b/.test(A.el.className);
+        if (Math.hypot(A.sx - B.sx, A.sy - B.sy) < (pins ? 8.8 : 8)) {
           B._clHide = true;
           B.el.style.visibility = 'hidden';
           B.pick = false;

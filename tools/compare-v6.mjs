@@ -6,6 +6,10 @@
 //   node tools/compare-v6.mjs --vp=1470x800,390x844   window sizes      --lang=ru       --shots=list  writes the names
 //                                                  that differ to shots/v7_vs_v6/list.json;  --shots  then takes pictures
 //                                                  old | new of the names in that file, also after a fix
+//   node tools/compare-v6.mjs --ref=file.html      for a change of the layout (v8): the rect may move, so only this counts —
+//                                                  in every work state the subject is at least 97 % as wide as in the
+//                                                  reference (or as high, where it is limited in height), and the labels,
+//                                                  rings and ghosts are the same
 // Compared: camera, camera rect, projected box of the subject (2 % in size, 2 % of the window in position), labels with
 // their texts, rings (number, size, animation), ghosts, highlighted parts, counter, task text, lists in the panel.
 // The fake clock, the seed and the way through the steps are those of tools/snap.mjs.
@@ -17,7 +21,7 @@ import { launch } from './lib/browser.mjs';
 
 const args = parseArgs();
 const OLD = path.resolve(
-  args.old || process.env.SIM_OLD || path.join(ROOT, '../../sim/dist/CubeSat_Assembly_Simulator.html'),
+  args.ref || args.old || process.env.SIM_OLD || path.join(ROOT, '../../sim/dist/CubeSat_Assembly_Simulator.html'),
 );
 const NEW = path.resolve(args.new || STANDALONE_FILE);
 for (const f of [OLD, NEW]) if (!fs.existsSync(f)) throw new Error(`no such build: ${f} (use --old=file.html)`);
@@ -195,6 +199,27 @@ const list = (a, b) => {
     ? `${a.length} → ${b.length}${gone.length ? ` gone [${gone.join(', ')}]` : ''}${more.length ? ` new [${more.join(', ')}]` : ''}`
     : '';
 };
+const ratios = [];
+// --ref: what may not get smaller or go away when the areas around the model are laid out anew
+function compareRef(a, b, vp, name) {
+  const main = [],
+    also = [];
+  if (!a || !b) return { main: ['state missing in one build'], also };
+  for (const k of ['labels', 'ghosts']) {
+    const x = list(a[k], b[k]);
+    if (x) main.push(`${k} ${x}`);
+  }
+  const ids = (s) => s.rings.map((q) => q.id);
+  const x = list(ids(a), ids(b));
+  if (x) main.push(`rings ${x}`);
+  if (a.beat === 'do' && b.beat === 'do' && a.box && b.box) {
+    const k = Math.max(b.box[2] / a.box[2], b.box[3] / a.box[3]);
+    ratios.push([k, `${vp.width}|${name}`]);
+    if (k < 0.97) main.push(`size ${a.box[2]}×${a.box[3]} → ${b.box[2]}×${b.box[3]} (${((k - 1) * 100).toFixed(1)} %)`);
+    also.push(`rect ${a.rect} → ${b.rect}`);
+  }
+  return { main, also };
+}
 function compare(a, b, vp) {
   const main = [], // must be equal
     also = []; // reported, to be judged
@@ -276,8 +301,8 @@ for (const vp of VPS) {
   const [a, b] = await Promise.all([walk(browser, OLD, vp, 'v6', wanted), walk(browser, NEW, vp, 'v7', wanted)]);
   for (const name of new Set([...a.keys(), ...b.keys()])) {
     states++;
-    let { main, also } = compare(a.get(name), b.get(name), vp);
-    const why = WANTED.find(([n, w]) => n.test(name) && main.length && main.every((x) => w.test(x)));
+    let { main, also } = (args.ref ? compareRef : compare)(a.get(name), b.get(name), vp, name);
+    const why = !args.ref && WANTED.find(([n, w]) => n.test(name) && main.length && main.every((x) => w.test(x)));
     if (why) {
       wanted7++;
       console.log(`wanted ${vp.width}×${vp.height} ${name}: ${main.join('; ')}\n        = ${why[2]}`);
@@ -320,6 +345,13 @@ if (args.shots && !wanted) {
   }
 }
 await browser.close();
+if (ratios.length) {
+  ratios.sort((x, y) => x[0] - y[0]);
+  const pc = (i) => `${(ratios[i][0] * 100).toFixed(1)} %`;
+  console.log(
+    `size of the subject in ${ratios.length} work states, new : reference — smallest ${pc(0)} (${ratios[0][1]}), median ${pc(ratios.length >> 1)}, largest ${pc(ratios.length - 1)}`,
+  );
+}
 console.log(
   `${states} states compared (${VPS.map((v) => v.width + '×' + v.height).join(', ')}, ${LEVEL}, ${LANG}): ${bad} differ, ${wanted7} wanted`,
 );

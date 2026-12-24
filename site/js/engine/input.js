@@ -150,7 +150,8 @@ export class EngineInput extends EngineTools {
     // inside a window the focused button is pressed by the browser; nothing below it hears the key
     if (top && top !== 'ask') {
       if (go && ev.repeat) used();
-      else if (k === 'Enter' && (!this.ui.focusIn(top) || inField)) {
+      // (Enter on a choice that is already made means the yellow button, too)
+      else if (k === 'Enter' && (!this.ui.focusIn(top) || inField || tgt?.matches?.('.seg [aria-pressed="true"]'))) {
         used();
         this.ui.primary()?.click();
       } else if (top === 'pause' && !this.ui.focusIn(top)) used();

@@ -73,7 +73,7 @@ export class Adjust extends Action {
       `${(60 + 50 * Math.sin((deg * Math.PI) / 180)).toFixed(1)} ${(62 - 50 * Math.cos((deg * Math.PI) / 180)).toFixed(1)}`;
     const arc = (a, b, col, w) =>
       `<path d="M${P(a)} A50 50 0 0 1 ${P(b)}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
-    const gauge = `<svg class="gauge" viewBox="0 0 120 70" aria-hidden="true">${arc(-90, -18, '#7d8bb8', 10)}${arc(-18, 18, 'var(--ok)', 13)}${arc(18, 90, 'var(--no)', 10)}
+    const gauge = `<svg class="gauge" viewBox="0 0 120 70" aria-hidden="true">${arc(-90, -18, '#cfe5ff', 10)}${arc(-18, 18, 'var(--ok)', 13)}${arc(18, 90, 'var(--no)', 10)}
       <g class="needle"><line x1="60" y1="62" x2="60" y2="18" stroke="var(--act)" stroke-width="4" stroke-linecap="round"/></g><circle cx="60" cy="62" r="5" fill="var(--act)"/></svg>`;
     el.innerHTML = `<div class="dial"><div class="nudges"><button class="btn small lo2" aria-label="${t('ui.lower')} ++">◀◀</button><button class="btn small lo" aria-label="${t('ui.lower')}">◀</button></div>
       <div class="readout">${this.easy ? gauge : '<div class="lcd"></div>'}<div class="state"></div></div>

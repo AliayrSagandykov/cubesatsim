@@ -7,6 +7,7 @@ export const CAM_FILL = 0.86; // step pose: share of the free rect the subject f
 export const CAM_ACT = 0.8; // action pose
 export const CAM_DETAIL = 0.46; // detail focus
 export const DENSE_PX = 16; // targets closer than this (px) make the action pose zoom in …
+export const STACK_PX = 7.4; // targets closer than this in the unzoomed pose count as one (8 px in the picture of the step)
 export const ZOOM_MAX = 2.2; // … at most this much
 
 export const STEP_CAMS = {
@@ -94,8 +95,7 @@ export const STEP_CAMS = {
 
 // places that are not steps: used exactly as written
 export const FIXED = {
-  menu: { p: [340, 250, 420], t: [0, 95, 0] },
-  menuPhone: { p: [190, 150, 240], t: [0, 80, 0] },
+  menu: { p: [340, 190, 420], t: [0, 95, 0] }, // main menu: only the direction counts, the size comes from the free part
   fault: { p: [230, 190, 280], t: [0, 80, 0] }, // a satellite of the fault round
   powerOn: { p: [240, 200, 290], t: [0, 95, 0] },
   bench: { p: [60, 330, 470], t: [10, 60, 0] }, // free build: everything on the bench

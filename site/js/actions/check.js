@@ -120,7 +120,7 @@ export class Check extends Action {
     d.querySelector('.qz-q').textContent = this.text(this.q.key);
     this.order.forEach((a, i) => {
       const b = document.createElement('button');
-      b.className = 'btn qz-btn' + (this.wrong === i ? ' bad' : '');
+      b.className = 'btn qz-btn' + (this.wrong === i ? ' bad' : '') + (a.icon ? ' pic' : '');
       b.disabled = this.locked || !!this.out?.has(i);
       if (this.show && a.ok) b.classList.add('right');
       b.innerHTML = icon(a.icon) + '<span></span>';

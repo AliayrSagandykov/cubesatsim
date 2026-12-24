@@ -41,9 +41,12 @@ export class UIDock extends UIProgress {
     if (e.wrongRow >= 2 && !e.coach.blocking && !this.top.replace('ask', '') && !e.hintLevel) {
       e.wrongRow = 0;
       e.coach.say([t('hint.after2')], { mood: 'thinking', queue: true });
-      this.pointAt({ sel: beat === 'ask' ? '#askPop .ak-hint' : '#coach .c-hint' }, 'tap', 'help');
+      this.pointAt({ sel: beat === 'ask' ? '#askPop .ak-hint' : '#btnHint' }, 'tap', 'help');
     }
     const show = e.mode === 'guided' && !e.inspect;
+    const hb = $('#btnHint');
+    hb.classList.toggle('hidden', !((e.mode === 'guided' || e.sbxTask) && !e.inspect));
+    hb.classList.toggle('off', e.coach.blocking); // while he speaks there is nothing to hint at yet
     const locked = e.nextLocked;
     const last = e.stepIdx >= e.lastIdx();
     const key = `${show}|${locked}|${last}|${getLang()}`;
@@ -56,7 +59,9 @@ export class UIDock extends UIProgress {
     b.innerHTML =
       (locked ? LOCK : '') +
       `<span>${esc(last ? t('ui.toMenu') : t('ui.next'))}</span>` +
-      (last ? '' : '<svg class="ar" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>');
+      (last
+        ? '<svg class="ar home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg>'
+        : '<svg class="ar" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>');
     b.setAttribute(
       'aria-label',
       (last ? t('ui.toMenu') : t('ui.next')) + (locked ? ' — ' + t('ui.next.lockedShort') : ''),
@@ -244,7 +249,7 @@ export class UIDock extends UIProgress {
   hintDots() {
     const n = this.e.nextHint || 1;
     document.querySelectorAll('.c-hint').forEach((b) => {
-      b.dataset.n = n;
+      b.dataset.n = this.e.hintLevel || 0; // lit dots: the levels already given
       b.setAttribute('aria-label', t('hint.level', { n }));
     });
   }
@@ -255,12 +260,11 @@ export class UIDock extends UIProgress {
     if (!c || action || e.mode !== 'guided') return;
     $('#toast').className = ''; // «done» of the last step would lie on the title of this one
     const first = STEPS.findIndex((x) => x.ch === s.ch && e.stepVisible(x)) === STEPS.indexOf(s);
-    c.querySelector('.tc-e').textContent = t('ch.' + s.ch);
-    c.querySelector('.tc-t').textContent = t('s.' + s.id + '.t');
+    // a new chapter: «Глава» and its name; inside a chapter: its name and the step
+    c.querySelector('.tc-e').textContent = first ? t('ui.chapterOf') : t('ch.' + s.ch);
+    c.querySelector('.tc-t').textContent = first ? t('ch.' + s.ch) : t('s.' + s.id + '.t');
     c.classList.toggle('chapter', first);
     c.className = 'show' + (first ? ' chapter' : '');
-    const F = this.L?.free;
-    if (F) Object.assign(c.style, { left: F.x + 'px', top: F.y + 'px', width: F.w + 'px' });
     gclear(this._tcT);
     this._tcT = gtimeout(
       () => {

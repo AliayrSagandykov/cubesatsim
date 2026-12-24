@@ -86,7 +86,7 @@ export class Flight extends Action {
     const vs = pts.map((p) => p[key]);
     const lo = Math.min(...vs),
       hi = Math.max(...vs);
-    c.strokeStyle = 'rgba(185,198,255,.25)';
+    c.strokeStyle = 'rgba(196,226,255,.25)';
     c.strokeRect(0.5, 0.5, W - 1, H - 1);
     c.strokeStyle = col;
     c.lineWidth = 2;
@@ -109,7 +109,7 @@ export class Flight extends Action {
     const la = pts.map((p) => p.lat),
       lo = pts.map((p) => p.lon);
     const [a0, a1, o0, o1] = [Math.min(...la), Math.max(...la), Math.min(...lo), Math.max(...lo)];
-    c.strokeStyle = 'rgba(185,198,255,.25)';
+    c.strokeStyle = 'rgba(196,226,255,.25)';
     c.strokeRect(0.5, 0.5, W - 1, H - 1);
     c.strokeStyle = '#3EDC81';
     c.lineWidth = 2;
@@ -137,7 +137,7 @@ export class Flight extends Action {
     });
     this.el.querySelector('.fl-sd').textContent = t('fl.sd', { n: Math.floor(this.t) + 1 });
     this.chart(this.el.querySelector('.c-alt'), 'alt', '#FFD21A');
-    this.chart(this.el.querySelector('.c-p'), 'p', '#5BCBFF');
+    this.chart(this.el.querySelector('.c-p'), 'p', '#7FD0FF');
     this.chart(this.el.querySelector('.c-t'), 'temp', '#FF9A2E');
     this.track(this.el.querySelector('.c-gps'));
     this.el.querySelector('.fl-phase').textContent = this.landed

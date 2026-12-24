@@ -1,16 +1,16 @@
-// v5 §1 proof: renders every pose x mood x mouth x blink at three sizes into contact sheets and runs a geometric check.
+// Proof of the mentor's drawing (v5 §1, v8 §4): renders every pose x mood x mouth x blink at three sizes into contact sheets and runs a geometric check.
 import { proof, outDir, ensureServer, SERVER } from './lib.mjs';
 
 await proof('coach', async (b) => {
   await ensureServer();
-  const OUT = outDir('v5_coach'); // imports site/js/coach_art.js, so it always runs on the local server
+  const OUT = outDir('v8_coach'); // imports site/js/coach_art.js, so it always runs on the local server
   const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
   await p.goto(SERVER);
   await p.waitForTimeout(500);
   const res = await p.evaluate(async () => {
     const A = await import('./js/coach_art.js');
     const host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;background:#0a1245';
+    host.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;background:#0b4fae';
     document.body.appendChild(host);
     const svg0 = (v, c) => {
       const d = document.createElement('div');
@@ -114,10 +114,10 @@ await proof('coach', async (b) => {
         async ({ size, view, blink }) => {
           const A = await import('./js/coach_art.js');
           document.body.innerHTML = '';
-          document.body.style.cssText = 'margin:0;background:#0a1245;font:11px sans-serif;color:#cfd8ff';
+          document.body.style.cssText = 'margin:0;background:#0b4fae;font:11px sans-serif;color:#cfd8ff';
           const w = document.createElement('div');
           w.id = 'sheet';
-          w.style.cssText = 'display:inline-grid;gap:6px;padding:8px;grid-template-columns:repeat(13,auto)';
+          w.style.cssText = `display:inline-grid;gap:6px;padding:8px;grid-template-columns:repeat(${1 + 3 * A.MOODS.length},auto)`;
           document.body.appendChild(w);
           const lab = (t) => {
             const d = document.createElement('div');
@@ -137,10 +137,10 @@ await proof('coach', async (b) => {
                 const s = d.firstElementChild;
                 if (av) {
                   s.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                  d.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;background:#1d2f8a`;
+                  d.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;background:#06327d`;
                   s.style.cssText = 'width:100%;height:100%';
                 } else {
-                  d.style.cssText = `width:${(size * 260) / 300}px;height:${size}px;background:#14205e`;
+                  d.style.cssText = `width:${(size * 260) / 300}px;height:${size}px;background:#0a5fd0`;
                   s.style.cssText = 'width:100%;height:100%';
                 }
                 A.setFace(s, { mood: m, pose, mouth: mo, blink });

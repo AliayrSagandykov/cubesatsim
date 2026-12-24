@@ -3,7 +3,7 @@
 // The constants of the framing are in cameras.js.
 import * as THREE from 'three';
 import { STEPS } from '../data/index.js';
-import { CAM_ACT, DENSE_PX, ZOOM_MAX } from './cameras.js';
+import { CAM_ACT, DENSE_PX, ZOOM_MAX, STACK_PX } from './cameras.js';
 import { CameraSubject } from './subject.js';
 
 export class CameraPose extends CameraSubject {
@@ -101,7 +101,17 @@ export class CameraPose extends CameraSubject {
   workPose(ctx, dir) {
     const base = this.camFit(ctx, dir, CAM_ACT);
     this.workZoom = 1;
-    const pts = this.targetPoints();
+    let pts = this.targetPoints();
+    if (this.targetsStacked()) {
+      // some lie on each other in the picture of the dialogue and are shown one at a time (engine/markers.js). How small
+      // that picture was must not matter: only those that would also touch in this pose are left out
+      const at = this.projAt(base, pts);
+      const kept = [];
+      at.forEach((q, i) => {
+        if (kept.every((k) => Math.hypot(at[k].x - q.x, at[k].y - q.y) >= STACK_PX)) kept.push(i);
+      });
+      pts = kept.map((i) => pts[i]);
+    }
     if (pts.length < 2) return base;
     const near = (P) => {
       let m = 1e9;

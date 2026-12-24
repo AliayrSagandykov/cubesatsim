@@ -1,7 +1,7 @@
 // Visual regression captures from the stand-alone file → snap/current/ (PNG). Compare with `npm run snap:diff`.
 //   node tools/snap.mjs                  all captures           --only=solder   only names containing "solder"
 //   node tools/snap.mjs --out=baseline   records a new baseline (only after an intended visual change)
-//   node tools/snap.mjs --url=…          another build
+//   node tools/snap.mjs --url=…          another build      --theme=dark   the dark theme (into --out=dark)
 // What makes a capture reproducible: the page runs on a fake clock that this script advances by hand, Math.random is
 // seeded per picture, the render loop is off (test mode), CSS animations and transitions are off, the coach does not blink.
 import fs from 'node:fs';
@@ -42,6 +42,7 @@ async function session(browser, vp) {
   await p.clock.install({ time: 0 });
   await p.goto(`${base}${base.includes('?') ? '&' : '?'}test=1&lang=ru&level=medium`);
   await p.waitForFunction('window.__sim && window.__sim.steps', null, { timeout: 90000 });
+  if (args.theme) await p.evaluate((t) => window.__sim.eng.setSetting('theme', t), String(args.theme));
   await p.clock.pauseAt(600000);
   await p.clock.runFor(1500);
   await p.addStyleTag({

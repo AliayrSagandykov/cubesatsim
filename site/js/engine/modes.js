@@ -9,6 +9,11 @@ import { newGuided } from './save.js';
 
 export class Engine extends EngineHints {
   enterMode(m) {
+    if (this.mode === 'menu' && m !== 'menu') {
+      this.world.root.rotation.set(0, 0, 0);
+      this.world.layerHidden.delete('panels');
+      this.world.updateVisibility();
+    }
     this.mode = m;
     this.ui.setMode(m);
     this.stage.resize();
@@ -22,15 +27,17 @@ export class Engine extends EngineHints {
     this.inspectFromMenu = false;
     this.enterMode('menu');
     this.applyUpTo(0);
-    this.stage.controls.autoRotate = !this.reduced;
-    this.stage.controls.autoRotateSpeed = 0.7;
-    this.stage.keepAlive.add('menu');
-    this.cam.fixed(innerWidth <= 760 ? 'menuPhone' : 'menu', 0);
+    this.world.setExplode(0); // left during the mission briefing, the satellite is still open
+    // the satellite hangs in the air, a little tilted and without its side panels: the boards inside can be named.
+    // It floats by CSS (css/menu.css), so the 3D view is drawn once
+    this.stage.setEnv('air');
+    this.world.layerHidden.add('panels');
+    this.world.updateVisibility();
+    this.world.root.rotation.set(0, 0, -0.13);
     this.ui.renderMenu();
     this.save();
   }
   startGuided(fresh, level) {
-    this.stage.keepAlive.delete('menu');
     if (fresh) {
       this.state.guided = { ...newGuided(level || this.G.level || 'medium'), started: true };
       this.state.introSaid = false;
@@ -43,8 +50,6 @@ export class Engine extends EngineHints {
     this.goto(idx, { force: true, action: this.G.action || 0 });
   }
   openInspectFromMenu() {
-    this.stage.keepAlive.delete('menu');
-    this.stage.controls.autoRotate = false;
     this.enterMode('viewer');
     this.inspectFromMenu = true;
     this.applyUpTo(0);

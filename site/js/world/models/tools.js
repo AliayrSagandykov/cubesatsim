@@ -196,14 +196,14 @@ export function drawLCD(mm, text, hot, v) {
     tex.needsUpdate = true;
     return;
   }
-  c.font = '900 150px Lato, sans-serif';
+  c.font = '800 150px Inter, sans-serif';
   c.fillStyle = hot ? '#4a0b05' : '#16210f';
   c.textAlign = 'right';
   c.textBaseline = 'middle';
   c.fillText(text, 420, 136);
-  c.font = '900 56px Lato, sans-serif';
+  c.font = '800 56px Inter, sans-serif';
   c.fillText('V', 490, 186);
-  c.font = '700 34px Lato, sans-serif';
+  c.font = '700 34px Inter, sans-serif';
   c.textAlign = 'left';
   c.fillText('DC', 26, 42);
   tex.needsUpdate = true;

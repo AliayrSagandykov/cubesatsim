@@ -45,7 +45,7 @@ export class Trace extends Action {
     this.busyK = k;
     const wid = this.d.wires[k];
     const w = this.w.wires.get(wid);
-    const col = w.net === 'GND' || w.net === 'PACK-' ? 0xb9c6ff : MEANS.act;
+    const col = w.net === 'GND' || w.net === 'PACK-' ? 0xcfe5ff : MEANS.act;
     this.e.showWireLabel(wid, this.prefix + 'lbl');
     await this.fx.traceWire(w, col, 0.7);
     this.traced.add(k);

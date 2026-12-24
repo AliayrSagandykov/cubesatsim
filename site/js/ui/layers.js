@@ -81,8 +81,14 @@ export class UILayers extends UIZones {
     if (a && a !== document.body && inside(a)) return;
     const was = (this._focus ||= {})[id];
     const back = was && (inside(was) ? was : was.id ? document.getElementById(was.id) : null);
-    const to = inside(back) ? back : box ? [...box.querySelectorAll('.primary, ' + FOCUSABLE)].find(inside) : null;
-    if (to) to.focus({ preventScroll: true });
+    const to = inside(back)
+      ? back
+      : box
+        ? [...box.querySelectorAll('.primary, ' + FOCUSABLE)].find((el) => inside(el) && !el.matches('.ak-hint'))
+        : null;
+    // in a row of choices the chosen one, not the first
+    const pick = to?.closest('.seg, .lvcards')?.querySelector('[aria-pressed="true"], .cur');
+    if (to) (pick || to).focus({ preventScroll: true });
     else a?.blur?.();
   }
   watchFocus() {

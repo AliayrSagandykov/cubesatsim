@@ -144,6 +144,10 @@ export class EngineSave extends EngineLevels {
     const S = this.state.settings;
     this.reduced = S.reduced || matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.body.classList.toggle('reduced', !!S.reduced);
+    const dark = S.theme === 'dark';
+    if (dark) document.body.dataset.theme = 'dark';
+    else delete document.body.dataset.theme;
+    this.stage.setTheme(dark);
     this.fx.reduced = this.reduced;
     this.audio.setVolume(S.volume);
     this.audio.setMusicVolume(S.musicVolume ?? 0.35);
